@@ -167,7 +167,12 @@
 
   function anim(el, kf, opt) {
     if (reduce || !el.animate) return Promise.resolve();
-    return el.animate(kf, opt).finished.catch(function () {});
+    var a = el.animate(kf, opt);
+    // safety net: if the tab is throttled and the animation never ticks, finish it on a timer
+    var guard = new Promise(function (res) {
+      setTimeout(function () { try { if (a.playState !== 'finished') a.finish(); } catch (e) {} res(); }, (opt.duration || 0) + 250);
+    });
+    return Promise.race([a.finished.catch(function () {}), guard]);
   }
 
   function openWorld(id, dir, afterTakeoff) {
@@ -214,6 +219,7 @@
       if (prev) { prev.hidden = true; prev.style.zIndex = ''; }
       w.focus({ preventScroll: true });
       busy = false;
+      document.dispatchEvent(new CustomEvent("world:opened", { detail: { id: id, from: prev ? prev.dataset.world : null } }));
     });
     lastRect = null;
   }
@@ -236,6 +242,7 @@
     document.title = 'ספטמבר 2027 · לאן טסים';
     anim(w, [{ clipPath: from }, { clipPath: to }], { duration: 900, easing: 'cubic-bezier(.7,0,.2,1)' }).then(function () {
       w.hidden = true; busy = false;
+      document.dispatchEvent(new CustomEvent('world:closed', { detail: { id: w.dataset.world } }));
       if (window.__routesResume) window.__routesResume();
       if (targetHash) scrollToHome(targetHash);
       else if (slice) slice.focus({ preventScroll: true });

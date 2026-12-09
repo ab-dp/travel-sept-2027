@@ -23,6 +23,19 @@ const HERO = {
 };
 for (const [id, qs] of Object.entries(HERO)) qs.forEach((q, i) => jobs.push({ key: `${id}-hero-${i}`, q, w: 1920 }));
 
+// day -> night pairs for the city worlds (scroll-scrubbed window)
+const DAYNIGHT = {
+  china: ['Shanghai Pudong skyline day', 'Shanghai Bund night skyline'],
+  korea: ['Seoul skyline Namsan Tower day', 'Seoul skyline night'],
+  thai: ['Bangkok Chao Phraya River skyline daytime', 'Bangkok skyline night'],
+  japan: ['Shinjuku skyscrapers blue sky', 'Tokyo skyline night'],
+  taiwan: ['Taipei 101 skyline day', 'Taipei night skyline'],
+};
+for (const [id, [d, n]] of Object.entries(DAYNIGHT)) {
+  jobs.push({ key: `${id}-day`, q: d, w: 1920 });
+  jobs.push({ key: `${id}-night`, q: n, w: 1920 });
+}
+
 // per-place photos, in document order, keyed by destination section
 const secRe = /<section class="dest" id="(\w+)"[\s\S]*?<\/section>/g;
 let m;
@@ -34,7 +47,7 @@ while ((m = secRe.exec(html))) {
   }
 }
 
-const OVERRIDE = { 'china-xp-3': 'Wulong Karst National Geology Park', 'thai-xp-2': 'Elephant Nature Park Chiang Mai', 'thai-xp-3': 'Wat Rong Khun Chiang Rai', 'thai-xp-6': 'Koh Samui beach resort' };
+const OVERRIDE = { 'china-xp-3': 'Wulong Karst National Geology Park', 'thai-xp-2': 'Elephant Nature Park Chiang Mai', 'thai-xp-3': 'Wat Rong Khun Chiang Rai', 'thai-xp-6': 'Koh Samui beach resort', 'japan-xp-4': 'Lake Toya Hokkaido', 'japan-xp-5': 'Kenrokuen garden Kanazawa' };
 for (const j of jobs) if (OVERRIDE[j.key]) j.q = OVERRIDE[j.key];
 const credits = fs.existsSync(path.join(OUT, 'credits.json')) ? JSON.parse(fs.readFileSync(path.join(OUT, 'credits.json'), 'utf8')) : {};
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));

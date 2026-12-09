@@ -83,7 +83,12 @@ function buildWorld(w) {
   });
   // cinematic photo windows between chapters
   const win = (k) => `<div class="w-window" aria-hidden="true"><img src="${img(k, `${w.id}-hero-0`)}" alt="" loading="lazy" decoding="async"></div>`;
-  s = s.replace('<h3 class="sec">המקומות המטורפים', win(`${w.id}-hero-1`) + '<h3 class="sec">המקומות המטורפים');
+  // city worlds: the first window is a scroll-scrubbed day -> night wipe (night image loads on approach, see js/ambient.js)
+  const CITY = { china: 'שנגחאי', korea: 'סיאול', thai: 'בנגקוק', japan: 'טוקיו', taiwan: 'טאיפיי' };
+  const dn = CITY[w.id] && has(`${w.id}-day`) && has(`${w.id}-night`)
+    ? `<div class="w-window w-dn" aria-hidden="true"><img src="images/${w.id}-day.jpg" alt="" loading="lazy" decoding="async"><div class="dn-night"><div class="dn-in"><img data-src="images/${w.id}-night.jpg" alt="" decoding="async"></div><span class="dn-edge"></span></div><div class="dn-tags"><span>יום</span><b>${CITY[w.id]}</b><span>לילה</span></div></div>`
+    : win(`${w.id}-hero-1`);
+  s = s.replace('<h3 class="sec">המקומות המטורפים', dn + '<h3 class="sec">המקומות המטורפים');
   s = s.replace('<h3 class="sec">המסלול המומלץ', win(`${w.id}-hero-2`) + '<h3 class="sec">המסלול המומלץ');
   s = s.replace(/<section class="dest" id="\w+" style="[^"]*">/, '').replace(/<\/section>\s*$/, '');
   return `
@@ -97,7 +102,7 @@ function buildWorld(w) {
 
 // ---------- gate deck ----------
 const deck = W.map((w) => `
-      <a class="slice" href="#${w.id}" data-go="${w.id}" style="--i:${+w.rank - 1}">
+      <button type="button" class="slice" data-preview="${w.id}" data-go="${w.id}" aria-expanded="false" aria-controls="gate-preview" style="--i:${+w.rank - 1}">
         <img src="${img(w.id + '-hero-0', w.id + '-hero-0')}" alt="" decoding="async">
         <span class="s-shade" aria-hidden="true"></span>
         <span class="s-rank" dir="ltr">0${w.rank}</span>
@@ -106,9 +111,9 @@ const deck = W.map((w) => `
           <span class="s-code" dir="ltr">TLV → ${w.code}</span>
           <span class="s-name">${w.he}</span>
           <span class="s-meta">${w.when ? `<span>${w.when}</span>` : ""}<span>ציון ${w.score}</span></span>
-          <span class="s-enter">כניסה לעולם <span aria-hidden="true">←</span></span>
+          <span class="s-enter">תצוגה מקדימה <span aria-hidden="true">←</span></span>
         </span>
-      </a>`).join('');
+      </button>`).join('');
 
 // ranking passes get a photo strip
 let rank = rankHtml.replace(/<a class="pass" href="#(\w+)"([^>]*)>/g, (all, id, rest) =>
@@ -135,6 +140,8 @@ const html = `<!DOCTYPE html>
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500;700;800;900&family=Frank+Ruhl+Libre:wght@500;700;900&family=Suez+One&family=Secular+One&family=Karantina:wght@400;700&family=Noto+Serif+Hebrew:wght@300;500;800&family=Heebo:wght@400;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/legacy.css">
 <link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/home.css">
+<link rel="stylesheet" href="css/world.css">
 </head>
 <body data-view="gate">
 <a class="skip" href="#gate-deck">דילוג לבחירת יעד</a>
@@ -155,6 +162,7 @@ const html = `<!DOCTYPE html>
 
 <div class="home" id="top">
   <section class="gate" aria-labelledby="gate-title">
+    <div class="gate-bg" aria-hidden="true"></div>
     <div class="gate-sky" aria-hidden="true"><canvas id="routes"></canvas></div>
     <div class="gate-head wrap">
       <p class="gate-kicker" dir="ltr"><span class="blink"></span> DEPARTURES · TLV · SEP 2027</p>
@@ -164,6 +172,7 @@ const html = `<!DOCTYPE html>
     </div>
     <div class="deck" id="gate-deck" role="group" tabindex="-1" aria-label="שישה יעדים לפי הדירוג">${deck}
     </div>
+    <section class="gate-preview" id="gate-preview" aria-label="תצוגה מקדימה של יעד" hidden></section>
   </section>
 
   <main class="home-main">
@@ -183,12 +192,11 @@ const html = `<!DOCTYPE html>
     </section>
     ${section('compare')}
     ${section('final')}
-    ${section('sources')}
   </main>
 
   <footer class="site-foot">
     <div class="wrap">${footer.trim()}
-      <p class="credits">צילומים: Wikimedia Commons · ${creditLinks}</p>
+      <a class="foot-link" href="sources.html">מקורות וקרדיטים לתמונות</a>
     </div>
   </footer>
 </div>
@@ -209,9 +217,12 @@ ${legacyScript.trim()}
 </script>
 <script src="js/site.js"></script>
 <script src="js/wow.js"></script>
+<script src="js/home.js"></script>
+<script src="js/ambient.js"></script>
 </body>
 </html>
 `;
 // heading order: the rejected-destination cards sit directly under an h2
 fs.writeFileSync(path.join(ROOT, 'index.html'), html.replace(/<div class="x"><h4>/g, '<div class="x"><h4 role="heading" aria-level="3">'));
 console.log('index.html written', (html.length / 1024).toFixed(0) + 'KB');
+await import('./build-sources.mjs');

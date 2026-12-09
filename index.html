@@ -11,6 +11,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500;700;800;900&family=Frank+Ruhl+Libre:wght@500;700;900&family=Suez+One&family=Secular+One&family=Karantina:wght@400;700&family=Noto+Serif+Hebrew:wght@300;500;800&family=Heebo:wght@400;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/legacy.css">
 <link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/home.css">
+<link rel="stylesheet" href="css/world.css">
 </head>
 <body data-view="gate">
 <a class="skip" href="#gate-deck">דילוג לבחירת יעד</a>
@@ -31,15 +33,16 @@
 
 <div class="home" id="top">
   <section class="gate" aria-labelledby="gate-title">
+    <div class="gate-bg" aria-hidden="true"></div>
     <div class="gate-sky" aria-hidden="true"><canvas id="routes"></canvas></div>
     <div class="gate-head wrap">
       <p class="gate-kicker" dir="ltr"><span class="blink"></span> DEPARTURES · TLV · SEP 2027</p>
       <h1 id="gate-title"><span class="flap" data-flap>לאן טסים</span><span class="flap thin" data-flap>בספטמבר 2027</span></h1>
-      <p class="gate-lead">שישה יעדים לטיול זוגי עצמאי של כשבועיים, מדורגים לפי ההתאמה למה שביקשת: נופים שלא רואים בכל טיול, טבע נגיש, אוכל וחיי לילה, תרבות חיה ויוקרה במחיר שפוי. השובר של אל על מכסה את הקו הארוך, וטיסת המשך קצרה פותחת עוד אפשרויות.</p>
-      <ul class="gate-facts"><li>שובר אל על 10,000 ₪</li><li>כ־14 לילות</li><li>2-4 בסיסים</li><li>חוף הוא בונוס, לא חובה</li></ul>
+      <p class="gate-lead">שישה יעדים לטיול זוגי עצמאי של כשבועיים, מדורגים לפי ההתאמה למה שביקשת: נופים שלא רואים בכל טיול, טבע נגיש, אוכל וחיי לילה, תרבות חיה ויוקרה במחיר שפוי. השובר של אל על מכסה טיסה בינלאומית לכל יעד, וטיסת המשך קצרה פותחת עוד אפשרויות.</p>
+      <ul class="gate-facts"><li>שובר אל על לטיסה בינלאומית</li><li>כ־14 לילות</li><li>2-4 בסיסים</li><li>חוף הוא בונוס, לא חובה</li></ul>
     </div>
     <div class="deck" id="gate-deck" role="group" tabindex="-1" aria-label="שישה יעדים לפי הדירוג">
-      <a class="slice" href="#china" data-go="china" style="--i:0">
+      <button type="button" class="slice" data-preview="china" data-go="china" aria-expanded="false" aria-controls="gate-preview" style="--i:0">
         <img src="images/china-hero-0.jpg" alt="" decoding="async">
         <span class="s-shade" aria-hidden="true"></span>
         <span class="s-rank" dir="ltr">01</span>
@@ -48,10 +51,10 @@
           <span class="s-code" dir="ltr">TLV → CTU</span>
           <span class="s-name">סין</span>
           <span class="s-meta"><span>12-28 בספטמבר</span><span>ציון 92</span></span>
-          <span class="s-enter">כניסה לעולם <span aria-hidden="true">←</span></span>
+          <span class="s-enter">תצוגה מקדימה <span aria-hidden="true">←</span></span>
         </span>
-      </a>
-      <a class="slice" href="#korea" data-go="korea" style="--i:1">
+      </button>
+      <button type="button" class="slice" data-preview="korea" data-go="korea" aria-expanded="false" aria-controls="gate-preview" style="--i:1">
         <img src="images/korea-hero-0.jpg" alt="" decoding="async">
         <span class="s-shade" aria-hidden="true"></span>
         <span class="s-rank" dir="ltr">02</span>
@@ -60,10 +63,10 @@
           <span class="s-code" dir="ltr">TLV → ICN</span>
           <span class="s-name">דרום קוריאה</span>
           <span class="s-meta"><span>17-30 בספטמבר</span><span>ציון 88</span></span>
-          <span class="s-enter">כניסה לעולם <span aria-hidden="true">←</span></span>
+          <span class="s-enter">תצוגה מקדימה <span aria-hidden="true">←</span></span>
         </span>
-      </a>
-      <a class="slice" href="#thai" data-go="thai" style="--i:2">
+      </button>
+      <button type="button" class="slice" data-preview="thai" data-go="thai" aria-expanded="false" aria-controls="gate-preview" style="--i:2">
         <img src="images/thai-hero-0.jpg" alt="" decoding="async">
         <span class="s-shade" aria-hidden="true"></span>
         <span class="s-rank" dir="ltr">03</span>
@@ -72,10 +75,10 @@
           <span class="s-code" dir="ltr">TLV → BKK</span>
           <span class="s-name">תאילנד</span>
           <span class="s-meta"><span>1-20 בספטמבר</span><span>ציון 86</span></span>
-          <span class="s-enter">כניסה לעולם <span aria-hidden="true">←</span></span>
+          <span class="s-enter">תצוגה מקדימה <span aria-hidden="true">←</span></span>
         </span>
-      </a>
-      <a class="slice" href="#japan" data-go="japan" style="--i:3">
+      </button>
+      <button type="button" class="slice" data-preview="japan" data-go="japan" aria-expanded="false" aria-controls="gate-preview" style="--i:3">
         <img src="images/japan-hero-0.jpg" alt="" decoding="async">
         <span class="s-shade" aria-hidden="true"></span>
         <span class="s-rank" dir="ltr">04</span>
@@ -84,10 +87,10 @@
           <span class="s-code" dir="ltr">TLV → HND</span>
           <span class="s-name">יפן</span>
           <span class="s-meta"><span>15-30 בספטמבר</span><span>ציון 80</span></span>
-          <span class="s-enter">כניסה לעולם <span aria-hidden="true">←</span></span>
+          <span class="s-enter">תצוגה מקדימה <span aria-hidden="true">←</span></span>
         </span>
-      </a>
-      <a class="slice" href="#peru" data-go="peru" style="--i:4">
+      </button>
+      <button type="button" class="slice" data-preview="peru" data-go="peru" aria-expanded="false" aria-controls="gate-preview" style="--i:4">
         <img src="images/peru-hero-0.jpg" alt="" decoding="async">
         <span class="s-shade" aria-hidden="true"></span>
         <span class="s-rank" dir="ltr">05</span>
@@ -96,10 +99,10 @@
           <span class="s-code" dir="ltr">TLV → LIM</span>
           <span class="s-name">ארגנטינה ופרו</span>
           <span class="s-meta"><span>15-30 בספטמבר</span><span>ציון 76</span></span>
-          <span class="s-enter">כניסה לעולם <span aria-hidden="true">←</span></span>
+          <span class="s-enter">תצוגה מקדימה <span aria-hidden="true">←</span></span>
         </span>
-      </a>
-      <a class="slice" href="#taiwan" data-go="taiwan" style="--i:5">
+      </button>
+      <button type="button" class="slice" data-preview="taiwan" data-go="taiwan" aria-expanded="false" aria-controls="gate-preview" style="--i:5">
         <img src="images/taiwan-hero-0.jpg" alt="" decoding="async">
         <span class="s-shade" aria-hidden="true"></span>
         <span class="s-rank" dir="ltr">06</span>
@@ -108,10 +111,11 @@
           <span class="s-code" dir="ltr">TLV → TPE</span>
           <span class="s-name">טייוואן</span>
           <span class="s-meta"><span>ציון 72</span></span>
-          <span class="s-enter">כניסה לעולם <span aria-hidden="true">←</span></span>
+          <span class="s-enter">תצוגה מקדימה <span aria-hidden="true">←</span></span>
         </span>
-      </a>
+      </button>
     </div>
+    <section class="gate-preview" id="gate-preview" aria-label="תצוגה מקדימה של יעד" hidden></section>
   </section>
 
   <main class="home-main">
@@ -262,19 +266,6 @@
       <div class="brow" style="--acc:var(--c-japan)"><span>יפן</span><span class="track"><i data-a="11000" data-b="18000"></i></span><b class="money" data-usd="11000-18000"></b></div>
     </div>
 
-    <h2 style="margin-top:60px">יעדים שנבדקו ונפסלו</h2>
-    <div class="grid3">
-      <div class="x"><h4 role="heading" aria-level="3">האיים המלדיביים</h4><p>איסור כניסה לבעלי דרכון ישראלי, והנשיא הבהיר בנובמבר 2026 שהוא נשאר בתוקף.</p></div>
-      <div class="x"><h4 role="heading" aria-level="3">באלי ואינדונזיה</h4><p>אין יחסים דיפלומטיים. הכניסה מחייבת ויזה מיוחדת שמאושרת פרטנית ובקושי רב.</p></div>
-      <div class="x"><h4 role="heading" aria-level="3">מלזיה</h4><p>לא מאפשרת כניסה לבעלי דרכון ישראלי.</p></div>
-      <div class="x"><h4 role="heading" aria-level="3">הפיליפינים</h4><p>ספטמבר הוא שיא עונת הטייפונים, ולקו של אל על למנילה עדיין אין מועד.</p></div>
-      <div class="x"><h4 role="heading" aria-level="3">מרכז וייטנאם</h4><p>הוי אן ודה נאנג נמצאות בתחילת עונת השיטפונות. צפון וייטנאם יפה בסוף ספטמבר ואפשרי כתוספת מבנגקוק.</p></div>
-      <div class="x"><h4 role="heading" aria-level="3">סרי לנקה</h4><p>החוף המזרחי בעונה, אבל אין טיסת אל על ויש חיכוכים מתמשכים עם ישראלים בכמה אזורים.</p></div>
-      <div class="x"><h4 role="heading" aria-level="3">הודו</h4><p>שאריות מונסון בספטמבר, ואל על לא טסה כרגע להודו. מתאימה יותר מאוקטובר.</p></div>
-      <div class="x"><h4 role="heading" aria-level="3">דרום אפריקה ונמיביה</h4><p>אל על הפסיקה לטוס ליוהנסבורג, ובנוסף יש אזהרת מסע.</p></div>
-      <div class="x"><h4 role="heading" aria-level="3">מקסיקו והקריביים</h4><p>ספטמבר הוא שיא עונת ההוריקנים.</p></div>
-      <div class="x"><h4 role="heading" aria-level="3">ג׳ורג׳יה, טורקיה, מרוקו</h4><p>יעדים טובים, אבל קרובים מדי. השובר יתבזבז על טיסה קצרה.</p></div>
-    </div>
   </div>
 </section>
     <section class="block" id="final" style="padding-top:20px">
@@ -311,47 +302,13 @@
     </ol>
   </div>
 </section>
-    <section class="block" id="sources" style="padding-top:10px">
-  <div class="wrap">
-    <h2 style="font-size:30px">מה מבוסס ומה הערכה</h2>
-    <div class="prose">
-      <p>מבוסס על מקורות: דרישות הכניסה, מועדי החגים, נתוני מזג האוויר, קווי הטיסה, מחירי טיסות ההמשך ומחירי המלונות שמסומנים בתגית ירוקה. הערכה: מחירי אוכל, תחבורה ואטרקציות, סיכומי העלות, זמני נסיעה בין בסיסים וההמרה לשקלים. מחירי מלונות הם צילומי מצב מאתרי השוואה ומשתנים לפי תאריך. ציוני ההתאמה הם שיפוט מקצועי לפי הקריטריונים שלך.</p>
-    </div>
-    <ul class="sources">
-      <li><a href="https://www.pandatouring.com/china-visa-requirements/israel" target="_blank" rel="noopener">Panda Touring: דרישות ויזה לסין לבעלי דרכון ישראלי</a></li>
-      <li><a href="https://oravisa.com/blog/china-visa-israeli-passport-dubai/" target="_blank" rel="noopener">OraVisa: ההסכם בין ישראל לסין והפטור</a></li>
-      <li><a href="https://visarun.ai/b2c/china/israeli" target="_blank" rel="noopener">VisaRun: ויזה לסין וטביעות אצבע</a></li>
-      <li><a href="https://www.china-briefing.com/news/china-public-holiday-schedule-2027-official-calendar-working-days/" target="_blank" rel="noopener">China Briefing: לוח החגים הרשמי בסין ל־2027</a></li>
-      <li><a href="https://www.chinahighlights.com/zhangjiajie/weather/september.htm" target="_blank" rel="noopener">China Highlights: ג׳אנגג׳יאג׳ייה בספטמבר</a></li>
-      <li><a href="https://www.chinahighlights.com/weather/september.htm" target="_blank" rel="noopener">China Highlights: מזג האוויר בסין בספטמבר</a></li>
-      <li><a href="https://kimkim.com/c/china-in-september-travel-tips-weather-and-more" target="_blank" rel="noopener">kimkim: טייפונים בחופי דרום סין</a></li>
-      <li><a href="https://travelchinawith.me/china-facts/china-rainy-season-by-city/" target="_blank" rel="noopener">Travel China With Me: עונות הגשמים לפי עיר</a></li>
-      <li><a href="https://www.travelocity.com/es/5Estrellas-Chengdu-Hoteles.s50-0-d930.Guia-Viajes-Filter-Hoteles" target="_blank" rel="noopener">Travelocity: מחירי מלונות 5 כוכבים בצ׳נגדו</a></li>
-      <li><a href="https://www.kayak.com/flight-routes/Bangkok-Suvarnabhumi-BKK/Chengdu-CTU" target="_blank" rel="noopener">KAYAK: טיסות בנגקוק–צ׳נגדו</a></li>
-      <li><a href="https://www.ice.co.il/tourism/news/article/1052867" target="_blank" rel="noopener">אייס: היינאן איירליינס חוזרת לבייג׳ינג</a></li>
-      <li><a href="https://www.jpost.com/consumerism/article-895457" target="_blank" rel="noopener">ג׳רוזלם פוסט: קו אל על לסיאול</a></li>
-      <li><a href="https://aviationweek.com/air-transport/airports-networks/el-al-israel-boosts-asia-presence-amid-regulatory-scrutiny" target="_blank" rel="noopener">Aviation Week: התרחבות אל על באסיה</a></li>
-      <li><a href="https://entrybrief.com/il-passport/tw/" target="_blank" rel="noopener">EntryBrief: כניסה לטייוואן לבעלי דרכון ישראלי</a></li>
-      <li><a href="https://www.kiwi.com:443/us/cheap-flights/buenos-aires-buenos-aires-argentina/cusco-peru/" target="_blank" rel="noopener">Kiwi: טיסות בואנוס איירס–קוסקו</a></li>
-      <li><a href="https://www.kayak.com/flight-routes/Buenos-Aires-BUE/Lima-J-Chavez-Intl-LIM" target="_blank" rel="noopener">KAYAK: טיסות בואנוס איירס–לימה</a></li>
-      <li><a href="https://www.destination.com/research/luxury-per-dollar-index-2026" target="_blank" rel="noopener">destination.com: מדד היוקרה־לדולר 2026</a></li>
-      <li><a href="https://www.travelfish.org/weather/thailand/september" target="_blank" rel="noopener">Travelfish: תאילנד בספטמבר</a></li>
-      <li><a href="https://theaerahouse.com/journal/koh-samui-in-september/" target="_blank" rel="noopener">The Aera House: קו סמוי בספטמבר</a></li>
-      <li><a href="https://selfguidejapan.com/blog/japan-typhoon-season-2026" target="_blank" rel="noopener">Self Guide Japan: עונת הטייפונים ביפן</a></li>
-      <li><a href="https://luxuryhotelcompare.com/travel-guides/aman-tokyo-vs-park-hyatt-tokyo" target="_blank" rel="noopener">Luxury Hotel Compare: מחירי Aman ו־Park Hyatt בטוקיו</a></li>
-      <li><a href="https://passportnews.co.il/article/211781" target="_blank" rel="noopener">פספורט ניוז: אל על בדרום אמריקה</a></li>
-      <li><a href="https://www.thevisasearch.com/updates/maldives-israel-ban-2025" target="_blank" rel="noopener">The Visa Search: איסור הכניסה למלדיביים</a></li>
-      <li><a href="https://www.timesofisrael.com/el-al-said-to-nix-flights-to-south-africa-amid-drop-in-demand-icj-genocide-charge/" target="_blank" rel="noopener">טיימס אוף ישראל: אל על ויוהנסבורג</a></li>
-    </ul>
-  </div>
-</section>
   </main>
 
   <footer class="site-foot">
     <div class="wrap"><div class="wrap">
     <p>הוכן ב־9 בדצמבר 2026. קווי טיסה, תנאי כניסה ומחירים משתנים, ולכן כדאי לבדוק שוב לפני כל הזמנה. האיורים במסמך הם איורים מקוריים. לתמונות אמיתיות של כל מקום יש קישור בכל כרטיס חוויה.</p>
   </div>
-      <p class="credits">צילומים: Wikimedia Commons · <a href="https://commons.wikimedia.org/wiki/File:Zhangjiajie_National_Forest_Park.jpg" target="_blank" rel="noopener">Kuruman from Tokyo, Japan (CC BY 2.0)</a> · <a href="https://commons.wikimedia.org/wiki/File:Gyeonghoeru_(Royal_Banquet_Hall)_at_Gyeongbokgung_Palace,_Seoul.jpg" target="_blank" rel="noopener">Frank Schulenburg (CC BY-SA 4.0)</a> · <a href="https://commons.wikimedia.org/wiki/File:Landscape_in_Seoraksan_National_Park_1.jpg" target="_blank" rel="noopener">Christophe95 (CC BY-SA 4.0)</a> · <a href="https://commons.wikimedia.org/wiki/File:Maya_Bay,_Koh_Phi_Phi,_Krabi,_Thailand.jpg" target="_blank" rel="noopener">Vyacheslav Argenberg (CC BY 4.0)</a> · <a href="https://commons.wikimedia.org/wiki/File:Phra_That_Doi_Suthep_01.jpg" target="_blank" rel="noopener">ผู้สร้างสรรค์ผลงาน/ส่งข้อมูลเก็บในคลังข้อมูลเสรีวิกิมีเดียคอมมอนส์ - เทวประภาส ม (CC BY 3.0)</a> · <a href="https://commons.wikimedia.org/wiki/File:Bangkok_Skyline_from_Movenpick_Hotel,_Asok,_Bangkok_at_night.jpg" target="_blank" rel="noopener">Slyronit (CC BY-SA 4.0)</a> · <a href="https://commons.wikimedia.org/wiki/File:Torii_path_with_lantern_at_Fushimi_Inari_Taisha_Shrine,_Kyoto,_Japan.jpg" target="_blank" rel="noopener">Basile Morin (CC BY-SA 4.0)</a> · <a href="https://commons.wikimedia.org/wiki/File:Lake_Kawaguchiko_Sakura_Mount_Fuji_4.JPG" target="_blank" rel="noopener">Midori (CC BY 3.0)</a> · <a href="https://commons.wikimedia.org/wiki/File:Colorful_neon_street_signs_in_Kabukich%C5%8D,_Shinjuku,_Tokyo.jpg" target="_blank" rel="noopener">Basile Morin (CC BY-SA 4.0)</a> · <a href="https://commons.wikimedia.org/wiki/File:99_-_Machu_Picchu_-_Juin_2009.edit3.jpg" target="_blank" rel="noopener">Martin St-Amant (S23678) (CC BY-SA 3.0)</a> · <a href="https://commons.wikimedia.org/wiki/File:Perito_Moreno_Glacier_Patagonia_Argentina_Luca_Galuzzi_2005.JPG" target="_blank" rel="noopener">Luca Galuzzi (Lucag) (CC BY-SA 2.5)</a> · <a href="https://commons.wikimedia.org/wiki/File:Vinicunca,_Rainbow_Mountain.jpg" target="_blank" rel="noopener">Yifan Wang (CC BY 2.0)</a> · <a href="https://commons.wikimedia.org/wiki/File:Taroko-Gorge_Hualien_Taiwan_Pudu-Bridge-at-Taroko-National-Park-01.jpg" target="_blank" rel="noopener">CEphoto, Uwe Aranas (CC BY-SA 3.0)</a> · <a href="https://commons.wikimedia.org/wiki/File:Taipei_Taiwan_Taipei-101-Tower-01.jpg" target="_blank" rel="noopener">CEphoto, Uwe Aranas (CC BY-SA 3.0)</a> · <a href="https://commons.wikimedia.org/wiki/File:1_zhangjiajie_huangshizhai_wulingyuan_panorama_2012.jpg" target="_blank" rel="noopener">chensiyuan (CC BY-SA 4.0)</a> · <a href="https://commons.wikimedia.org/wiki/File:Tianmen_Mountain_20180326_100821.jpg" target="_blank" rel="noopener">Qa003qa003 (CC BY-SA 4.0)</a> · <a href="https://commons.wikimedia.org/wiki/File:Hongyadong_in_Chongqing.jpg" target="_blank" rel="noopener">Youyiy33 (CC BY-SA 4.0)</a> · <a href="https://commons.wikimedia.org/wiki/File:Chengdu_Sichuan_China_Panda-breeding-and-research-center-02.jpg" target="_blank" rel="noopener">CEphoto, Uwe Aranas (CC BY-SA 3.0)</a> · <a href="https://commons.wikimedia.org/wiki/File:Leshan_Giant_Buddha,_20161102.jpg" target="_blank" rel="noopener">王计 (CC BY 2.5)</a> · <a href="https://commons.wikimedia.org/wiki/File:Sino-Ocean_Taikoo_Li_Chengdu.jpg" target="_blank" rel="noopener">Baycrest (CC BY-SA 2.5)</a> · <a href="https://commons.wikimedia.org/wiki/File:Lujiazui_skyline_across_the_Huangpu_River_at_night_Shanghai_dllu.jpg" target="_blank" rel="noopener">Daniel Lu (User:dllu) (CC BY-SA 4.0)</a> · <a href="https://commons.wikimedia.org/wiki/File:Female_Hanbok_From_South_Korea.jpg" target="_blank" rel="noopener">IssamBarhoumi (CC BY-SA 4.0)</a> · <a href="https://commons.wikimedia.org/wiki/File:Seoul,_Jongno_District,_Gwangjang_Market,_Jeon.jpg" target="_blank" rel="noopener">Dr. Thomas Liptak (CC BY-SA 4.0)</a> · <a href="https://commons.wikimedia.org/wiki/File:Flowery_cafe_in_Seongsu-dong.jpg" target="_blank" rel="noopener">CartoonChess (CC BY-SA 4.0)</a> · <a href="https://commons.wikimedia.org/wiki/File:Hongdae_Party_District_at_Night,_Seoul.jpg" target="_blank" rel="noopener">Ken Eckert (CC BY-SA 4.0)</a> · <a href="https://commons.wikimedia.org/wiki/File:Water_reflection_of_Donggung_Palace_in_Wolji_Pond_at_blue_hour_in_Gyeongju_South_Korea.jpg" target="_blank" rel="noopener">Basile Morin (CC BY-SA 4.0)</a> · <a href="https://commons.wikimedia.org/wiki/File:Colorful_houses_in_Gamcheon_Culture_Village_at_sunset_in_Busan_South_Korea.jpg" target="_blank" rel="noopener">Basile Morin (CC BY-SA 4.0)</a> · <a href="https://commons.wikimedia.org/wiki/File:Hydrangea_macrophylla_in_front_of_Seongsan_Ilchulbong_volcano_at_blue_hour_in_Jeju_Island_South_Korea.jpg" target="_blank" rel="noopener">Basile Morin (CC BY-SA 4.0)</a> · <a href="https://commons.wikimedia.org/wiki/File:Jeju-Manjanggul_Lava_Tube.jpg" target="_blank" rel="noopener">Olga Lipunova (CC BY-SA 3.0)</a> · <a href="https://commons.wikimedia.org/wiki/File:Bangkok_City_as_viewed_from_Octave_Rooftop_Bar_and_Lounge.jpg" target="_blank" rel="noopener">Wishva de Silva (CC BY-SA 4.0)</a> · <a href="https://commons.wikimedia.org/wiki/File:An_illuminated_ARUN_WAT_on_the_banks_of_the_Chao_Phraya_river_in_Bangkok_during_the_traditional_Loi_Krathong_festival_on_Nov.11_night..JPG" target="_blank" rel="noopener">An illuminated ARUN WAT on the banks of the Chao Phraya river in Bangkok during the traditional Loi Krathong festival on Nov.11 night..JPG (CC0)</a> · <a href="https://commons.wikimedia.org/wiki/File:Mu_Ko_Ang_Thong,_Island_in_the_sea,_Thailand.jpg" target="_blank" rel="noopener">Vyacheslav Argenberg (CC BY 4.0)</a> · <a href="https://commons.wikimedia.org/wiki/File:Excellent_visibility_with_Koh_Tao_and_even_Koh_Nangyuan_visible_in_the_far_distance.jpg" target="_blank" rel="noopener">User: (WT-shared) Alf Birnecker at  wts wikivoyage (CC BY-SA 1.0)</a> · <a href="https://commons.wikimedia.org/wiki/File:2024-10-20_Shinjuku_Golden_Gai_at_night.jpg" target="_blank" rel="noopener">Alexkom000 (CC BY 4.0)</a> · <a href="https://commons.wikimedia.org/wiki/File:Photos_at_teamlab_planets_tokyo.jpg" target="_blank" rel="noopener">Sasa0403 (CC BY-SA 4.0)</a> · <a href="https://commons.wikimedia.org/wiki/File:Biei_Blue-pond.jpg" target="_blank" rel="noopener">MaedaAkihiko (CC BY-SA 4.0)</a> · <a href="https://commons.wikimedia.org/wiki/File:Jigokudani_(Hell_Valley),_Noboribetsu_Onsen,_Hokkaido,_April_2023_10.jpg" target="_blank" rel="noopener">Calistemon (CC BY-SA 4.0)</a> · <a href="https://commons.wikimedia.org/wiki/File:Lake_Shikotsu,_Hokkaido;_August_2021_(05).jpg" target="_blank" rel="noopener">MIKI Yoshihito. (#mikiyoshihito) (CC BY 2.0)</a> · <a href="https://commons.wikimedia.org/wiki/File:Higashi_Chaya_district,_Kanazawa_(3809893551).jpg" target="_blank" rel="noopener">Andrea Schaffer from Sydney, Australia (CC BY 2.0)</a> · <a href="https://commons.wikimedia.org/wiki/File:Ogi_Shirakawa-g%C5%8D,_Gifu,_Japan.jpg" target="_blank" rel="noopener">663highland (CC BY 2.5)</a> · <a href="https://commons.wikimedia.org/wiki/File:Machu_Picchu,_Per%C3%BA,_2015-07-30,_DD_47.JPG" target="_blank" rel="noopener">Diego Delso (CC BY-SA 4.0)</a> · <a href="https://commons.wikimedia.org/wiki/File:Salineras_de_Maras,_Maras,_Per%C3%BA,_2015-07-30,_DD_17.JPG" target="_blank" rel="noopener">Diego Delso (CC BY-SA 4.0)</a> · <a href="https://commons.wikimedia.org/wiki/File:Lascar_Barrio_San_Blas_(San_Blas_neighbourhood)_at_dusk_(Cuzco)_(4577527173).jpg" target="_blank" rel="noopener">Jorge Láscar from Australia (CC BY 2.0)</a> · <a href="https://commons.wikimedia.org/wiki/File:Ceviche_de_Lenguado_(Lima,_Peru).jpg" target="_blank" rel="noopener">Yogma (CC BY 2.0)</a> · <a href="https://commons.wikimedia.org/wiki/File:La_Marina_Lighthouse_cliffside_(Unsplash).jpg" target="_blank" rel="noopener">Dan Gold danielcgold (CC0)</a> · <a href="https://commons.wikimedia.org/wiki/File:Milonga,_Buenos_Aires.JPG" target="_blank" rel="noopener">Ilan Costica (CC BY-SA 3.0)</a> · <a href="https://commons.wikimedia.org/wiki/File:Iguazu_Falls_-_Devil%27s_Throat.jpg" target="_blank" rel="noopener">P. Hughes (CC BY 4.0)</a> · <a href="https://commons.wikimedia.org/wiki/File:East_Entrance_of_Raohe_Street_Night_Market_20060118_night.jpg" target="_blank" rel="noopener">Fauzty (CC BY-SA 4.0)</a> · <a href="https://commons.wikimedia.org/wiki/File:Jiufen,_November_27,_2024_-_181.jpg" target="_blank" rel="noopener">Another Believer (CC BY-SA 4.0)</a> · <a href="https://commons.wikimedia.org/wiki/File:Beitou_Hot_Spring_Museum_-_1150403.jpg" target="_blank" rel="noopener">Allervous (CC BY-SA 4.0)</a> · <a href="https://commons.wikimedia.org/wiki/File:Taipei_101_from_Elephant_Mountain_-_panoramio_(2).jpg" target="_blank" rel="noopener">AwOiSoAk KaOsIoWa (CC BY-SA 3.0)</a> · <a href="https://commons.wikimedia.org/wiki/File:Chongqing_Night_Yuzhong.jpg" target="_blank" rel="noopener">Jonipoon (CC BY 3.0)</a> · <a href="https://commons.wikimedia.org/wiki/File:Shanghai_-_Yu_Garden_-_0035.jpg" target="_blank" rel="noopener">Stefan Fussan (CC BY-SA 3.0)</a> · <a href="https://commons.wikimedia.org/wiki/File:Bukchon-ro_11-gil_street_with_hanok_houses_at_blue_hour_in_Bukchon_Hanok_Village_Seoul.jpg" target="_blank" rel="noopener">Basile Morin (CC BY-SA 4.0)</a> · <a href="https://commons.wikimedia.org/wiki/File:Nantou-County_Taiwan_Sun-Moon-Lake-Ropeway-02.jpg" target="_blank" rel="noopener">CEphoto, Uwe Aranas (CC BY-SA 3.0)</a> · <a href="https://commons.wikimedia.org/wiki/File:Elephant_Nature_Park_-_Chiang-Mai,_Thailand_(49419104227).jpg" target="_blank" rel="noopener">Nina R from Africa (CC BY 2.0)</a> · <a href="https://commons.wikimedia.org/wiki/File:Chiang_Rai_-_Wat_Rong_Khun_%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B8%A3%E0%B9%88%E0%B8%AD%E0%B8%87%E0%B8%82%E0%B8%B8%E0%B9%88%E0%B8%99_(2026)_-_img_11.jpg" target="_blank" rel="noopener">Chainwit. (CC BY 4.0)</a> · <a href="https://commons.wikimedia.org/wiki/File:Koh_Samui,_Chaweng_Beach_(6217872086).jpg" target="_blank" rel="noopener">Fabio Achilli from Milano, Italy (CC BY 2.0)</a> · <a href="https://commons.wikimedia.org/wiki/File:Wulongtianshengsanqiao.JPG" target="_blank" rel="noopener">Brookqi (Public domain)</a></p>
+      <a class="foot-link" href="sources.html">מקורות וקרדיטים לתמונות</a>
     </div>
   </footer>
 </div>
@@ -405,7 +362,7 @@
       </aside>
     </div>
 
-    <div class="w-window" aria-hidden="true"><img src="images/china-hero-1.jpg" alt="" loading="lazy" decoding="async"></div><h3 class="sec">המקומות המטורפים</h3>
+    <div class="w-window w-dn" aria-hidden="true"><img src="images/china-day.jpg" alt="" loading="lazy" decoding="async"><div class="dn-night"><div class="dn-in"><img data-src="images/china-night.jpg" alt="" decoding="async"></div><span class="dn-edge"></span></div><div class="dn-tags"><span>יום</span><b>שנגחאי</b><span>לילה</span></div></div><h3 class="sec">המקומות המטורפים</h3>
     <div class="xp">
       <article class="xcard"><div class="x-img"><img src="images/china-xp-0.jpg" alt="הרי אווטאר בוולינגיואן" loading="lazy" decoding="async"></div><div class="x-body"><div class="ic">⛰️</div><div class="where">ג׳אנגג׳יאג׳ייה</div><h4>הרי אווטאר בוולינגיואן</h4><p>אלפי עמודי אבן חול עם עצים בראשם, שמזדקרים מתוך הערפל. עולים במעלית באילונג החיצונית, שצמודה לצוק, והולכים על שבילים מרוצפים בין תצפיות. זה הנוף ששימש השראה לסרט אווטאר.</p><a class="ph" href="https://www.google.com/search?tbm=isch&q=Zhangjiajie+Wulingyuan+Avatar+mountains" target="_blank" rel="noopener">עוד תמונות<span aria-hidden="true"> ↗</span></a></div></article>
       <article class="xcard"><div class="x-img"><img src="images/china-xp-1.jpg" alt="הר טיאנמן" loading="lazy" decoding="async"></div><div class="x-body"><div class="ic">🚡</div><div class="where">ג׳אנגג׳יאג׳ייה</div><h4>הר טיאנמן</h4><p>רכבל ארוך במיוחד שמטפס מהעיר אל ההר, שביל זכוכית שתלוי על קיר הצוק, וקשת סלע ענקית שנקראת שער השמיים. יום שלם של וואו, כמעט בלי הליכה.</p><a class="ph" href="https://www.google.com/search?tbm=isch&q=Tianmen+Mountain+glass+skywalk+cable+car" target="_blank" rel="noopener">עוד תמונות<span aria-hidden="true"> ↗</span></a></div></article>
@@ -530,7 +487,7 @@
       </aside>
     </div>
 
-    <div class="w-window" aria-hidden="true"><img src="images/korea-hero-1.jpg" alt="" loading="lazy" decoding="async"></div><h3 class="sec">המקומות המטורפים</h3>
+    <div class="w-window w-dn" aria-hidden="true"><img src="images/korea-day.jpg" alt="" loading="lazy" decoding="async"><div class="dn-night"><div class="dn-in"><img data-src="images/korea-night.jpg" alt="" decoding="async"></div><span class="dn-edge"></span></div><div class="dn-tags"><span>יום</span><b>סיאול</b><span>לילה</span></div></div><h3 class="sec">המקומות המטורפים</h3>
     <div class="xp">
       <article class="xcard"><div class="x-img"><img src="images/korea-xp-0.jpg" alt="ארמון גיונגבוקגונג ובוקצ׳ון" loading="lazy" decoding="async"></div><div class="x-body"><div class="ic">🏯</div><div class="where">סיאול</div><h4>ארמון גיונגבוקגונג ובוקצ׳ון</h4><p>שוכרים האנבוק, הלבוש המסורתי, ומסתובבים בארמון ובסמטאות של בתי העץ הישנים. במקומות רבים הכניסה בלבוש מסורתי חינם.</p><a class="ph" href="https://www.google.com/search?tbm=isch&q=Gyeongbokgung+hanbok+Bukchon" target="_blank" rel="noopener">עוד תמונות<span aria-hidden="true"> ↗</span></a></div></article>
       <article class="xcard"><div class="x-img"><img src="images/korea-xp-1.jpg" alt="שוק גוואנג׳אנג" loading="lazy" decoding="async"></div><div class="x-body"><div class="ic">🍢</div><div class="where">סיאול</div><h4>שוק גוואנג׳אנג</h4><p>יושבים על ספסל מול הדוכן ואוכלים פנקייק שעועית מטוגן, קימבאפ קטן ויוקהווה, טרטר בקר קוריאני. אחד השווקים הכי חיים באסיה.</p><a class="ph" href="https://www.google.com/search?tbm=isch&q=Gwangjang+Market+Seoul+food" target="_blank" rel="noopener">עוד תמונות<span aria-hidden="true"> ↗</span></a></div></article>
@@ -647,7 +604,7 @@
       </aside>
     </div>
 
-    <div class="w-window" aria-hidden="true"><img src="images/thai-hero-1.jpg" alt="" loading="lazy" decoding="async"></div><h3 class="sec">המקומות המטורפים</h3>
+    <div class="w-window w-dn" aria-hidden="true"><img src="images/thai-day.jpg" alt="" loading="lazy" decoding="async"><div class="dn-night"><div class="dn-in"><img data-src="images/thai-night.jpg" alt="" decoding="async"></div><span class="dn-edge"></span></div><div class="dn-tags"><span>יום</span><b>בנגקוק</b><span>לילה</span></div></div><h3 class="sec">המקומות המטורפים</h3>
     <div class="xp">
       <article class="xcard"><div class="x-img"><img src="images/thai-xp-0.jpg" alt="ברי גג וצ׳יינה טאון בלילה" loading="lazy" decoding="async"></div><div class="x-body"><div class="ic">🍸</div><div class="where">בנגקוק</div><h4>ברי גג וצ׳יינה טאון בלילה</h4><p>שקיעה בבר בקומה ה־60, ואז ירידה לרחוב יאוורט, שבו דוכני האוכל של צ׳יינה טאון נדלקים בלילה. יש כאן מסעדות רחוב עם כוכב מישלן.</p><a class="ph" href="https://www.google.com/search?tbm=isch&q=Bangkok+rooftop+bar+Yaowarat+night" target="_blank" rel="noopener">עוד תמונות<span aria-hidden="true"> ↗</span></a></div></article>
       <article class="xcard"><div class="x-img"><img src="images/thai-xp-1.jpg" alt="וואט ארון ושייט בנהר" loading="lazy" decoding="async"></div><div class="x-body"><div class="ic">🛕</div><div class="where">בנגקוק</div><h4>וואט ארון ושייט בנהר</h4><p>סירת נהר בין המקדשים, וואט פו עם הבודהה השוכב, וערב מול וואט ארון המואר.</p><a class="ph" href="https://www.google.com/search?tbm=isch&q=Wat+Arun+night+Chao+Phraya" target="_blank" rel="noopener">עוד תמונות<span aria-hidden="true"> ↗</span></a></div></article>
@@ -760,7 +717,7 @@
       </aside>
     </div>
 
-    <div class="w-window" aria-hidden="true"><img src="images/japan-hero-1.jpg" alt="" loading="lazy" decoding="async"></div><h3 class="sec">המקומות המטורפים</h3>
+    <div class="w-window w-dn" aria-hidden="true"><img src="images/japan-day.jpg" alt="" loading="lazy" decoding="async"><div class="dn-night"><div class="dn-in"><img data-src="images/japan-night.jpg" alt="" decoding="async"></div><span class="dn-edge"></span></div><div class="dn-tags"><span>יום</span><b>טוקיו</b><span>לילה</span></div></div><h3 class="sec">המקומות המטורפים</h3>
     <div class="xp">
       <article class="xcard"><div class="x-img"><img src="images/japan-xp-0.jpg" alt="שינג׳וקו ושיבויה בלילה" loading="lazy" decoding="async"></div><div class="x-body"><div class="ic">🌆</div><div class="where">טוקיו</div><h4>שינג׳וקו ושיבויה בלילה</h4><p>הצומת של שיבויה, סמטאות הברים הזעירים של גולדן גאי, וארוחת אומקאסה של שף מול הדלפק.</p><a class="ph" href="https://www.google.com/search?tbm=isch&q=Shinjuku+Golden+Gai+night" target="_blank" rel="noopener">עוד תמונות<span aria-hidden="true"> ↗</span></a></div></article>
       <article class="xcard"><div class="x-img"><img src="images/japan-xp-1.jpg" alt="teamLab" loading="lazy" decoding="async"></div><div class="x-body"><div class="ic">💡</div><div class="where">טוקיו</div><h4>teamLab</h4><p>מוזיאון אמנות דיגיטלית שבו הולכים בתוך מים, אור ופרחים מוקרנים. חוויה שלא דומה לשום דבר.</p><a class="ph" href="https://www.google.com/search?tbm=isch&q=teamLab+Planets+Tokyo" target="_blank" rel="noopener">עוד תמונות<span aria-hidden="true"> ↗</span></a></div></article>
@@ -985,7 +942,7 @@
         </dl>
       </aside>
     </div>
-    <div class="w-window" aria-hidden="true"><img src="images/taiwan-hero-1.jpg" alt="" loading="lazy" decoding="async"></div><h3 class="sec">המקומות המטורפים</h3>
+    <div class="w-window w-dn" aria-hidden="true"><img src="images/taiwan-day.jpg" alt="" loading="lazy" decoding="async"><div class="dn-night"><div class="dn-in"><img data-src="images/taiwan-night.jpg" alt="" decoding="async"></div><span class="dn-edge"></span></div><div class="dn-tags"><span>יום</span><b>טאיפיי</b><span>לילה</span></div></div><h3 class="sec">המקומות המטורפים</h3>
     <div class="xp">
       <article class="xcard"><div class="x-img"><img src="images/taiwan-xp-0.jpg" alt="שווקי הלילה" loading="lazy" decoding="async"></div><div class="x-body"><div class="ic">🥟</div><div class="where">טאיפיי</div><h4>שווקי הלילה</h4><p>ראוהה ושילין: כופתאות מרק, באו־בונים, תה עם פנינים ומנות שלא תמצאו בשום מקום אחר.</p><a class="ph" href="https://www.google.com/search?tbm=isch&q=Raohe+Night+Market+Taipei" target="_blank" rel="noopener">עוד תמונות<span aria-hidden="true"> ↗</span></a></div></article>
       <article class="xcard"><div class="x-img"><img src="images/taiwan-xp-1.jpg" alt="ג׳יופן" loading="lazy" decoding="async"></div><div class="x-body"><div class="ic">🍵</div><div class="where">טיול חצי יום</div><h4>ג׳יופן</h4><p>עיירה על צלע הר מעל הים, עם פנסים אדומים, מדרגות צרות ובתי תה מעץ.</p><a class="ph" href="https://www.google.com/search?tbm=isch&q=Jiufen+old+street+lanterns" target="_blank" rel="noopener">עוד תמונות<span aria-hidden="true"> ↗</span></a></div></article>
@@ -1088,5 +1045,7 @@
 </script>
 <script src="js/site.js"></script>
 <script src="js/wow.js"></script>
+<script src="js/home.js"></script>
+<script src="js/ambient.js"></script>
 </body>
 </html>

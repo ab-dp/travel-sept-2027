@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "gradient-text",
+        "value": "*",
+        "files": [
+          "css/site.css"
+        ],
+        "createdAt": "2026-12-09T00:48:39.759Z",
+        "reason": "User approved idea #2 (landscape photo shown through the country-name letters via background-clip:text); it is a photo fill, not a decorative gradient"
+      }
+    ]
+  }
+}

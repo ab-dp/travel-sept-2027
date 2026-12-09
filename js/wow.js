@@ -95,6 +95,7 @@
       requestAnimationFrame(function () { ov.classList.add('in'); raf = requestAnimationFrame(frame); });
       ov.addEventListener('click', finish);
       document.addEventListener('keydown', finish, true);
+      setTimeout(finish, DUR + 900); // never get stuck if frames are throttled
     });
   };
 

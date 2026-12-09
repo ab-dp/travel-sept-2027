@@ -258,20 +258,6 @@
   "artist": "Calistemon",
   "license": "CC BY-SA 4.0"
  },
- "japan-xp-4": {
-  "q": "Lake Toya Lake Shikotsu",
-  "title": "Lake Shikotsu, Hokkaido; August 2021 (05).jpg",
-  "page": "https://commons.wikimedia.org/wiki/File:Lake_Shikotsu,_Hokkaido;_August_2021_(05).jpg",
-  "artist": "MIKI Yoshihito. (#mikiyoshihito)",
-  "license": "CC BY 2.0"
- },
- "japan-xp-5": {
-  "q": "Kanazawa Higashi Chaya Kenrokuen",
-  "title": "Higashi Chaya district, Kanazawa (3809893551).jpg",
-  "page": "https://commons.wikimedia.org/wiki/File:Higashi_Chaya_district,_Kanazawa_(3809893551).jpg",
-  "artist": "Andrea Schaffer from Sydney, Australia",
-  "license": "CC BY 2.0"
- },
  "japan-xp-6": {
   "q": "Shirakawa-go village",
   "title": "Ogi Shirakawa-gō, Gifu, Japan.jpg",
@@ -411,5 +397,89 @@
   "page": "https://commons.wikimedia.org/wiki/File:Wulongtianshengsanqiao.JPG",
   "artist": "Brookqi",
   "license": "Public domain"
+ },
+ "china-day": {
+  "q": "Shanghai Pudong skyline day",
+  "title": "Pudong Shanghai November 2017 panorama.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Pudong_Shanghai_November_2017_panorama.jpg",
+  "artist": "King of Hearts",
+  "license": "CC BY-SA 4.0"
+ },
+ "china-night": {
+  "q": "Shanghai Bund night skyline",
+  "title": "Lujiazui skyline across the Huangpu River at night Shanghai dllu.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Lujiazui_skyline_across_the_Huangpu_River_at_night_Shanghai_dllu.jpg",
+  "artist": "Daniel Lu (User:dllu)",
+  "license": "CC BY-SA 4.0"
+ },
+ "korea-day": {
+  "q": "Seoul skyline Namsan Tower day",
+  "title": "View from Namsan Tower 1998.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:View_from_Namsan_Tower_1998.jpg",
+  "artist": "UNC - CFC - USFK",
+  "license": "CC BY 2.0"
+ },
+ "korea-night": {
+  "q": "Seoul skyline night",
+  "title": "Seoul night skyline 2018.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Seoul_night_skyline_2018.jpg",
+  "artist": "Takipoint123",
+  "license": "CC BY-SA 4.0"
+ },
+ "thai-night": {
+  "q": "Bangkok skyline night",
+  "title": "Bangkok Skyline from Movenpick Hotel, Asok, Bangkok at night.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Bangkok_Skyline_from_Movenpick_Hotel,_Asok,_Bangkok_at_night.jpg",
+  "artist": "Slyronit",
+  "license": "CC BY-SA 4.0"
+ },
+ "japan-night": {
+  "q": "Tokyo skyline night",
+  "title": "Tokyo Tower, Minato City.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Tokyo_Tower,_Minato_City.jpg",
+  "artist": "David Kernan",
+  "license": "CC BY 4.0"
+ },
+ "taiwan-day": {
+  "q": "Taipei 101 skyline day",
+  "title": "Taipei Taiwan Taipei-101-Tower-01.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Taipei_Taiwan_Taipei-101-Tower-01.jpg",
+  "artist": "CEphoto, Uwe Aranas",
+  "license": "CC BY-SA 3.0"
+ },
+ "taiwan-night": {
+  "q": "Taipei night skyline",
+  "title": "Taipei Night Skyline 20230402.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Taipei_Night_Skyline_20230402.jpg",
+  "artist": "xiangyang17",
+  "license": "CC BY-SA 2.0"
+ },
+ "thai-day": {
+  "q": "Bangkok Chao Phraya River skyline daytime",
+  "title": "Chao Phraya River and Bangkok skyline (101).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Chao_Phraya_River_and_Bangkok_skyline_(101).jpg",
+  "artist": "Gkm563",
+  "license": "CC0"
+ },
+ "japan-day": {
+  "q": "Shinjuku skyscrapers blue sky",
+  "title": "たのめーる 大塚商会 (11919215064).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:%E3%81%9F%E3%81%AE%E3%82%81%E3%83%BC%E3%82%8B_%E5%A4%A7%E5%A1%9A%E5%95%86%E4%BC%9A_(11919215064).jpg",
+  "artist": "Stephen Kelly",
+  "license": "CC BY 2.0"
+ },
+ "japan-xp-4": {
+  "q": "Lake Toya Hokkaido",
+  "title": "130922 Lake Toya Toyako Hokkaido Japan03s3.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:130922_Lake_Toya_Toyako_Hokkaido_Japan03s3.jpg",
+  "artist": "663highland",
+  "license": "CC BY 2.5"
+ },
+ "japan-xp-5": {
+  "q": "Kenrokuen garden Kanazawa",
+  "title": "Fountain Kenrokuen Garden Kanazawa Japan.JPG",
+  "page": "https://commons.wikimedia.org/wiki/File:Fountain_Kenrokuen_Garden_Kanazawa_Japan.JPG",
+  "artist": "Original uploader was Jovandavid at en.wikipedia",
+  "license": "CC BY-SA 3.0"
  }
 }
