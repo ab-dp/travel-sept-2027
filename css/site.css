@@ -626,3 +626,21 @@ body.touring .dock{opacity:.35; transition:opacity .4s}
 @media (max-width:760px){ .tour-btn span{display:none} .tour-btn{padding:0 12px} }
 @media (prefers-reduced-motion: reduce){ .takeoff{display:none} }
 .route-map text{direction:ltr; unicode-bidi:plaintext}
+/* presentation film: letterbox, chapter card, quiet chrome */
+body.touring::before, body.touring::after{content:""; position:fixed; left:0; right:0; height:5.5vh; background:#000; z-index:74; pointer-events:none; animation:lbIn 1s var(--ease-out) both}
+body.touring::before{top:0} body.touring::after{bottom:0}
+@keyframes lbIn{from{transform:scaleY(0)} to{transform:scaleY(1)}}
+body.touring .hud-top, body.touring .dock{opacity:0; pointer-events:none; transition:opacity .6s}
+body.touring .tour-pill{top:calc(5.5vh + 10px); opacity:.55; transition:opacity .3s}
+body.touring .tour-pill:hover{opacity:1}
+.tour-card{position:fixed; z-index:76; inset-inline-start:var(--gutter, 24px); bottom:calc(5.5vh + 28px); display:grid; gap:6px; color:#fff; pointer-events:none; opacity:0; text-shadow:0 2px 24px rgba(0,0,0,.6)}
+.tour-card .tc-num{font:500 13px/1 var(--mono, monospace); letter-spacing:.2em; opacity:.8}
+.tour-card .tc-name{font-size:clamp(28px, 4vw, 54px); font-weight:800; line-height:1}
+.tour-card.on{animation:tcIn 4.2s var(--ease-out) both}
+@keyframes tcIn{0%{opacity:0; transform:translateY(16px)} 15%,70%{opacity:1; transform:none} 100%{opacity:0; transform:translateY(-8px)}}
+@media (prefers-reduced-motion: reduce){ body.touring::before, body.touring::after, .tour-card.on{animation:none} .tour-card.on{opacity:1} }
+body:has(.takeoff) .hud-top{z-index:90}
+@media (max-width:760px){ .world{scrollbar-width:none} .world::-webkit-scrollbar{display:none} }
+/* comfortable touch targets */
+.brand{min-height:40px}
+.foot-link{display:inline-block; padding-block:12px}

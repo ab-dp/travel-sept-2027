@@ -239,3 +239,5 @@ body[data-world="taiwan"] .d-prog{background:#ffb347}
   .w-body .xcard{transition:none}
 }
 @media print{ .amb, .dn-night, .dn-tags, .rc-foot, .adv-bar, .st-stamp{display:none} }
+.amb img.was{animation:ambDrift 24s linear infinite alternate; animation-play-state:paused}
+@media (prefers-reduced-motion: reduce){ .amb img.was{animation:none} }

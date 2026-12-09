@@ -8,7 +8,7 @@
   var names = {};
   worlds.forEach(function (w) { names[w.dataset.world] = w.getAttribute('aria-label'); });
   var dock = document.querySelector('.dock');
-  var current = null, busy = false, lastRect = null, homeScroll = 0;
+  var current = null, busy = false, lastRect = null, homeScroll = 0, abortOpen = false;
 
   /* ---------- numbering for section headings ---------- */
   document.querySelectorAll('.home-main h2').forEach(function (h, i) { h.dataset.num = '0' + (i + 1); });
@@ -152,7 +152,7 @@
       w.__cycle = setInterval(function () {
         if (current !== w.dataset.world) return;
         imgs[k].classList.remove('on'); k = (k + 1) % imgs.length; imgs[k].classList.add('on');
-      }, 6500);
+      }, 4900);
     }
   }
 
@@ -183,7 +183,12 @@
     if (!prev && !afterTakeoff && !reduce && window.__takeoff) {
       busy = true;
       var keepRect = lastRect;
-      window.__takeoff(id).then(function () { busy = false; lastRect = null; openWorld(id, dir, true); });
+      abortOpen = false;
+      window.__takeoff(id).then(function () {
+        busy = false; lastRect = null;
+        if (abortOpen) { abortOpen = false; if (location.hash) history.pushState(null, '', location.pathname); return; }
+        openWorld(id, dir, true);
+      });
       void keepRect;
       return;
     }
@@ -225,29 +230,28 @@
   }
 
   function closeWorld(targetHash) {
+    // home pressed during the takeoff interlude: abort the flight instead of landing in the world
+    if (!current && busy && window.__takeoffAbort) { abortOpen = true; window.__takeoffAbort(); return; }
     if (!current) { if (targetHash) scrollToHome(targetHash); return; }
+    // a click mid-transition is queued, never dropped
+    if (busy) { setTimeout(function () { closeWorld(targetHash); }, 80); return; }
     var w = document.getElementById('w-' + current);
     busy = true;
     var slice = document.querySelector('.slice[data-go="' + current + '"]');
     body.classList.remove('locked'); body.dataset.view = 'gate'; delete body.dataset.world;
-    window.scrollTo(0, targetHash ? 0 : homeScroll);
-    var to = 'circle(0% at 50% 50%)';
-    if (slice && !targetHash) {
-      var r = slice.getBoundingClientRect(), vw = window.innerWidth, vh = window.innerHeight;
-      if (r.bottom > 0 && r.top < vh) to = 'inset(' + r.top + 'px ' + (vw - r.right) + 'px ' + (vh - r.bottom) + 'px ' + r.left + 'px round 18px)';
-    }
-    var from = to.indexOf('circle') === 0 ? 'circle(150% at 50% 50%)' : 'inset(0 0 0 0 round 0px)';
+    window.scrollTo({ top: targetHash ? 0 : homeScroll, behavior: 'instant' });
     dock.hidden = true;
-    var was = current; current = null;
+    current = null;
     document.title = 'ספטמבר 2027 · לאן טסים';
-    anim(w, [{ clipPath: from }, { clipPath: to }], { duration: 900, easing: 'cubic-bezier(.7,0,.2,1)' }).then(function () {
+    if (window.__routesResume) window.__routesResume();
+    // quick, light exit: the world lifts away and the gate is already live underneath
+    anim(w, [{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'scale(1.04)' }], { duration: 520, easing: 'cubic-bezier(.16,1,.3,1)', fill: 'forwards' }).then(function () {
       w.hidden = true; busy = false;
+      w.getAnimations().forEach(function (a) { a.cancel(); });
       document.dispatchEvent(new CustomEvent('world:closed', { detail: { id: w.dataset.world } }));
-      if (window.__routesResume) window.__routesResume();
       if (targetHash) scrollToHome(targetHash);
       else if (slice) slice.focus({ preventScroll: true });
     });
-    void was;
   }
 
   function scrollToHome(hash) {
@@ -262,7 +266,7 @@
   }
 
   function go(id, dir) {
-    if (busy) return;
+    if (busy) { setTimeout(function () { go(id, dir); }, 120); return; }
     pendingDir = dir;
     if (location.hash === '#' + id) route(dir); else location.hash = id;
   }
@@ -274,6 +278,8 @@
     var a = e.target.closest('a[href^="#"]');
     if (!a) return;
     var h = a.getAttribute('href').slice(1);
+    // home/top links pressed while the takeoff plays: cancel the flight
+    if (!current && busy && window.__takeoffAbort && ids.indexOf(h) < 0) { e.preventDefault(); closeWorld(null); return; }
     if (ids.indexOf(h) > -1) {
       e.preventDefault();
       if (!current) {

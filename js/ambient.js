@@ -117,12 +117,17 @@
   function show(st, url) {
     if (!url || url === st.want) return;
     st.want = url;
-    if (url === st.cur) { return; }
+    clearTimeout(st.later);
+    if (url === st.cur) return;
+    // never swap faster than the crossfade: a slot that is still fading out must not change its picture
+    var since = performance.now() - (st.last || 0);
+    if (since < 1700) { st.later = setTimeout(function () { var u = st.want; st.want = null; show(st, u); }, 1700 - since); return; }
     var nx = st.on === 0 ? 1 : 0, im = st.slots[nx];
     var swap = function () {
       if (st.want !== url) return;
-      st.slots.forEach(function (s, i) { s.classList.toggle('on', i === nx); });
-      st.on = nx; st.cur = url;
+      im.classList.remove('was'); void im.offsetWidth;
+      st.slots.forEach(function (s, i) { if (i === nx) s.classList.add('on'); else if (s.classList.contains('on')) { s.classList.remove('on'); s.classList.add('was'); } });
+      st.on = nx; st.cur = url; st.last = performance.now();
     };
     if (im.src === url) { swap(); return; }
     im.src = url;
@@ -175,7 +180,7 @@
       if (document.hidden || current !== id || st.live.size) return;
       st.hk = (st.hk + 1) % st.heroes.length;
       show(st, st.heroes[st.hk]);
-    }, 8000);
+    }, 6000);
   }
   function stop(id) {
     var st = states.get(id);

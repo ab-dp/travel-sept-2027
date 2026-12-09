@@ -281,3 +281,16 @@
 @media (max-width:760px){
   .slice.near .s-code{display:block; text-align:right}
 }
+/* outgoing crossfade layers keep their Ken Burns position instead of snapping back */
+.gate-bg img.was{animation:hmKen 11s linear both; animation-play-state:paused}
+.final-bg img.was{animation:hmKen 12s linear both; animation-play-state:paused}
+@media (prefers-reduced-motion: reduce){ .gate-bg img.was, .final-bg img.was{animation:none} }
+/* phones: the month calendar keeps its destination column pinned while the days scroll */
+@media (max-width:760px){
+  .home-main .calgrid{grid-template-columns:88px repeat(30, minmax(17px,1fr)); min-width:620px; font-size:12px}
+  .home-main .calgrid .lbl{position:sticky; right:0; z-index:2; background:var(--bg); font-size:13px; padding-inline-end:8px; align-self:stretch; display:flex; align-items:center}
+  .home-main .cal{scrollbar-width:thin}
+}
+@media (max-width:760px){
+  .home-main .cal .legend{position:sticky; right:0; width:calc(100vw - var(--gutter) * 2); box-sizing:border-box}
+}

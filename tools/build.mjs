@@ -102,7 +102,7 @@ function buildWorld(w) {
 
 // ---------- gate deck ----------
 const deck = W.map((w) => `
-      <button type="button" class="slice" data-preview="${w.id}" data-go="${w.id}" aria-expanded="false" aria-controls="gate-preview" style="--i:${+w.rank - 1}">
+      <a class="slice" href="#${w.id}" data-go="${w.id}" style="--i:${+w.rank - 1}">
         <img src="${img(w.id + '-hero-0', w.id + '-hero-0')}" alt="" decoding="async">
         <span class="s-shade" aria-hidden="true"></span>
         <span class="s-rank" dir="ltr">0${w.rank}</span>
@@ -111,9 +111,9 @@ const deck = W.map((w) => `
           <span class="s-code" dir="ltr">TLV → ${w.code}</span>
           <span class="s-name">${w.he}</span>
           <span class="s-meta">${w.when ? `<span>${w.when}</span>` : ""}<span>ציון ${w.score}</span></span>
-          <span class="s-enter">תצוגה מקדימה <span aria-hidden="true">←</span></span>
+          <span class="s-enter">כניסה לעולם <span aria-hidden="true">←</span></span>
         </span>
-      </button>`).join('');
+      </a>`).join('');
 
 // ranking passes get a photo strip
 let rank = rankHtml.replace(/<a class="pass" href="#(\w+)"([^>]*)>/g, (all, id, rest) =>
@@ -172,7 +172,6 @@ const html = `<!DOCTYPE html>
     </div>
     <div class="deck" id="gate-deck" role="group" tabindex="-1" aria-label="שישה יעדים לפי הדירוג">${deck}
     </div>
-    <section class="gate-preview" id="gate-preview" aria-label="תצוגה מקדימה של יעד" hidden></section>
   </section>
 
   <main class="home-main">

@@ -70,10 +70,11 @@
       }
       function finish() {
         if (done) return; done = true;
+        window.__takeoffAbort = null;
         cancelAnimationFrame(raf);
         window.__takeoffPoint = landingPoint();
         ov.removeEventListener('click', finish);
-        document.removeEventListener('keydown', finish, true);
+        document.removeEventListener('keydown', onKey, true);
         resolve();
         // let the world clip in above, then remove the overlay
         ov.classList.add('out');
@@ -94,7 +95,9 @@
       }
       requestAnimationFrame(function () { ov.classList.add('in'); raf = requestAnimationFrame(frame); });
       ov.addEventListener('click', finish);
-      document.addEventListener('keydown', finish, true);
+      function onKey(e) { if (e.key === 'Escape' && window.__takeoffAbort) nav.home(); else finish(); }
+      document.addEventListener('keydown', onKey, true);
+      window.__takeoffAbort = function () { window.__takeoffAbort = null; finish(); };
       setTimeout(finish, DUR + 900); // never get stuck if frames are throttled
     });
   };
@@ -249,54 +252,89 @@
   pill.innerHTML = '<span class="tp-dot"></span><span class="tp-text">מצב הצגה</span><span class="tp-bar"><i></i></span><button type="button">עצירה</button>';
   document.body.appendChild(pill);
 
-  var touring = false, timer = null, scrollRaf = null, tourIdx = 0, stepEnd = 0, stepLen = 1;
-  var wait = function (ms) { return new Promise(function (r) { stepLen = ms; stepEnd = performance.now() + ms; timer = setTimeout(r, ms); }); };
-  function glide(w, top, ms) {
+  var touring = false, timer = null, scrollRaf = null, tourIdx = 0, stepEnd = 0, stepLen = 1, runId = 0;
+  var cards = document.createElement('div');
+  cards.className = 'tour-card'; cards.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(cards);
+  var wait = function (ms) { return new Promise(function (r) { timer = setTimeout(r, ms); }); };
+  function progress(t0, len) { stepEnd = t0 + len; stepLen = len; }
+
+  // continuous camera move: a trapezoid speed profile (soft start, steady cruise, soft landing)
+  function cruise(w, ms, my) {
     return new Promise(function (res) {
-      var from = w.scrollTop, t0 = performance.now();
+      var from = w.scrollTop, to = w.scrollHeight - w.clientHeight, dist = to - from, t0 = performance.now(), ramp = Math.min(0.12, 1400 / ms);
+      if (dist <= 0) return res();
+      function pos(t) {
+        if (t < ramp) return (t * t) / (2 * ramp * (1 - ramp));
+        if (t > 1 - ramp) { var u = 1 - t; return 1 - (u * u) / (2 * ramp * (1 - ramp)); }
+        return (t - ramp / 2) / (1 - ramp);
+      }
       function f(now) {
-        if (!touring) return res();
+        if (!touring || my !== runId) return res();
         var t = Math.min((now - t0) / ms, 1);
-        w.scrollTop = from + (top - from) * ease(t);
+        // re-read the end each frame: lazy images can grow the page while we travel
+        to = w.scrollHeight - w.clientHeight; dist = to - from;
+        w.scrollTop = from + dist * pos(t);
         if (t < 1) scrollRaf = requestAnimationFrame(f); else res();
       }
       scrollRaf = requestAnimationFrame(f);
     });
   }
-  function until(fn) {
-    return new Promise(function (res) { (function chk() { if (!touring) return res(); if (fn()) res(); else timer = setTimeout(chk, 120); })(); });
-  }
-  function offsetIn(w, sel) { var e = w.querySelector(sel); return e ? e.getBoundingClientRect().top - w.getBoundingClientRect().top + w.scrollTop - 70 : null; }
-
-  async function playWorld(id) {
-    if (nav.current() !== id) nav.go(id);
-    await until(function () { return nav.current() === id && !nav.busy(); });
-    var w = document.getElementById('w-' + id);
-    if (!touring) return;
-    pill.querySelector('.tp-text').textContent = 'מצב הצגה · ' + nav.names[id];
-    await wait(3800);
-    var marks = ['.w-window', '.xp', '.route-map', '.trip'];
-    for (var i = 0; i < marks.length && touring; i++) {
-      var top = offsetIn(w, marks[i]);
-      if (top == null) continue;
-      await glide(w, top, 2400);
-      if (!touring) return;
-      await wait(marks[i] === '.route-map' ? 3200 : 2600);
+  // wait for the router; nudge it again if a transition swallowed the request
+  async function arrive(id, my) {
+    var t0 = performance.now(), asked = 0;
+    while (touring && my === runId) {
+      if (nav.current() === id && !nav.busy()) return true;
+      if (!nav.busy() && nav.current() !== id && performance.now() - asked > 2500) { asked = performance.now(); nav.go(id); }
+      if (performance.now() - t0 > 15000) return false;
+      await wait(100);
     }
+    return false;
+  }
+  function titleCard(id, i) {
+    cards.innerHTML = '<span class="tc-num" dir="ltr">0' + (i + 1) + ' / 0' + nav.ids.length + '</span><span class="tc-name">' + nav.names[id] + '</span>';
+    cards.classList.remove('on'); void cards.offsetWidth; cards.classList.add('on');
+  }
+
+  async function playWorld(id, i, my) {
+    if (!(await arrive(id, my))) return;
+    var w = document.getElementById('w-' + id);
+    pill.querySelector('.tp-text').textContent = nav.names[id];
+    titleCard(id, i);
+    var travel = w.scrollHeight - w.clientHeight;
+    var ms = Math.max(14000, Math.min(32000, travel / 0.38)); // about 380px a second: a steady camera glide
+    var hold = 1700, land = 1000;
+    progress(performance.now(), hold + ms + land);
+    await wait(hold);
+    if (!touring || my !== runId) return;
+    await cruise(w, ms, my);
+    if (!touring || my !== runId) return;
+    await wait(land);
   }
   async function tour() {
+    var my = ++runId;
     touring = true; document.body.classList.add('touring');
     pill.hidden = false; btn.setAttribute('aria-pressed', 'true');
-    for (; tourIdx < nav.ids.length && touring; tourIdx++) await playWorld(nav.ids[tourIdx]);
-    if (touring) { stop(); nav.home(); }
+    for (; tourIdx < nav.ids.length && touring && my === runId; tourIdx++) {
+      var id = nav.ids[tourIdx];
+      if (nav.current() !== id) nav.go(id);
+      await playWorld(id, tourIdx, my);
+    }
+    if (touring && my === runId) { stop(); nav.home(); }
   }
   function stop() {
     if (!touring) return;
-    touring = false; clearTimeout(timer); cancelAnimationFrame(scrollRaf);
-    document.body.classList.remove('touring');
+    touring = false; runId++; clearTimeout(timer); cancelAnimationFrame(scrollRaf);
+    document.body.classList.remove('touring'); cards.classList.remove('on');
     pill.hidden = true; btn.setAttribute('aria-pressed', 'false');
   }
-  function start() { if (touring) return; tourIdx = Math.max(0, nav.ids.indexOf(nav.current())); tour(); }
+  function start() {
+    if (touring) return;
+    var cur = nav.ids.indexOf(nav.current());
+    tourIdx = Math.max(0, cur);
+    if (cur > -1) document.getElementById('w-' + nav.current()).scrollTop = 0;
+    tour();
+  }
   btn.addEventListener('click', function (e) { e.stopPropagation(); touring ? stop() : start(); });
   pill.querySelector('button').addEventListener('click', function (e) { e.stopPropagation(); stop(); });
   ['wheel', 'touchstart', 'mousedown'].forEach(function (ev) {
