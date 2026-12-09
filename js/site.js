@@ -170,11 +170,19 @@
     return el.animate(kf, opt).finished.catch(function () {});
   }
 
-  function openWorld(id, dir) {
+  function openWorld(id, dir, afterTakeoff) {
     var w = document.getElementById('w-' + id);
     if (!w || busy || current === id) return;
-    busy = true;
     var prev = current ? document.getElementById('w-' + current) : null;
+    // flight takeoff interlude (js/wow.js) when entering from the gate
+    if (!prev && !afterTakeoff && !reduce && window.__takeoff) {
+      busy = true;
+      var keepRect = lastRect;
+      window.__takeoff(id).then(function () { busy = false; lastRect = null; openWorld(id, dir, true); });
+      void keepRect;
+      return;
+    }
+    busy = true;
     if (!prev) homeScroll = window.scrollY;
     setupWorld(w);
     w.hidden = false; w.scrollTop = 0;
@@ -193,9 +201,11 @@
       // RTL: "next" travels leftwards
       from = dir === 'prev' ? 'inset(0 0 0 100%)' : 'inset(0 100% 0 0)';
     } else {
-      from = 'circle(0% at 50% 50%)';
+      var tp = window.__takeoffPoint || '50% 50%';
+      window.__takeoffPoint = null;
+      from = 'circle(0% at ' + tp + ')';
     }
-    var to = from.indexOf('circle') === 0 ? 'circle(150% at 50% 50%)' : 'inset(0 0 0 0 round 0px)';
+    var to = from.indexOf('circle') === 0 ? 'circle(150% at ' + from.slice(from.indexOf(' at ') + 4, -1) + ')' : 'inset(0 0 0 0 round 0px)';
     var media = w.querySelector('.w-hero-media');
     anim(media, [{ transform: 'scale(1.25)' }, { transform: 'scale(1)' }], { duration: 1400, easing: 'cubic-bezier(.16,1,.3,1)' });
     var p1 = anim(w, [{ clipPath: from }, { clipPath: to }], { duration: prev ? 1000 : 1100, easing: 'cubic-bezier(.7,0,.2,1)' });
@@ -341,6 +351,15 @@
     }, { threshold: 0.1 });
     hs.forEach(function (el) { hio.observe(el); });
   }
+
+  /* ---------- hooks for js/wow.js ---------- */
+  window.__nav = {
+    go: function (id) { go(id, current ? (ids.indexOf(id) < ids.indexOf(current) ? 'prev' : 'next') : null); },
+    home: function () { history.pushState(null, '', location.pathname); closeWorld(null); },
+    current: function () { return current; },
+    busy: function () { return busy; },
+    ids: ids, names: names
+  };
 
   /* ---------- deep link on load ---------- */
   if (ids.indexOf(location.hash.slice(1)) > -1) openWorld(location.hash.slice(1));

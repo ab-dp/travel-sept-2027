@@ -208,6 +208,7 @@ ${W.map(buildWorld).join('\n')}
 ${legacyScript.trim()}
 </script>
 <script src="js/site.js"></script>
+<script src="js/wow.js"></script>
 </body>
 </html>
 `;

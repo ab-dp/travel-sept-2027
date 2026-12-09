@@ -556,3 +556,73 @@ body[data-world="japan"] .toggle button[aria-pressed="true"]{background:#17161a;
 }
 .hud-top{transition:background .35s, backdrop-filter .35s}
 .hud-top.scrolled{background:rgba(5,7,11,.82); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); border-bottom:1px solid var(--line)}
+
+/* =========================================================
+   WOW LAYER (js/wow.js)
+   ========================================================= */
+/* 1. takeoff interlude */
+.takeoff{position:fixed; inset:0; z-index:85; background:#05070b; display:grid; place-items:center; cursor:pointer; opacity:0; transition:opacity .35s}
+.takeoff.in{opacity:1}
+.takeoff.out{opacity:0; transition:opacity .7s .25s; pointer-events:none}
+.to-bg{position:absolute; inset:0; background-size:cover; background-position:center; opacity:.16; filter:blur(6px) saturate(1.2); transform:scale(1.15); animation:toBg 1.8s cubic-bezier(.16,1,.3,1) forwards}
+@keyframes toBg{to{transform:scale(1); opacity:.28}}
+.to-map{position:relative; width:min(1100px,96vw); height:auto}
+.to-grid line{stroke:rgba(255,255,255,.05); stroke-width:1}
+.to-dot{fill:rgba(255,255,255,.25)}
+.to-arc-ghost{fill:none; stroke:rgba(111,227,255,.14); stroke-width:1.5; stroke-dasharray:4 7}
+.to-arc{fill:none; stroke:#ffb547; stroke-width:2.5; stroke-linecap:round; filter:drop-shadow(0 0 6px rgba(255,181,71,.8))}
+.to-origin{fill:#ffb547}
+.to-target{fill:none; stroke:#fff; stroke-width:2; opacity:.5; transform-box:fill-box; transform-origin:center}
+.to-target.hit{animation:toHit .7s cubic-bezier(.16,1,.3,1) forwards}
+@keyframes toHit{0%{opacity:1; transform:scale(1)}100%{opacity:0; transform:scale(5)}}
+.to-plane{fill:#fff; filter:drop-shadow(0 0 8px rgba(255,255,255,.9))}
+.to-hud{position:absolute; top:clamp(70px,14vh,130px); left:50%; transform:translateX(-50%); display:flex; align-items:center; gap:14px; font:600 13px/1 var(--mono); letter-spacing:.3em; color:var(--muted)}
+.to-hud i{width:80px; height:1px; background:linear-gradient(270deg,#ffb547,transparent)}
+.to-name{position:absolute; bottom:clamp(60px,14vh,140px); left:0; right:0; text-align:center; font-weight:900; font-size:clamp(44px,8vw,110px); letter-spacing:-.04em; color:#fff; animation:toName 1.5s cubic-bezier(.16,1,.3,1) both .25s}
+@keyframes toName{from{opacity:0; transform:translateY(24px); letter-spacing:.1em}to{opacity:1; transform:none}}
+.to-skip{position:absolute; bottom:22px; left:0; right:0; text-align:center; font-size:12px; color:var(--muted); opacity:.6}
+
+/* 2. landscape inside the country name */
+.w-title-fill{--fy:50%; background-image:linear-gradient(rgba(255,255,255,.52),rgba(255,255,255,.38)), var(--fill); background-size:cover; background-position:center var(--fy);
+  -webkit-background-clip:text; background-clip:text; color:transparent !important; -webkit-text-fill-color:transparent;
+  text-shadow:none !important; filter:drop-shadow(0 2px 2px rgba(0,0,0,.35)) drop-shadow(0 10px 36px rgba(0,0,0,.6))}
+.world[data-world="korea"] .w-title-fill{filter:drop-shadow(0 0 14px rgba(255,77,151,.7)) drop-shadow(0 0 1px #fff)}
+
+/* 3. scroll-drawn route map */
+.route-map{position:relative; margin:4px 0 22px; border-radius:18px; overflow:hidden; border:1px solid var(--line); background:radial-gradient(120% 90% at 50% 40%, color-mix(in srgb,var(--acc) 9%, transparent), transparent 70%), color-mix(in srgb,var(--bg) 70%, #000)}
+.route-map svg{display:block; width:100%; height:auto}
+.rm-grid line{stroke:color-mix(in srgb,var(--ink) 7%, transparent); stroke-width:1}
+.rm-ticks text{font:500 11px var(--mono); fill:var(--muted); letter-spacing:.08em}
+.rm-ghost{fill:none; stroke:color-mix(in srgb,var(--ink) 18%, transparent); stroke-width:1.5; stroke-dasharray:3 7}
+.rm-path{fill:none; stroke:var(--acc); stroke-width:3; stroke-linecap:round; filter:drop-shadow(0 0 6px color-mix(in srgb,var(--acc) 70%, transparent))}
+.rm-plane{fill:var(--ink); transition:opacity .3s}
+.rm-stop .rm-pin{fill:color-mix(in srgb,var(--ink) 35%, transparent); transition:fill .4s}
+.rm-stop .rm-halo{fill:var(--acc); opacity:0; transform-box:fill-box; transform-origin:center; transform:scale(.3); transition:opacity .5s, transform .7s cubic-bezier(.16,1,.3,1)}
+.rm-stop text{opacity:0; transform:translateY(8px); transition:opacity .5s, transform .6s cubic-bezier(.16,1,.3,1)}
+.rm-name{font:800 22px var(--display); fill:var(--ink)}
+.rm-nights{font:500 14px var(--sans); fill:var(--acc)}
+.rm-stop.on .rm-pin{fill:var(--acc)}
+.rm-stop.on .rm-halo{opacity:.22; transform:scale(1)}
+.rm-stop.on text{opacity:1; transform:none}
+.rm-stop.dup .rm-halo{display:none}
+.world[data-world="japan"] .route-map{background:#fff}
+@media (max-width:760px){ .rm-name{font-size:34px} .rm-nights{font-size:24px} .rm-ticks text{font-size:18px} }
+
+/* 5. presentation tour */
+.tour-btn{display:flex; align-items:center; gap:8px; font:500 14px var(--sans); color:var(--ink); background:rgba(5,7,11,.5); border:1px solid var(--line); border-radius:999px; padding:0 16px; min-height:40px; cursor:pointer; backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); transition:background .25s, transform .2s}
+.tour-btn:hover{background:rgba(255,255,255,.12)}
+.tour-btn:active{transform:scale(.96)}
+.tour-btn svg{width:14px; height:14px; fill:var(--acc)}
+.tour-btn[aria-pressed="true"] svg{fill:#4fe0a0}
+body[data-view="world"] .tour-btn{margin-inline-start:auto}
+body[data-world="japan"] .tour-btn{background:rgba(242,238,230,.8); color:#17161a; border-color:rgba(0,0,0,.12)}
+.tour-pill{position:fixed; z-index:75; top:16px; left:50%; transform:translateX(-50%); display:flex; align-items:center; gap:12px; padding:8px 8px 8px 16px; border-radius:999px; background:rgba(10,12,16,.7); border:1px solid rgba(255,255,255,.14); backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px); color:#fff; font-size:13px}
+.tour-pill[hidden]{display:none}
+.tp-dot{width:8px; height:8px; border-radius:50%; background:#ff4b4b; animation:pulse 1.6s infinite}
+.tp-bar{width:70px; height:3px; border-radius:3px; background:rgba(255,255,255,.18); overflow:hidden}
+.tp-bar i{display:block; height:100%; background:#fff; transform-origin:right; transform:scaleX(0)}
+.tour-pill button{font:600 12px var(--sans); color:#000; background:#fff; border:0; border-radius:999px; padding:6px 12px; cursor:pointer}
+body.touring .dock{opacity:.35; transition:opacity .4s}
+@media (max-width:760px){ .tour-btn span{display:none} .tour-btn{padding:0 12px} }
+@media (prefers-reduced-motion: reduce){ .takeoff{display:none} }
+.route-map text{direction:ltr; unicode-bidi:plaintext}
