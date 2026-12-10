@@ -14,14 +14,14 @@
   var dest = {};
   (window.__DEST || []).forEach(function (d) { dest[d.id] = d; });
   var dock = document.querySelector('.dock');
-  var current = null, busy = false, lastRect = null, homeScroll = 0, abortOpen = false;
+  var current = null, busy = false, lastRect = null, homeScroll = 0;
 
   /* ---------- images: pick a variant of a <picture> for a given CSS width ---------- */
   // Reads the srcset of the image's <picture> and returns the smallest candidate that covers width * devicePixelRatio.
-  // AVIF when the browser already chose AVIF for a gate image (window.__avif), otherwise WebP.
+  // AVIF when the browser already chose AVIF for an opening image (window.__avif), otherwise WebP.
   var isAvif = function (im) { return /\.avif(\?|$)/.test(im.currentSrc || ''); };
   window.__avif = false;
-  document.querySelectorAll('.slice img').forEach(function (im) {
+  document.querySelectorAll('.op-shot img').forEach(function (im) {
     var check = function () { if (isAvif(im)) window.__avif = true; };
     if (im.complete) check(); else im.addEventListener('load', check, { once: true });
   });
@@ -155,23 +155,43 @@
     return Promise.race([a.finished.catch(function () {}), guard]);
   }
 
-  function openWorld(id, dir, afterTakeoff) {
+  /* ---------- the descent: altimeter shown while a world opens from the home page ---------- */
+  function altimeter(ms) {
+    var el = document.createElement('div');
+    el.className = 'alt'; el.setAttribute('aria-hidden', 'true');
+    el.innerHTML = '<i></i><b dir="ltr">10,000</b><small>מטר</small>';
+    document.body.appendChild(el);
+    var num = el.querySelector('b'), bar = el.querySelector('i'), t0 = performance.now();
+    (function frame(now) {
+      var k = Math.min((now - t0) / ms, 1), e = 1 - Math.pow(1 - k, 3);
+      num.textContent = Math.round(10000 * (1 - e)).toLocaleString('en-US');
+      bar.style.transform = 'scaleY(' + (1 - e) + ')';
+      if (k < 1) requestAnimationFrame(frame);
+      else el.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 260, fill: 'forwards' }).finished.then(function () { el.remove(); });
+    })(t0);
+  }
+  /* ---------- connecting flight: a short route strip between two worlds ---------- */
+  function km(a, b) {
+    var R = 6371, r = Math.PI / 180, dLat = (b[1] - a[1]) * r, dLon = (b[0] - a[0]) * r;
+    var h = Math.sin(dLat / 2) * Math.sin(dLat / 2) + Math.cos(a[1] * r) * Math.cos(b[1] * r) * Math.sin(dLon / 2) * Math.sin(dLon / 2);
+    return Math.round(2 * R * Math.asin(Math.sqrt(h)) / 10) * 10;
+  }
+  function hop(fromId, toId, ms) {
+    var a = dest[fromId] && dest[fromId].gateway, b = dest[toId] && dest[toId].gateway;
+    if (!a || !b) return;
+    var el = document.createElement('div');
+    el.className = 'hop'; el.setAttribute('aria-hidden', 'true');
+    el.innerHTML = '<span>' + a.name + '</span><i><b></b></i><span>' + b.name + '</span><small>' + km(a.lonlat, b.lonlat).toLocaleString('en-US') + ' ק״מ</small>';
+    document.body.appendChild(el);
+    el.animate([{ opacity: 0 }, { opacity: 1, offset: .2 }, { opacity: 1, offset: .75 }, { opacity: 0 }], { duration: ms + 400, easing: 'linear' }).finished.then(function () { el.remove(); });
+    el.querySelector('b').animate([{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: ms, easing: 'cubic-bezier(.7,0,.2,1)', fill: 'forwards' });
+  }
+
+  function openWorld(id, dir) {
     var w = document.getElementById('w-' + id);
     if (!w || busy || current === id) return;
     var prev = current ? document.getElementById('w-' + current) : null;
     window.__loadWorldFont(id);
-    // flight takeoff interlude (js/wow.js): only the first time the visitor leaves the gate in this session
-    if (!prev && !afterTakeoff && !reduce && window.__takeoff && !seenTakeoff()) {
-      busy = true;
-      abortOpen = false;
-      markTakeoff();
-      window.__takeoff(id).then(function () {
-        busy = false; lastRect = null;
-        if (abortOpen) { abortOpen = false; if (location.hash) history.pushState(null, '', location.pathname); return; }
-        openWorld(id, dir, true);
-      });
-      return;
-    }
     busy = true;
     if (!prev) homeScroll = window.scrollY;
     setupWorld(w);
@@ -192,14 +212,12 @@
     var vw = window.innerWidth, vh = window.innerHeight, from;
     if (!prev && lastRect) {
       var r = lastRect;
-      from = 'inset(' + r.top + 'px ' + (vw - r.right) + 'px ' + (vh - r.bottom) + 'px ' + r.left + 'px round 18px)';
+      from = 'inset(' + r.top + 'px ' + (vw - r.right) + 'px ' + (vh - r.bottom) + 'px ' + r.left + 'px round 28px)';
     } else if (prev) {
       // RTL: "next" travels leftwards
       from = dir === 'prev' ? 'inset(0 0 0 100%)' : 'inset(0 100% 0 0)';
     } else {
-      var tp = window.__takeoffPoint || '50% 50%';
-      window.__takeoffPoint = null;
-      from = 'circle(0% at ' + tp + ')';
+      from = 'circle(0% at 50% 50%)';
     }
     var to = from.indexOf('circle') === 0 ? 'circle(150% at ' + from.slice(from.indexOf(' at ') + 4, -1) + ')' : 'inset(0 0 0 0 round 0px)';
     var media = w.querySelector('.w-hero-media');
@@ -214,8 +232,12 @@
       lastRect = null;
       return;
     }
-    anim(media, [{ transform: 'scale(1.12)' }, { transform: 'scale(1)' }], { duration: 900, easing: 'cubic-bezier(.16,1,.3,1)' });
-    var p1 = anim(w, [{ clipPath: from }, { clipPath: to }], { duration: prev ? 600 : 800, easing: 'cubic-bezier(.7,0,.2,1)' });
+    // the descent: full length the first time in a visit, quick after that
+    var dur = prev ? 600 : dir === 'load' ? 300 : (seenDescent() ? 450 : 900);
+    if (!prev && dir !== 'load') { markDescent(); if (!reduce) altimeter(dur); }
+    else if (!reduce) hop(prev.dataset.world, id, dur);
+    anim(media, [{ transform: 'scale(1.12)' }, { transform: 'scale(1)' }], { duration: dur + 200, easing: 'cubic-bezier(.16,1,.3,1)' });
+    var p1 = anim(w, [{ clipPath: from }, { clipPath: to }], { duration: dur, easing: 'cubic-bezier(.7,0,.2,1)' });
     var p2 = prev ? anim(prev, [{ transform: 'none', opacity: 1 }, { transform: 'translateX(' + (dir === 'prev' ? '-8%' : '8%') + ') scale(.96)', opacity: .5 }], { duration: 600, easing: 'cubic-bezier(.7,0,.2,1)' }) : Promise.resolve();
     Promise.all([p1, p2]).then(function () {
       if (prev) { prev.hidden = true; prev.style.zIndex = ''; }
@@ -226,18 +248,16 @@
     lastRect = null;
   }
 
-  function seenTakeoff() { try { return sessionStorage.getItem('takeoff') === '1'; } catch (e) { return false; } }
-  function markTakeoff() { try { sessionStorage.setItem('takeoff', '1'); } catch (e) { /* storage blocked: the takeoff plays again, harmless */ } }
+  function seenDescent() { try { return sessionStorage.getItem('descent') === '1'; } catch (e) { return false; } }
+  function markDescent() { try { sessionStorage.setItem('descent', '1'); } catch (e) { /* storage blocked: the long descent plays again, harmless */ } }
 
   function closeWorld(targetHash) {
-    // home pressed during the takeoff interlude: abort the flight instead of landing in the world
-    if (!current && busy && window.__takeoffAbort) { abortOpen = true; window.__takeoffAbort(); return; }
     if (!current) { if (targetHash) scrollToHome(targetHash); return; }
     // a click mid-transition is queued, never dropped
     if (busy) { setTimeout(function () { closeWorld(targetHash); }, 80); return; }
     var w = document.getElementById('w-' + current);
     busy = true;
-    var slice = document.querySelector('.slice[data-go="' + current + '"]');
+    var entry = document.querySelector('.op-link[data-go="' + current + '"]');
     body.classList.remove('locked'); body.dataset.view = 'gate'; delete body.dataset.world;
     home.inert = false;
     window.scrollTo({ top: targetHash ? 0 : homeScroll, behavior: 'instant' });
@@ -251,7 +271,7 @@
       w.getAnimations().forEach(function (a) { a.cancel(); });
       document.dispatchEvent(new CustomEvent('world:closed', { detail: { id: w.dataset.world } }));
       if (targetHash) scrollToHome(targetHash);
-      else if (slice) slice.focus({ preventScroll: true });
+      else if (entry) entry.focus({ preventScroll: true });
     });
   }
 
@@ -274,18 +294,16 @@
   var pendingDir = null;
   window.addEventListener('hashchange', function () { route(pendingDir); pendingDir = null; });
 
-  // capture the slice rect for the zoom-from-card transition
+  // capture the clicked photo's rect: the world opens out of it
   document.addEventListener('click', function (e) {
     var a = e.target.closest('a[href^="#"]');
     if (!a) return;
     var h = a.getAttribute('href').slice(1);
-    // home/top links pressed while the takeoff plays: cancel the flight
-    if (!current && busy && window.__takeoffAbort && ids.indexOf(h) < 0) { e.preventDefault(); closeWorld(null); return; }
     if (ids.indexOf(h) > -1) {
       e.preventDefault();
       if (!current) {
-        var box = a.classList.contains('slice') || a.classList.contains('pass') ? a : null;
-        lastRect = box ? box.getBoundingClientRect() : null;
+        var box = a.classList.contains('op-link') || a.classList.contains('pass') ? a : null;
+        lastRect = a.classList.contains('op-link') && window.__openingRect ? window.__openingRect() : box ? box.getBoundingClientRect() : null;
       }
       var dir = current ? (ids.indexOf(h) < ids.indexOf(current) ? 'prev' : 'next') : null;
       go(h, dir);
@@ -366,13 +384,18 @@
   };
 
   /* ---------- deep link on load ---------- */
-  if (ids.indexOf(location.hash.slice(1)) > -1) openWorld(location.hash.slice(1));
+  if (ids.indexOf(location.hash.slice(1)) > -1) openWorld(location.hash.slice(1), 'load');
 })();
 
 /* top bar gets a solid backdrop once the home page scrolls */
 (function () {
   var hud = document.querySelector('.hud-top');
   if (!hud) return;
-  function upd() { hud.classList.toggle('scrolled', window.scrollY > 40 && document.body.dataset.view !== 'world'); }
+  var opening = document.getElementById('opening');
+  // stays transparent while the opening trailer fills the screen
+  function upd() {
+    var overFilm = opening && opening.dataset.active === '1'; // set by js/opening.js while the trailer is pinned
+    hud.classList.toggle('scrolled', window.scrollY > 40 && document.body.dataset.view !== 'world' && !overFilm);
+  }
   window.addEventListener('scroll', upd, { passive: true }); upd();
 })();

@@ -1,30 +1,10 @@
 /* =========================================================
-   HOME · gate, ranking board, boarding-pass finale
+   HOME · opening trailer, ranking board, boarding-pass finale
    Loads after site.css and overrides it. Behaviour lives in js/home.js.
    ========================================================= */
 
-/* ---------- 1. living backdrop ---------- */
-.gate-bg{position:absolute; inset:0; z-index:-3; overflow:hidden; background:var(--bg)}
-.gate-bg img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:0; transform:scale(1.06);
-  transition:opacity 1.8s var(--ease); filter:saturate(.85)}
-.gate-bg img.on{opacity:1; animation:hmKen 11s linear both}
-.gate-bg::after{content:""; position:absolute; inset:0;
-  background:
-    linear-gradient(to bottom, rgba(21,17,13,.72) 0%, rgba(21,17,13,.42) 38%, rgba(21,17,13,.62) 70%, var(--bg) 100%),
-    radial-gradient(80% 70% at 80% 30%, rgba(21,17,13,.3), rgba(21,17,13,.6))}
 @keyframes hmKen{from{transform:scale(1.04) translate3d(0,0,0)} to{transform:scale(1.16) translate3d(-1.5%,-1%,0)}}
-.gate h1, .gate-lead{text-shadow:0 2px 30px rgba(0,0,0,.55)}
-.gate-lead{color:#e6ddd0}
-.gate-facts li{background:rgba(18,15,12,.55); border-color:rgba(255,255,255,.18)}
 
-/* ---------- deck: six equal slices, buttons ---------- */
-.slice{font:inherit; text-align:start; border:0; padding:0; cursor:pointer; background:#0b0e14; appearance:none;
-  box-shadow:0 0 0 1px rgba(255,255,255,.08) inset}
-.deck .slice:hover, .deck .slice:focus-visible{--grow:2.2}
-.slice.is-active{box-shadow:0 0 0 2px var(--acc-s, #fff) inset}
-.slice::after{content:""; position:absolute; inset-inline:18px; top:0; height:3px; border-radius:0 0 3px 3px; background:var(--acc-s); transform:scaleX(0); transition:transform .6s var(--ease-out)}
-.slice:hover::after, .slice:focus-visible::after, .slice.is-active::after{transform:scaleX(1)}
-.s-enter{min-height:40px; display:inline-flex; align-items:center}
 
 
 /* ---------- final call to action ---------- */
@@ -141,19 +121,7 @@
   .final-stage .win.b{border-radius:0 0 24px 24px; border-inline-start:0; border-top:2px dashed rgba(255,255,255,.35)}
 }
 @media (max-width:760px){
-  .gate{min-height:auto}
-  .deck{gap:10px}
   /* fixed height: the card nearest the centre only reveals its details, it never changes size (no layout shift) */
-  .slice, .slice:first-child, .slice.near{height:168px}
-  .slice img{transform:scale(1.04); transition:transform 1.2s var(--ease-out)}
-  .slice.near img{animation:hmKen 9s linear both}
-  .slice .s-meta, .slice .s-enter{display:none}
-  .slice.near .s-meta, .slice.near .s-enter{display:flex}
-  .slice.near .s-enter{display:inline-flex; opacity:1; transform:none}
-  .slice .s-info, .slice:not(:first-child) .s-info{padding:14px 18px}
-  .slice .s-rank, .slice:not(:first-child) .s-rank{top:14px; bottom:auto; inset-inline-end:14px; left:auto; right:auto}
-  .slice:first-child .s-enter{opacity:0}
-  .slice.near:first-child .s-enter{opacity:1}
 
   .final-stage{min-height:auto}
   .home-main .brow{grid-template-columns:96px 1fr}
@@ -162,9 +130,9 @@
 
 /* ---------- reduced motion: static fallbacks ---------- */
 @media (prefers-reduced-motion: reduce){
-  .gate-bg img.on, .final-bg img.on, .slice.near img{animation:none; transform:none}
-  .gate-bg img, .final-bg img, .bs-frame, .bs-frame img{transition:none}
-  .slice, .slice img, #rank .pass, #rank .pass .why{transition:none}
+  .final-bg img.on{animation:none; transform:none}
+  .final-bg img, .bs-frame, .bs-frame img{transition:none}
+  #rank .pass, #rank .pass .why{transition:none}
 }
 #rank .pass .kv b.money{direction:ltr; unicode-bidi:isolate; text-align:end}
 /* board: four columns so the destination keeps its width */
@@ -178,9 +146,8 @@
 }
 @media (max-width:900px){.board-stage{order:-1}}
 /* outgoing crossfade layers keep their Ken Burns position instead of snapping back */
-.gate-bg img.was{animation:hmKen 11s linear both; animation-play-state:paused}
 .final-bg img.was{animation:hmKen 12s linear both; animation-play-state:paused}
-@media (prefers-reduced-motion: reduce){ .gate-bg img.was, .final-bg img.was{animation:none} }
+@media (prefers-reduced-motion: reduce){ .final-bg img.was{animation:none} }
 /* phones: the month calendar keeps its destination column pinned while the days scroll */
 @media (max-width:760px){
   .home-main .calgrid{grid-template-columns:88px repeat(30, minmax(17px,1fr)); min-width:620px; font-size:12px}
@@ -192,5 +159,75 @@
 }
 /* phones: the boarding-pass route line fits on one line */
 @media (max-width:760px){ .final-stage .win.a::before{font-size:10px; letter-spacing:.08em} }
-/* sections below the gate are laid out only when they come near the screen (faster first paint on phones) */
+/* sections below the opening are laid out only when they come near the screen (faster first paint on phones) */
 .home-main > section, .site-foot{content-visibility:auto; contain-intrinsic-size:auto 900px}
+
+/* =========================================================
+   OPENING · title, the airplane window, and the six-shot trailer
+   Base = stacked shots (phones, reduced motion, no script).
+   .is-film (js/opening.js, wide screens) = pinned trailer seen through a window that opens.
+   ========================================================= */
+.opening{position:relative; isolation:isolate}
+.op-intro{padding-top:clamp(104px,16vh,160px); padding-bottom:clamp(40px,8vh,88px); display:grid; gap:18px; justify-items:start}
+.opening h1{margin:0; font-weight:200; font-size:clamp(54px,8.2vw,136px); line-height:.95; letter-spacing:-.02em; display:flex; flex-direction:column}
+.opening h1 .thin{font-weight:300; font-size:.46em; letter-spacing:0; color:var(--acc); margin-top:.22em}
+.gate-lead{margin:0; max-width:48ch; color:var(--muted); font-size:16px; line-height:1.75}
+.gate-facts{list-style:none; margin:4px 0 0; padding:0; display:flex; flex-wrap:wrap; gap:6px 0; font-size:14px; color:var(--ink)}
+.gate-facts li{display:inline-flex; align-items:center}
+.gate-facts li + li::before{content:""; width:4px; height:4px; border-radius:50%; background:var(--acc); margin-inline:14px; opacity:.8}
+
+.op-shots{list-style:none; margin:0; padding:0 var(--gutter); display:grid; gap:12px}
+.op-shot{position:relative; height:min(88svh,880px); border-radius:28px; overflow:hidden; background:#0f0c09}
+.op-link{position:absolute; inset:0; display:block; color:#fff; text-decoration:none}
+.op-link img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover}
+.op-shade{position:absolute; inset:0; background:linear-gradient(to top, rgba(14,11,8,.9) 0%, rgba(14,11,8,.55) 40%, rgba(14,11,8,0) 72%), linear-gradient(to left, rgba(14,11,8,.45) 0%, rgba(14,11,8,0) 55%)}
+.op-cap{text-shadow:0 1px 22px rgba(0,0,0,.45)}
+.op-cap{position:absolute; inset-inline:0; bottom:0; padding:clamp(22px,4vw,64px); display:grid; gap:10px; justify-items:start; max-width:min(100%,920px)}
+.op-rank{font-size:15px; letter-spacing:.08em; color:var(--acc); font-variant-numeric:tabular-nums}
+.op-native{font-size:clamp(20px,2vw,30px); opacity:.6; line-height:1}
+.op-name{font-family:var(--display); font-weight:500; font-size:clamp(56px,9vw,150px); line-height:.9; letter-spacing:-.02em}
+.op-shot[data-id="china"] .op-name{font-family:"Frank Ruhl Libre",var(--display); font-weight:900}
+.op-shot[data-id="korea"] .op-name{font-family:"Heebo",var(--sans); font-weight:900}
+.op-shot[data-id="thai"] .op-name{font-family:"Suez One",var(--display); font-weight:400}
+.op-shot[data-id="japan"] .op-name{font-family:"Bellefair",serif; font-weight:400}
+.op-shot[data-id="peru"] .op-name{font-family:"Secular One",var(--sans); font-weight:400}
+.op-shot[data-id="taiwan"] .op-name{font-family:"Karantina",var(--sans); font-weight:700; font-size:clamp(70px,11vw,180px)}
+.op-tag{font-family:var(--serif); font-weight:300; font-size:clamp(18px,1.7vw,24px); max-width:34ch; line-height:1.4; color:#f2ece2}
+.op-meta{display:flex; flex-wrap:wrap; font-size:14px; color:rgba(244,238,228,.78)}
+.op-meta span + span::before{content:"·"; margin-inline:10px; opacity:.7}
+.op-enter{margin-top:6px; display:inline-flex; align-items:center; gap:10px; min-height:44px; font-size:15px; font-weight:500; border-bottom:1px solid rgba(226,189,132,.6); color:var(--acc2)}
+.op-link:hover .op-enter, .op-link:focus-visible .op-enter{border-bottom-color:var(--acc2)}
+.op-ticks[hidden]{display:none}
+
+/* ---------- film mode: pinned trailer (wide screens, motion allowed) ---------- */
+.opening.is-film .op-stage{position:relative; height:100svh; overflow:hidden}
+.opening.is-film .op-intro{position:absolute; z-index:3; inset-block:0; inset-inline-start:0; width:min(52vw,760px); align-content:center; padding-block:96px 64px}
+.opening.is-film .op-window{position:absolute; inset:0; z-index:2;
+  /* the airplane window: a tall, deeply rounded opening on the far side of the title */
+  clip-path:inset(15vh 61vw 13vh 7vw round 15vw)}
+.opening.is-film .op-shots{padding:0; display:block; height:100%}
+.opening.is-film .op-shot{position:absolute; inset:0; height:auto; border-radius:0}
+.opening.is-film .op-cap{padding-bottom:clamp(96px,14vh,140px); padding-inline:var(--gutter)}
+.opening.is-film .op-ticks{position:absolute; z-index:4; inset-inline:var(--gutter); bottom:clamp(18px,3vh,30px)}
+.op-ticks ol{list-style:none; margin:0; padding:0; display:flex; gap:clamp(8px,1.6vw,26px); flex-wrap:wrap}
+.op-ticks button{font:500 14px/1 var(--sans); color:rgba(244,238,228,.62); background:none; border:0; border-top:1px solid rgba(244,238,228,.28); padding:12px 0 8px; min-height:44px; cursor:pointer; display:inline-flex; gap:8px; transition:color .3s, border-color .3s}
+.op-ticks button span{font-size:12px; opacity:.8}
+.op-ticks button[aria-current="true"]{color:#fff; border-top-color:var(--acc)}
+@media (hover:hover){ .op-ticks button:hover{color:#fff} }
+.op-ticks button:focus-visible{outline:2px solid var(--acc2); outline-offset:4px}
+
+/* ---------- phones ---------- */
+@media (max-width:760px){
+  .op-intro{padding-top:96px; padding-bottom:28px; gap:14px}
+  .opening h1{font-size:clamp(52px,16vw,84px)}
+  .op-shots{padding:0 12px; gap:10px}
+  .op-shot{height:82svh; border-radius:22px}
+  .op-cap{padding:22px 20px 18px; gap:8px}
+  .op-name{font-size:clamp(50px,15vw,76px)}
+}
+/* focus ring drawn inside the photo (the shot clips anything outside it) */
+.op-link:focus-visible{outline:none; box-shadow:none}
+.op-link:focus-visible .op-enter{outline:2px solid #fff; outline-offset:6px; border-radius:4px}
+/* the jump buttons sit on a soft dark floor so they read over any photo */
+.opening.is-film .op-ticks::before{content:""; position:absolute; z-index:-1; inset:auto calc(var(--gutter) * -1) calc(clamp(18px,3vh,30px) * -1); height:150px; background:linear-gradient(to top, rgba(14,11,8,.7), rgba(14,11,8,0)); pointer-events:none}
+.op-ticks button{color:rgba(244,238,228,.78)}

@@ -70,13 +70,17 @@ for (const w of W) {
   }
 }
 // what the page scripts need, as one inline object
-const clientData = W.map(({ id, he, code, route, map, stops, font, rank }) => ({ id, he, code, route, map, stops, font, rank }));
+const clientData = W.map(({ id, he, code, route, map, stops, font, rank, gateway }) => ({ id, he, code, route, map, stops, font, rank, gateway }));
+
+// the rank line and the one-line tagline from a world's banner caption
+function capOf(id) {
+  const cap = section(id).match(/<figcaption class="cap">([\s\S]*?)<\/figcaption>/)[1];
+  return { rk: cap.match(/<span class="rk">(.*?)<\/span>/)[1], tagline: cap.match(/<p>(.*?)<\/p>/)[1] };
+}
 
 function buildWorld(w) {
   let s = section(w.id);
-  const cap = s.match(/<figcaption class="cap">([\s\S]*?)<\/figcaption>/)[1];
-  const rk = cap.match(/<span class="rk">(.*?)<\/span>/)[1];
-  const tagline = cap.match(/<p>(.*?)<\/p>/)[1];
+  const { rk, tagline } = capOf(w.id);
   const heroKeys = [0, 1, 2].map((i) => key(`${w.id}-hero-${i}`, `${w.id}-hero-0`));
   const hero = `
     <header class="w-hero" data-hero>
@@ -130,19 +134,26 @@ function buildWorld(w) {
   </article>`;
 }
 
-// ---------- gate deck ----------
-const deck = W.map((w, i) => `
-      <a class="slice" href="#${w.id}" data-go="${w.id}" style="--i:${w.rank - 1}">
-        ${pic(key(w.id + '-hero-0', w.id + '-hero-0'), { lazy: false, sizes: '(max-width: 760px) 100vw, 34vw', attrs: i === 0 ? 'fetchpriority="high"' : '' })}
-        <span class="s-shade" aria-hidden="true"></span>
-        <span class="s-rank" dir="ltr">0${w.rank}</span>
-        <span class="s-native" aria-hidden="true">${w.native}</span>
-        <span class="s-info">
-          <span class="s-name">${w.he}</span>
-          <span class="s-meta">${w.when ? `<span>${w.when}</span>` : ''}<span>ציון ${w.score}</span></span>
-          <span class="s-enter">כניסה לעולם <span aria-hidden="true">←</span></span>
-        </span>
-      </a>`).join('');
+// ---------- opening: a trailer of the six destinations ----------
+// One full-screen shot per destination. Without scripts, on phones and with reduced motion they simply stack;
+// js/opening.js turns them into a pinned, scroll-driven trailer on larger screens.
+// The shot photo is the same image as the world's first hero photo, so entering a world continues the same picture.
+const shots = W.map((w, i) => `
+        <li class="op-shot" data-id="${w.id}">
+          <a class="op-link" href="#${w.id}" data-go="${w.id}">
+            ${pic(key(w.id + '-hero-0', w.id + '-hero-0'), { lazy: i !== 0, attrs: i === 0 ? 'fetchpriority="high"' : '' })}
+            <span class="op-shade" aria-hidden="true"></span>
+            <span class="op-cap">
+              <span class="op-rank" dir="ltr">0${w.rank}</span>
+              <span class="op-native" aria-hidden="true">${w.native}</span>
+              <span class="op-name">${w.he}</span>
+              <span class="op-tag">${capOf(w.id).tagline}</span>
+              <span class="op-meta">${w.when ? `<span>${w.when}</span>` : '<span>תוספת למסלול</span>'}<span>ציון ${w.score}</span></span>
+              <span class="op-enter">כניסה לעולם <span aria-hidden="true">←</span></span>
+            </span>
+          </a>
+        </li>`).join('');
+const ticks = W.map((w) => `<li><button type="button" data-shot="${w.id}"><span dir="ltr">0${w.rank}</span> ${w.he}</button></li>`).join('');
 
 // ranking passes get a photo strip
 const rank = rankHtml.replace(/<a class="pass" href="#(\w+)"([^>]*)>/g, (all, id, rest) =>
@@ -164,8 +175,8 @@ const html = `<!DOCTYPE html>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <!-- fonts load without blocking the first paint; the text shows in the system font until they arrive -->
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Noto+Serif+Hebrew:wght@200;300;500;700&family=Noto+Sans+Hebrew:wght@400;500;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+Hebrew:wght@200;300;500;700&family=Noto+Sans+Hebrew:wght@400;500;700&display=swap"></noscript>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Hebrew:wght@200;300;500;600&family=Noto+Sans+Hebrew:wght@400;500;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Hebrew:wght@200;300;500;600&family=Noto+Sans+Hebrew:wght@400;500;700&display=swap"></noscript>
 <link rel="stylesheet" href="css/bundle.css">
 </head>
 <body data-view="gate">
@@ -185,14 +196,18 @@ const html = `<!DOCTYPE html>
 </header>
 
 <div class="home" id="top">
-  <section class="gate" aria-labelledby="gate-title">
-    <div class="gate-bg" aria-hidden="true"></div>
-    <div class="gate-head wrap">
-      <h1 id="gate-title"><span>לאן טסים</span><span class="thin">בספטמבר 2027</span></h1>
-      <p class="gate-lead">${lead}</p>
-      <ul class="gate-facts">${facts.map((f) => `<li>${f}</li>`).join('')}</ul>
-    </div>
-    <div class="deck" id="gate-deck" role="group" tabindex="-1" aria-label="שישה יעדים לפי הדירוג">${deck}
+  <section class="opening" id="opening" aria-labelledby="gate-title">
+    <div class="op-stage">
+      <div class="op-intro wrap">
+        <h1 id="gate-title"><span>לאן טסים</span><span class="thin">בספטמבר 2027</span></h1>
+        <p class="gate-lead">${lead}</p>
+        <ul class="gate-facts">${facts.map((f) => `<li>${f}</li>`).join('')}</ul>
+      </div>
+      <div class="op-window">
+        <ol class="op-shots" id="gate-deck" tabindex="-1" aria-label="שישה יעדים לפי הדירוג">${shots}
+        </ol>
+      </div>
+      <nav class="op-ticks" aria-label="קפיצה ליעד בטריילר" hidden><ol>${ticks}</ol></nav>
     </div>
   </section>
 
@@ -238,9 +253,12 @@ ${W.map(buildWorld).join('\n')}
 <script>
 ${legacyScript.trim()}
 </script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js" defer></script>
 <script src="js/site.js" defer></script>
 <script src="js/wow.js" defer></script>
 <script src="js/home.js" defer></script>
+<script src="js/opening.js" defer></script>
 <script src="js/ambient.js" defer></script>
 </body>
 </html>
