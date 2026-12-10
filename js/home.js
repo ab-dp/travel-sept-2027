@@ -14,8 +14,9 @@
   var ids = nav.ids;
   var slices = Array.prototype.slice.call(deck.querySelectorAll('.slice[data-go]'));
 
-  function heroes(id) {
-    return Array.prototype.map.call(document.querySelectorAll('#w-' + id + ' .w-hero-media img'), function (i) { return i.getAttribute('src'); });
+  // light WebP variants of a world's opening photos, sized for `want` px (default: the screen)
+  function heroes(id, want) {
+    return Array.prototype.map.call(document.querySelectorAll('#w-' + id + ' .w-hero-media img'), function (i) { return nav.img(i, want); });
   }
   function txt(root, sel) { var n = root && root.querySelector(sel); return n ? n.textContent.trim() : ''; }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
@@ -24,9 +25,19 @@
      1. Living backdrop: two stacked layers, crossfade + slow Ken Burns
      --------------------------------------------------------- */
   var bg = gate.querySelector('.gate-bg');
+  // a world's backdrop photos; the first one is its card photo, which the deck has already downloaded
+  function bgHeroes(id) {
+    var hs = heroes(id), card = deck.querySelector('.slice[data-go="' + id + '"] img');
+    if (card && card.complete && card.currentSrc) hs[0] = card.currentSrc;
+    return hs;
+  }
   var all = [];
-  ids.forEach(function (id) { heroes(id).forEach(function (s, i) { all[i * ids.length + ids.indexOf(id)] = s; }); });
-  all = all.filter(Boolean);
+  function buildAll() {
+    all = [];
+    ids.forEach(function (id) { bgHeroes(id).forEach(function (s, i) { all[i * ids.length + ids.indexOf(id)] = s; }); });
+    all = all.filter(Boolean);
+    if (poolKey === 'all') pool = all;
+  }
   var layers = [0, 1].map(function () {
     var im = document.createElement('img');
     im.alt = ''; im.decoding = 'async';
@@ -48,21 +59,30 @@
     next.src = src;
   }
   function tick() { bgIdx = (bgIdx + 1) % pool.length; showBg(pool[bgIdx]); }
+  // the slideshow runs only while the gate is on screen, the tab is visible and no world is open
+  var loaded = false;
   function startBg() {
-    clearInterval(bgTimer);
-    if (!reduce()) bgTimer = setInterval(tick, 4900);
+    clearInterval(bgTimer); bgTimer = null;
+    if (loaded && !reduce() && nav.gateLive()) bgTimer = setInterval(tick, 4900);
   }
   function setPool(key) {
     if (key === poolKey) return;
     poolKey = key;
-    pool = key === 'all' ? all : heroes(key);
+    pool = key === 'all' ? all : bgHeroes(key);
     bgIdx = 0;
     showBg(pool[0]);
     startBg();
   }
-  showBg(all[0]);
-  startBg();
-  document.addEventListener('visibilitychange', function () { if (document.hidden) clearInterval(bgTimer); else startBg(); });
+  // the slideshow starts once the page has loaded, so it never competes with the first paint
+  function begin() {
+    if (loaded) return;
+    loaded = true;
+    buildAll();
+    showBg(all[0]);
+    startBg();
+  }
+  if (document.readyState === 'complete') begin(); else window.addEventListener('load', begin);
+  document.addEventListener('gate:visibility', startBg);
 
   var hoverT = null;
   function hoverTo(key) { clearTimeout(hoverT); hoverT = setTimeout(function () { setPool(key); }, 140); }
@@ -104,7 +124,7 @@
   }
   window.addEventListener('scroll', function () { if (!nearRaf) nearRaf = requestAnimationFrame(pickNear); }, { passive: true });
   mobileMq.addEventListener('change', pickNear);
-  pickNear();
+  // no pick on load: a card growing before the visitor scrolls is a layout shift
 
   /* ---------------------------------------------------------
      4. Ranking: departure board + sticky photo stage
@@ -125,13 +145,14 @@
     rows.forEach(function (row, k) {
       var id = row.getAttribute('href').slice(1);
       row.dataset.id = id;
-      var src = heroes(id)[1] || heroes(id)[0];
+      var hs = heroes(id, Math.round(Math.min(window.innerWidth, 760) * Math.min(window.devicePixelRatio || 1, 2) * (window.innerWidth > 900 ? .45 : 1))), src = hs[1] || hs[0];
       var name = (row.querySelector('.pname') || {}).textContent || '';
       var fig = document.createElement('figure');
       fig.className = 'bs-frame' + (k ? '' : ' on');
       fig.dataset.id = id;
       fig.style.setProperty('--acc', 'var(--c-' + id + ')');
-      fig.innerHTML = '<img src="' + esc(src) + '" alt="" loading="' + (k ? 'lazy' : 'eager') + '" decoding="async">' +
+      // only the first frame loads with the page; the others load when their row becomes active (and one ahead)
+      fig.innerHTML = '<img ' + (k ? 'data-src' : 'src') + '="' + esc(src) + '" alt="" loading="lazy" decoding="async">' +
         '<figcaption><b dir="ltr">0' + (k + 1) + '</b><span>' + esc(name.split(':')[0]) + '</span></figcaption>';
       stage.appendChild(fig);
     });
@@ -149,7 +170,12 @@
 
     var setActive = function (id) {
       rows.forEach(function (r) { r.classList.toggle('is-now', r.dataset.id === id); });
-      Array.prototype.forEach.call(stage.querySelectorAll('.bs-frame'), function (f) { f.classList.toggle('on', f.dataset.id === id); });
+      var frames = stage.querySelectorAll('.bs-frame'), on = -1;
+      Array.prototype.forEach.call(frames, function (f, i) { var hit = f.dataset.id === id; f.classList.toggle('on', hit); if (hit) on = i; });
+      [on, on + 1].forEach(function (i) {
+        var im = frames[i] && frames[i].querySelector('img[data-src]');
+        if (im) { im.src = im.getAttribute('data-src'); im.removeAttribute('data-src'); }
+      });
     };
     setActive(rows[0].dataset.id);
     if ('IntersectionObserver' in window) {
@@ -192,7 +218,7 @@
     go.href = '#' + winner;
     go.innerHTML = 'כניסה לעולם של ' + esc(nav.names[winner]) + ' <span aria-hidden="true">←</span>';
     var a = finale.querySelector('.win.a');
-    if (a) a.appendChild(go);
+    if (a) { a.appendChild(go); a.dataset.route = (nav.dest[winner] ? nav.dest[winner].route : ['TLV']).join(' ✈ '); }
     var fk = 0, fTimer = null;
     var fIo = 'IntersectionObserver' in window ? new IntersectionObserver(function (en) {
       clearInterval(fTimer);

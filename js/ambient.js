@@ -1,11 +1,13 @@
 /* world ambient backdrop, editorial blocks, day/night windows. Listens to world:opened / world:closed */
-/* owned by the worlds agent */
 (function () {
   'use strict';
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var CODES = { china: 'CTU', korea: 'ICN', thai: 'BKK', japan: 'HND', peru: 'LIM', taiwan: 'TPE' };
+  var nav = window.__nav;
   var worlds = Array.prototype.slice.call(document.querySelectorAll('.world'));
-  if (!worlds.length) return;
+  if (!worlds.length || !nav) return;
+  // airport codes come from data/destinations.json, the same source as the rest of the page
+  var CODES = {};
+  Object.keys(nav.dest).forEach(function (id) { CODES[id] = nav.dest[id].code; });
   var current = null;
   var clamp = function (v, a, b) { return v < a ? a : v > b ? b : v; };
   var abs = function (u) { return new URL(u, location.href).href; };
@@ -73,7 +75,7 @@
   function setup(w) {
     var body = w.querySelector('.w-body');
     if (!body) return null;
-    var heroes = Array.prototype.map.call(w.querySelectorAll('.w-hero-media img'), function (i) { return abs(i.getAttribute('src')); });
+    var heroes = Array.prototype.map.call(w.querySelectorAll('.w-hero-media img'), function (i) { return abs(nav.img(i)); });
     var amb = mk('div', 'amb');
     amb.setAttribute('aria-hidden', 'true');
     amb.innerHTML = '<img alt="" decoding="async"><img alt="" decoding="async"><i class="amb-scrim"></i>';
@@ -83,7 +85,7 @@
     // active place: xcards and itinerary stops in the middle band of the viewport
     var cards = Array.prototype.slice.call(w.querySelectorAll('.xcard'));
     var photoOf = new Map();
-    cards.forEach(function (c) { var im = c.querySelector('.x-img img'); if (im) photoOf.set(c, abs(im.getAttribute('src'))); });
+    cards.forEach(function (c) { var im = c.querySelector('.x-img img'); if (im) photoOf.set(c, abs(nav.img(im))); });
     w.querySelectorAll('.stops li').forEach(function (li, i) {
       var name = ((li.querySelector('h4') || {}).textContent || '').trim(), hit = null;
       if (name) cards.some(function (c) {
@@ -100,6 +102,7 @@
       var best = null, t = -1;
       st.live.forEach(function (time, el) { if (time > t) { t = time; best = el; } });
       st.live.forEach(function (time, el) { el.classList.toggle('is-active', el === best); });
+      if (current !== w.dataset.world) return; // a closed world never loads its backdrop
       if (best) show(st, photoOf.get(best)); else show(st, heroes[st.hk]);
     }, { root: w, rootMargin: '-42% 0px -42% 0px', threshold: 0 });
     photoOf.forEach(function (u, el) { io.observe(el); });
@@ -109,8 +112,8 @@
       return { el: el, night: el.querySelector('.dn-night'), inner: el.querySelector('.dn-in'), img: el.querySelector('.dn-in img'), loaded: false };
     });
     st.hero = w.querySelector('.w-hero');
-    w.addEventListener('scroll', function () { tick(st); }, { passive: true });
-    show(st, heroes[0]);
+    nav.onScroll(w, function () { if (current === w.dataset.world) return measure(st); });
+    // no photo is set here: the backdrop loads only when its world opens (start), not with the home page
     return st;
   }
 
@@ -134,22 +137,25 @@
     (im.decode ? im.decode() : Promise.resolve()).then(swap, swap);
   }
 
-  function tick(st) {
-    if (st.ticking) return; st.ticking = true;
-    requestAnimationFrame(function () {
-      st.ticking = false;
-      var w = st.w, top = w.scrollTop, vh = w.clientHeight, max = w.scrollHeight - vh;
+  // measures inside the world's single scroll frame (js/site.js) and returns the writes, which run after every effect has measured
+  function measure(st) {
+    var w = st.w, top = w.scrollTop, vh = w.clientHeight, max = w.scrollHeight - vh;
+    var hh = st.hero ? st.hero.offsetHeight : vh;
+    var wr = w.getBoundingClientRect();
+    var rs = st.dn.map(function (o) { return o.el.getBoundingClientRect(); });
+    return function () {
       // backdrop fades in as the hero leaves
-      var hh = st.hero ? st.hero.offsetHeight : vh;
       st.amb.style.opacity = clamp((top - hh * 0.45) / (hh * 0.45), 0, 1).toFixed(3);
       // dock progress on the active dot
       var d = document.querySelector('.d-dot.on .d-prog');
       if (d) d.style.transform = 'scaleX(' + (max > 0 ? top / max : 0).toFixed(4) + ')';
       // day -> night wipe, scrubbed through the middle of the window's pass
-      st.dn.forEach(function (o) {
-        var r = o.el.getBoundingClientRect(), wr = w.getBoundingClientRect();
-        var y = r.top - wr.top;
-        if (!o.loaded && y < vh * 2.2) { o.img.src = o.img.getAttribute('data-src'); o.loaded = true; }
+      st.dn.forEach(function (o, i) {
+        var r = rs[i], y = r.top - wr.top;
+        if (!o.loaded && y < vh * 2.2) {
+          if (o.img.dataset.srcset) { o.img.sizes = '100vw'; o.img.srcset = o.img.dataset.srcset; }
+          o.img.src = o.img.getAttribute('data-src'); o.loaded = true;
+        }
         if (y > vh || y + r.height < 0) return;
         var p = clamp(((vh - y) / (vh + r.height) - 0.22) / 0.5, 0, 1);
         var off = ((1 - p) * 100).toFixed(2);
@@ -157,8 +163,9 @@
         o.inner.style.transform = 'translate3d(' + off + '%,0,0)';
         o.el.style.setProperty('--dn', p.toFixed(3));
       });
-    });
+    };
   }
+  function tick(st) { measure(st)(); }
 
   var states = new Map();
   worlds.forEach(function (w) { editorial(w); var s = setup(w); if (s) states.set(w.dataset.world, s); });
@@ -173,6 +180,7 @@
     if (!st) return;
     current = id;
     st.w.classList.remove('amb-paused');
+    if (!st.cur && !st.want) show(st, st.heroes[st.hk]);
     tick(st);
     clearInterval(st.timer);
     if (reduce || st.heroes.length < 2) return;

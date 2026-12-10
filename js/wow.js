@@ -1,4 +1,4 @@
-/* ספטמבר 2027 · wow layer: takeoff interlude, landscape-filled titles, scroll-drawn route maps, presentation tour.
+/* ספטמבר 2027 · wow layer: landscape-filled titles, scroll-drawn route maps, presentation tour.
    Depends on window.__nav exposed by js/site.js. */
 (function () {
   'use strict';
@@ -13,124 +13,32 @@
     if (parent) parent.appendChild(e);
     return e;
   }
-  var ease = function (t) { return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; };
-  var heroOf = function (id, i) {
-    var imgs = document.querySelectorAll('#w-' + id + ' .w-hero-media img');
-    return (imgs[i] || imgs[0]).getAttribute('src');
-  };
-  var CODES = { china: 'CTU', korea: 'ICN', thai: 'BKK', japan: 'NRT', peru: 'EZE', taiwan: 'TPE' };
-
-  /* =========================================================
-     1. TAKEOFF: a plane flies the arc TLV → destination, then the world opens from the landing point
-     ========================================================= */
-  var POS = { china: [430, 200], korea: [300, 150], thai: [480, 330], japan: [210, 190], peru: [90, 420], taiwan: [350, 260] };
-  var TLV = [850, 320];
   var PLANE = 'M-9 -1.2 L5 -1.2 L10 0 L5 1.2 L-9 1.2 Z M-1 -1.2 L-5 -8 L-2.6 -8 L3 -1.2 Z M-1 1.2 L-5 8 L-2.6 8 L3 1.2 Z M-8 -1 L-10.5 -4.5 L-9 -4.5 L-6 -1 Z M-8 1 L-10.5 4.5 L-9 4.5 L-6 1 Z';
 
-  window.__takeoff = function (id) {
-    return new Promise(function (resolve) {
-      var ov = document.createElement('div');
-      ov.className = 'takeoff';
-      ov.setAttribute('role', 'presentation');
-      ov.innerHTML =
-        '<div class="to-bg" style="background-image:url(' + heroOf(id, 0) + ')"></div>' +
-        '<div class="to-hud"><span>TLV</span><i></i><span>' + CODES[id] + '</span></div>' +
-        '<div class="to-name">' + nav.names[id] + '</div>' +
-        '<div class="to-skip">לחיצה לדילוג</div>';
-      var svg = el('svg', { viewBox: '0 0 1000 500', preserveAspectRatio: 'xMidYMid meet', class: 'to-map', 'aria-hidden': 'true' });
-      // faint grid
-      var g = el('g', { class: 'to-grid' }, svg);
-      for (var x = 0; x <= 1000; x += 50) el('line', { x1: x, y1: 0, x2: x, y2: 500 }, g);
-      for (var y = 0; y <= 500; y += 50) el('line', { x1: 0, y1: y, x2: 1000, y2: y }, g);
-      // other destinations as dim dots
-      Object.keys(POS).forEach(function (k) {
-        el('circle', { cx: POS[k][0], cy: POS[k][1], r: k === id ? 0 : 3, class: 'to-dot' }, svg);
-      });
-      var d = POS[id];
-      var cx = (TLV[0] + d[0]) / 2, cy = Math.min(TLV[1], d[1]) - 170;
-      var pathD = 'M' + TLV[0] + ' ' + TLV[1] + ' Q' + cx + ' ' + cy + ' ' + d[0] + ' ' + d[1];
-      el('path', { d: pathD, class: 'to-arc-ghost' }, svg);
-      var arc = el('path', { d: pathD, class: 'to-arc' }, svg);
-      el('circle', { cx: TLV[0], cy: TLV[1], r: 6, class: 'to-origin' }, svg);
-      var ring = el('circle', { cx: d[0], cy: d[1], r: 7, class: 'to-target' }, svg);
-      var plane = el('path', { d: PLANE, class: 'to-plane' }, svg);
-      ov.insertBefore(svg, ov.querySelector('.to-name'));
-      document.body.appendChild(ov);
-
-      var len = arc.getTotalLength();
-      arc.style.strokeDasharray = len; arc.style.strokeDashoffset = len;
-      var DUR = window.__takeoffDuration || 1500, t0 = null, done = false, raf;
-
-      function landingPoint() {
-        var m = svg.getScreenCTM();
-        if (!m) return null;
-        var p = svg.createSVGPoint(); p.x = d[0]; p.y = d[1];
-        var s = p.matrixTransform(m);
-        return Math.round(s.x) + 'px ' + Math.round(s.y) + 'px';
-      }
-      function finish() {
-        if (done) return; done = true;
-        window.__takeoffAbort = null;
-        cancelAnimationFrame(raf);
-        window.__takeoffPoint = landingPoint();
-        ov.removeEventListener('click', finish);
-        document.removeEventListener('keydown', onKey, true);
-        resolve();
-        // let the world clip in above, then remove the overlay
-        ov.classList.add('out');
-        setTimeout(function () { ov.remove(); }, 900);
-      }
-      function frame(now) {
-        if (!t0) t0 = now;
-        var t = Math.min((now - t0) / DUR, 1), k = ease(t);
-        arc.style.strokeDashoffset = len * (1 - k);
-        var L = len * k, p = arc.getPointAtLength(L), q = arc.getPointAtLength(Math.min(L + 1, len));
-        var ang = Math.atan2(q.y - p.y, q.x - p.x) * 180 / Math.PI;
-        if (L >= len - 1) { var b = arc.getPointAtLength(len - 2); ang = Math.atan2(p.y - b.y, p.x - b.x) * 180 / Math.PI; }
-        var sc = 1.6 + Math.sin(Math.PI * k) * 0.9;
-        plane.setAttribute('transform', 'translate(' + p.x + ' ' + p.y + ') rotate(' + ang + ') scale(' + sc + ')');
-        if (t >= 0.82) ring.classList.add('hit');
-        if (t < 1) raf = requestAnimationFrame(frame);
-        else setTimeout(finish, 260);
-      }
-      requestAnimationFrame(function () { ov.classList.add('in'); raf = requestAnimationFrame(frame); });
-      ov.addEventListener('click', finish);
-      function onKey(e) { if (e.key === 'Escape' && window.__takeoffAbort) nav.home(); else finish(); }
-      document.addEventListener('keydown', onKey, true);
-      window.__takeoffAbort = function () { window.__takeoffAbort = null; finish(); };
-      setTimeout(finish, DUR + 900); // never get stuck if frames are throttled
-    });
-  };
-
   /* =========================================================
-     2. LANDSCAPE-FILLED TITLES: the country name shows the landscape through its letters, drifting on scroll
+     1. LANDSCAPE-FILLED TITLES: the country name shows the landscape through its letters, drifting on scroll
      ========================================================= */
   document.querySelectorAll('.world').forEach(function (w) {
     var id = w.dataset.world;
     if (id === 'japan') return; // Japan keeps its thin ink type on purpose
     var t = w.querySelector('.w-title');
     if (!t) return;
+    var imgs = w.querySelectorAll('.w-hero-media img');
     t.classList.add('w-title-fill');
     // absolute URL: a relative one inside a custom property would resolve against css/
-    t.style.setProperty('--fill', 'url("' + new URL(heroOf(id, 1), location.href).href + '")');
+    t.style.setProperty('--fill', 'url("' + new URL(nav.img(imgs[1] || imgs[0], 1280), location.href).href + '")');
     if (reduce) return;
-    w.addEventListener('scroll', function () {
-      var st = w.scrollTop;
-      if (st > w.clientHeight) return;
-      t.style.setProperty('--fy', (50 + st / w.clientHeight * 40).toFixed(1) + '%');
-    }, { passive: true });
+    nav.onScroll(w, function (st, vh) {
+      if (st > vh) return;
+      return function () { t.style.setProperty('--fy', (50 + st / vh * 40).toFixed(1) + '%'); };
+    });
   });
 
   /* =========================================================
-     3. ROUTE MAP: a HUD map of the itinerary that draws itself as you scroll
+     2. ROUTE MAP: a HUD map of the itinerary that draws itself as you scroll
      ========================================================= */
-  var GEO = {
-    china: [[100.5, 13.75], [104.07, 30.67], [106.55, 29.56], [110.48, 29.12], [121.47, 31.23]],
-    korea: [[126.98, 37.57], [129.22, 35.86], [129.08, 35.18], [126.53, 33.5]],
-    thai: [[100.5, 13.75], [98.99, 18.79], [100.06, 9.51]],
-    japan: [[139.69, 35.69], [141.35, 43.06], [136.66, 36.56], [139.69, 35.69]],
-    peru: [[-58.38, -34.6], [-72.08, -13.33], [-71.97, -13.53], [-77.04, -12.05], [-58.38, -34.6]]
-  };
+  var GEO = {};
+  Object.keys(nav.dest).forEach(function (id) { if (nav.dest[id].stops) GEO[id] = nav.dest[id].stops; });
 
   function buildMap(w) {
     var id = w.dataset.world, geo = GEO[id], trip = w.querySelector('.trip');
@@ -224,22 +132,18 @@
     }
     if (reduce) { draw(1); return; }
     draw(0);
-    var ticking = false;
-    w.addEventListener('scroll', function () {
-      if (ticking) return; ticking = true;
-      requestAnimationFrame(function () {
-        ticking = false;
-        var r = box.getBoundingClientRect(), vh = w.clientHeight;
-        // starts drawing when the map enters, finishes when it reaches the upper third
-        var k = (vh - r.top) / (vh * 0.75 + r.height * 0.2);
-        draw(Math.max(0, Math.min(1, k)));
-      });
-    }, { passive: true });
+    var lastK = 0;
+    nav.onScroll(w, function (st, vh) {
+      var r = box.getBoundingClientRect();
+      // starts drawing when the map enters, finishes when it reaches the upper third
+      var k = Math.max(0, Math.min(1, (vh - r.top) / (vh * 0.75 + r.height * 0.2)));
+      if (k !== lastK && isFinite(k)) return function () { lastK = k; draw(k); };
+    });
   }
   document.querySelectorAll('.world').forEach(buildMap);
 
   /* =========================================================
-     5. PRESENTATION TOUR: auto-plays every world like a trailer. Any input stops it
+     3. PRESENTATION TOUR: auto-plays every world like a trailer. Any input stops it
      ========================================================= */
   var hud = document.querySelector('.hud-top');
   var btn = document.createElement('button');
@@ -315,6 +219,7 @@
     var my = ++runId;
     touring = true; document.body.classList.add('touring');
     pill.hidden = false; btn.setAttribute('aria-pressed', 'true');
+    requestAnimationFrame(bar);
     for (; tourIdx < nav.ids.length && touring && my === runId; tourIdx++) {
       var id = nav.ids[tourIdx];
       if (nav.current() !== id) nav.go(id);
@@ -342,14 +247,16 @@
   });
   document.addEventListener('keydown', function (e) {
     if (e.target.closest && e.target.closest('select, input, textarea')) return;
+    if (e.ctrlKey || e.metaKey || e.altKey) { if (touring) stop(); return; }
     if (e.key === 'p' || e.key === 'P' || e.key === 'פ') { touring ? stop() : start(); return; }
     if (touring) stop();
   }, true);
-  (function bar() {
-    if (touring) {
-      var left = Math.max(0, stepEnd - performance.now());
-      pill.querySelector('.tp-bar i').style.transform = 'scaleX(' + (1 - left / stepLen) + ')';
-    }
+  // the progress bar runs only while the tour plays
+  var barFill = pill.querySelector('.tp-bar i');
+  function bar() {
+    if (!touring) return;
+    var left = Math.max(0, stepEnd - performance.now());
+    barFill.style.transform = 'scaleX(' + (1 - left / stepLen) + ')';
     requestAnimationFrame(bar);
-  })();
+  }
 })();
