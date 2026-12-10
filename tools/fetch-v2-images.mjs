@@ -9,13 +9,14 @@ const OUT = path.join(ROOT, 'images');
 const UA = 'travel-page-builder/1.0 (personal, non-commercial)';
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
-// key -> [Commons file title, width]. The v2 build swaps them in for the key named in "replaces".
-export const V2_IMAGES = {
-  'china-mist': { file: 'Zhangjiajie National Forest Park 张家界国家森林公园, Hunan, 2023 (52669865292).jpg', w: 1920, replaces: 'china-hero-0' },
-  'china-hongyadong': { file: '重庆洪崖洞.jpg', w: 1920, replaces: 'china-hero-1' },
-  'china-tianmen': { file: 'Tianmen Mountain Heaven Gate arch Zhangjiajie.jpg', w: 1280, replaces: 'china-xp-1' },
-  'china-bund': { file: 'Shanghai Bund-20150516-RM-173803.jpg', w: 1280, replaces: 'china-xp-7' },
-};
+// key -> { file: Commons file title, w: width, replaces }, from every world's plug-in (tools/v2/<id>.mjs, "images").
+// The v2 build swaps each one in for the key named in "replaces". Usage with keys: only those (node tools/fetch-v2-images.mjs korea-x thai-y).
+const W = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'destinations.json'), 'utf8')).destinations;
+export const V2_IMAGES = {};
+for (const w of W) {
+  if (!fs.existsSync(path.join(ROOT, 'tools', 'v2', w.id + '.mjs'))) continue;
+  Object.assign(V2_IMAGES, (await import(new URL('./v2/' + w.id + '.mjs', import.meta.url))).default.images || {});
+}
 
 async function get(url, tries = 5) {
   for (let i = 0; i < tries; i++) {
@@ -32,7 +33,9 @@ const strip = (h) => String(h || '').replace(/<[^>]+>/g, '').replace(/\s+/g, ' '
 if (import.meta.url === `file:///${process.argv[1].replace(/\\/g, '/')}` || process.argv[1].endsWith('fetch-v2-images.mjs')) {
   const cf = path.join(OUT, 'credits.json');
   const credits = JSON.parse(fs.readFileSync(cf, 'utf8'));
+  const only = process.argv.slice(2);
   for (const [key, o] of Object.entries(V2_IMAGES)) {
+    if (only.length && !only.includes(key)) continue;
     const jpg = path.join(OUT, key + '.jpg');
     if (fs.existsSync(jpg) && credits[key]) { console.log('have', key); continue; }
     const api = `https://commons.wikimedia.org/w/api.php?action=query&format=json&titles=${encodeURIComponent('File:' + o.file)}&prop=imageinfo&iiprop=url|extmetadata&iiurlwidth=${o.w}`;
@@ -49,5 +52,7 @@ if (import.meta.url === `file:///${process.argv[1].replace(/\\/g, '/')}` || proc
     console.log(key, (buf.length / 1024).toFixed(0) + 'KB', credits[key].license, credits[key].artist);
     await sleep(4000);
   }
-  fs.writeFileSync(cf, JSON.stringify(credits, null, 1));
+  const fresh = JSON.parse(fs.readFileSync(cf, 'utf8'));
+  for (const k of Object.keys(V2_IMAGES)) if (credits[k]) fresh[k] = credits[k];
+  fs.writeFileSync(cf, JSON.stringify(fresh, null, 1));
 }
