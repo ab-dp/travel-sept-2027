@@ -1,0 +1,153 @@
+/* =========================================================
+   v2 · Taiwan, "night market"
+   Palette, face and signature from the approved identity sheet (lab/identity.css): night green, a pale ink,
+   lantern amber and tea green. Secular One for headings, Rubik for text. A short world on purpose.
+   The signature: lanterns on a string at the side of the screen, lit one by one as you read on (js/v2/taiwan.js).
+   The moment: at the end, a door to Korea and a door to Thailand, the two trips Taiwan joins.
+   Built on China's kit (css/v2/china.css): the same headings, facts, route, tables and callouts, in this world's colours.
+   ========================================================= */
+.v2 .world[data-world="taiwan"]{
+  --bg:#07110c; --ink:#eaf5ec; --acc:#ffb347; --sec:#5fcf8f;
+  --muted:color-mix(in srgb, var(--ink) 66%, var(--bg)); --line:color-mix(in srgb, var(--sec) 24%, transparent);
+  --paper:color-mix(in srgb, var(--ink) 4%, transparent); --paper2:color-mix(in srgb, var(--ink) 7%, transparent);
+  --gold:var(--sec); --acc2:var(--sec); --navy:var(--sec);
+  --amb-tint:color-mix(in srgb, var(--acc) 5%, transparent);
+  /* the backdrop photos of this world are busy (signs, markets, neon): a deeper scrim keeps the copy calm */
+  --scrim:86%; --scrim-side:62%}
+.v2 .world[data-world="taiwan"] ::selection{background:var(--acc); color:var(--bg)}
+.v2 body[data-world="taiwan"]{--hud-bg:rgba(7,17,12,.94)}
+.v2 body[data-world="taiwan"] .d-prog{background:var(--acc)}
+
+/* ---------- opening ---------- */
+.v2 .world[data-world="taiwan"] .w-motif{display:none}
+.v2 .world[data-world="taiwan"] .w-rank{font-weight:500; color:var(--ink)}
+.v2 .world[data-world="taiwan"] .w-quick b{font-family:var(--display); font-weight:var(--dw)}
+.v2 .world[data-world="taiwan"] .w-title{line-height:.95; font-size:clamp(96px,14vw,220px); letter-spacing:0}
+.v2 .world[data-world="taiwan"] .w-hero::before{background:
+  linear-gradient(to top, var(--bg) 0%, color-mix(in srgb, var(--bg) 70%, transparent) 26%, color-mix(in srgb, var(--bg) 14%, transparent) 54%, transparent 70%),
+  linear-gradient(to bottom, rgba(7,17,12,.4), transparent 24%)}
+/* the progress line at the top gives way to the lanterns */
+.v2 .world[data-world="taiwan"] .w-progress{display:none}
+
+/* ---------- chapter headings: the world's voice, in its face, with a hairline in the second colour ---------- */
+.v2 .world[data-world="taiwan"] .w-body h3.sec{font-size:clamp(34px,4.4vw,62px); line-height:1.06; letter-spacing:-.01em; max-width:18ch; text-wrap:balance}
+.v2 .world[data-world="taiwan"] .w-body h3.sec::after{width:56px; height:1px; border-radius:0; margin-top:22px; background:var(--sec); box-shadow:none; transform-origin:right; transform:scaleX(0);
+  transition:transform .5s var(--ease-out) .1s}
+.v2 .world[data-world="taiwan"] .w-body h3.sec.in::after{transform:none}
+
+/* ---------- why it's on the list + the facts ---------- */
+.v2 .world[data-world="taiwan"] .facts-card{background:transparent; box-shadow:none; border-radius:0; padding:4px 0 0; border-top:1px solid var(--sec)}
+.v2 .world[data-world="taiwan"] .facts-card h4{font:500 14px/1 var(--sans); color:var(--sec); margin:14px 0 6px}
+.v2 .world[data-world="taiwan"] .facts-card dl{gap:0}
+.v2 .world[data-world="taiwan"] .facts-card dl > div{padding:12px 0; border-bottom:1px solid var(--line)}
+.v2 .world[data-world="taiwan"] .facts-card dt{font-weight:500; color:var(--muted)}
+.v2 .world[data-world="taiwan"] .facts-card .big{font-family:var(--display); font-weight:var(--dw); font-size:28px; color:var(--ink)}
+.v2 .world[data-world="taiwan"] .facts-card .has-seal dt{display:flex; align-items:center; justify-content:space-between; gap:12px}
+
+/* ---------- the route ---------- */
+.v2 .world[data-world="taiwan"] .trip{background:transparent; box-shadow:none; border-radius:0; padding:0}
+.v2 .world[data-world="taiwan"] .nights div{border-radius:2px; background:color-mix(in srgb, var(--acc) 82%, var(--bg)); font-weight:500}
+.v2 .world[data-world="taiwan"] .nights div:nth-child(2n){background:color-mix(in srgb, var(--sec) 55%, var(--bg)); opacity:1}
+.v2 .world[data-world="taiwan"] .stops li{border-bottom:1px solid var(--line); padding:18px 0; grid-template-columns:64px 1fr}
+.v2 .world[data-world="taiwan"] .stops .n{font-family:var(--display); font-weight:var(--dw); font-size:34px; color:var(--ink); border:0; border-radius:0; transform:none; background:none; box-shadow:none; height:auto; width:100% !important; margin:0}
+.v2 .world[data-world="taiwan"] .stops .n *{font-size:12px; font-family:var(--sans); font-weight:500; color:var(--muted) !important; margin-top:6px}
+.v2 .world[data-world="taiwan"] .stops li, .v2 .world[data-world="taiwan"] .stops li:hover{border-radius:0; background:none}
+.v2 .world[data-world="taiwan"] .stops li:hover .n, .v2 .world[data-world="taiwan"] .w-body .stops li.is-active .n{background:none; color:var(--acc)}
+.v2 .world[data-world="taiwan"] .stops .n small{font-weight:500}
+.v2 .world[data-world="taiwan"] .stops h4{font-family:var(--display); font-weight:var(--dw); font-size:22px}
+.v2 .world[data-world="taiwan"] .stops li::after, .v2 .world[data-world="taiwan"] .stops li::before{content:none}
+.v2 .world[data-world="taiwan"] .route-map{border-radius:2px; border-color:var(--line); background:color-mix(in srgb, var(--bg) 80%, #000)}
+
+/* ---------- prices and "what it's like": a clean table and a review-style row of hairline bars ---------- */
+.v2 .world[data-world="taiwan"] .card{background:var(--paper); box-shadow:none; border:1px solid var(--line); border-radius:2px; padding:22px 24px}
+.v2 .world[data-world="taiwan"] .card::before, .v2 .world[data-world="taiwan"] .card::after{content:none}
+.v2 .world[data-world="taiwan"] .card h4{font-family:var(--display); font-weight:var(--dw); font-size:24px; margin:0 0 12px}
+.v2 .world[data-world="taiwan"] .prices{border-collapse:collapse; font-size:16px}
+.v2 .world[data-world="taiwan"] .prices td{padding:11px 0; border-bottom:1px solid var(--line); vertical-align:baseline}
+.v2 .world[data-world="taiwan"] .prices tr:last-child td{border-bottom:0}
+.v2 .world[data-world="taiwan"] .prices td:last-child{padding-inline-start:16px; font-weight:500; font-variant-numeric:tabular-nums}
+.v2 .world[data-world="taiwan"] .vibe{gap:0}
+.v2 .world[data-world="taiwan"] .vibe > div{grid-template-columns:120px 1fr 34px; gap:16px; padding:10px 0; border-bottom:1px solid var(--line)}
+.v2 .world[data-world="taiwan"] .vibe > div:last-child{border-bottom:0}
+.v2 .world[data-world="taiwan"] .vibe .m{height:2px; border-radius:0; background:var(--line)}
+.v2 .world[data-world="taiwan"] .vibe .m i{border-radius:0; background:var(--acc)}
+.v2 .world[data-world="taiwan"] .vibe b{font-family:var(--display); font-weight:var(--dw); font-size:20px; color:var(--ink); font-variant-numeric:tabular-nums}
+.v2 .world[data-world="taiwan"] .card .note{color:var(--muted)}
+
+/* ---------- the challenge and the calmer version: a margin rule, no warning box ---------- */
+.v2 .world[data-world="taiwan"] .callout{background:transparent; border-radius:0; border-inline-start:2px solid var(--acc); padding:4px 0; padding-inline-start:22px; margin-top:34px}
+.v2 .world[data-world="taiwan"] .callout.ok{border-color:var(--sec)}
+.v2 .world[data-world="taiwan"] .callout h4{font-family:var(--display); font-weight:var(--dw); font-size:24px; color:var(--ink); margin-bottom:8px}
+.v2 .world[data-world="taiwan"] .callout p{color:color-mix(in srgb, var(--ink) 86%, transparent)}
+
+/* ---------- next world ---------- */
+.v2 .world[data-world="taiwan"] .w-next small{font:500 14px/1 var(--sans); letter-spacing:0}
+
+
+/* ---------- places: an alley, stall after stall in one row (on phones it scrolls sideways) ---------- */
+.v2 .world[data-world="taiwan"] .xp[data-strip]{display:flex; gap:clamp(18px,2vw,28px); overflow-x:auto; scroll-snap-type:x mandatory; overscroll-behavior-x:contain;
+  margin:36px calc(var(--gutter) * -1) 0; padding:4px var(--gutter) 10px; scroll-padding-inline:var(--gutter); scrollbar-width:none}
+.v2 .world[data-world="taiwan"] .xp[data-strip]::-webkit-scrollbar{display:none}
+.v2 .world[data-world="taiwan"] .xp[data-strip]:focus-visible{outline:2px solid var(--acc); outline-offset:-2px}
+.v2 .world[data-world="taiwan"] .xp .xcard, .v2 .world[data-world="taiwan"] .xp .xcard:nth-child(n){flex:0 0 calc((100% - 3 * clamp(18px,2vw,28px)) / 4); scroll-snap-align:start; grid-column:auto}
+.v2 .world[data-world="taiwan"] .xp[data-strip]{margin-inline:0; padding-inline:0; scroll-padding-inline:0}
+.v2 .world[data-world="taiwan"] .xp .xcard{background:color-mix(in srgb, var(--ink) 5%, var(--bg)); border:0; border-top:3px solid var(--acc); border-radius:0; box-shadow:none; overflow:hidden}
+.v2 .world[data-world="taiwan"] .xp .xcard:hover{transform:none; box-shadow:none; border-color:var(--acc)}
+.v2 .world[data-world="taiwan"] .xp .xcard::after{content:none}
+.v2 .world[data-world="taiwan"] .x-img, .v2 .world[data-world="taiwan"] .xp .xcard:nth-child(-n+2) .x-img{aspect-ratio:1 / 1; border-radius:0; background:var(--bg)}
+.v2 .world[data-world="taiwan"] .x-img img{transition:transform .6s var(--ease-out)}
+@media (hover: hover) and (pointer: fine){ .v2 .world[data-world="taiwan"] .xcard:hover .x-img img{transform:scale(1.03)} }
+.v2 .world[data-world="taiwan"] .x-body{padding:18px 18px 20px; gap:8px}
+.v2 .world[data-world="taiwan"] .xp .where{font:500 13px/1.2 var(--sans); letter-spacing:0; color:var(--sec)}
+.v2 .world[data-world="taiwan"] .xp h4{font-family:var(--display); font-weight:var(--dw); font-size:26px; line-height:1.1}
+.v2 .world[data-world="taiwan"] .xp p{font-size:15.5px; line-height:1.6; color:var(--muted)}
+.v2 .world[data-world="taiwan"] .xp a.ph{border:0; border-radius:0; padding:6px 0; color:var(--ink); font-weight:500; font-size:14px;
+  text-decoration:underline; text-decoration-color:color-mix(in srgb, var(--acc) 60%, transparent); text-underline-offset:5px}
+.v2 .world[data-world="taiwan"] .xp a.ph:hover{background:none; color:var(--acc)}
+
+/* ---------- the signature: lanterns on a string at the side of the screen ---------- */
+.v2 .tw-lanterns{position:fixed; inset-inline-end:22px; top:50%; z-index:30; display:flex; flex-direction:column; align-items:center; gap:16px;
+  padding:0; transform:translateY(-50%); pointer-events:none}
+.v2 .tw-lanterns::before{content:""; position:absolute; top:-40px; bottom:-40px; width:1px; left:50%; background:color-mix(in srgb, var(--ink) 18%, transparent)}
+.v2 .tw-lanterns i{position:relative; width:12px; height:16px; border-radius:46% 46% 40% 40%; background:color-mix(in srgb, var(--ink) 16%, var(--bg));
+  transition:background .35s ease, box-shadow .35s ease}
+.v2 .tw-lanterns i.lit{background:var(--acc); box-shadow:0 0 14px -1px color-mix(in srgb, var(--acc) 75%, transparent)}
+
+/* ---------- the end: add it to Korea or to Thailand ---------- */
+.v2 .tw-join{margin-top:clamp(64px,10vh,110px)}
+.v2 .tw-join .prose{max-width:56ch; color:var(--muted)}
+.v2 .tw-doors{display:grid; grid-template-columns:1fr 1fr; gap:clamp(14px,1.6vw,22px); margin-top:28px}
+.v2 .tw-door{position:relative; display:block; aspect-ratio:16 / 10; overflow:hidden; color:#fff; text-decoration:none; border-top:3px solid var(--acc); background:var(--bg)}
+.v2 .tw-door img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; transition:transform .6s var(--ease-out)}
+.v2 .tw-door::after{content:""; position:absolute; inset:0; background:linear-gradient(to top, rgba(0,0,0,.78), rgba(0,0,0,.12) 60%)}
+.v2 .tw-door-t{position:absolute; inset-inline:24px; bottom:22px; z-index:1; display:flex; flex-direction:column; gap:6px}
+.v2 .tw-door-t small{font:500 14px/1 var(--sans); color:color-mix(in srgb, #fff 78%, transparent)}
+.v2 .tw-door-t strong{font:400 clamp(34px,3.6vw,52px)/1 var(--display)}
+.v2 .tw-door-t > span{font:500 15px/1.3 var(--sans); color:var(--acc)}
+.v2 .tw-door:focus-visible{outline:2px solid var(--acc); outline-offset:3px}
+@media (hover: hover) and (pointer: fine){ .v2 .tw-door:hover img{transform:scale(1.04)} }
+
+@media (max-width:1000px){
+  .v2 .world[data-world="taiwan"] .xp .xcard, .v2 .world[data-world="taiwan"] .xp .xcard:nth-child(n){flex-basis:calc((100% - clamp(18px,2vw,28px)) / 2)}
+}
+@media (max-width:760px){
+  .v2 .world[data-world="taiwan"]{--scrim:88%; --scrim-side:88%}
+  .v2 .world[data-world="taiwan"] .xp[data-strip]{margin-inline:calc(var(--gutter) * -1); padding-inline:var(--gutter); scroll-padding-inline:var(--gutter)}
+  .v2 .world[data-world="taiwan"] .xp .xcard, .v2 .world[data-world="taiwan"] .xp .xcard:nth-child(n){flex-basis:78%}
+  .v2 .world[data-world="taiwan"] .x-img, .v2 .world[data-world="taiwan"] .xp .xcard:nth-child(-n+2) .x-img{aspect-ratio:4 / 3}
+  .v2 .tw-lanterns{inset-inline-end:7px; gap:12px}
+  .v2 .tw-lanterns i{width:8px; height:11px}
+  .v2 .tw-doors{grid-template-columns:1fr}
+  .v2 .tw-door{aspect-ratio:16 / 9}
+  .v2 .world[data-world="taiwan"] .stops li{grid-template-columns:52px 1fr}
+  .v2 .world[data-world="taiwan"] .stops .n{font-size:28px}
+  .v2 .world[data-world="taiwan"] .card{padding:18px}
+  .v2 .world[data-world="taiwan"] .vibe > div{grid-template-columns:96px 1fr 28px; gap:12px}
+  .v2 .world[data-world="taiwan"] .cost tr.tot td{font-size:26px}
+  .v2 .world[data-world="taiwan"] .cost tr.tot td:first-child{font-size:20px}
+  .v2 .world[data-world="taiwan"] .w-next{margin-bottom:28px}
+}
+@media (prefers-reduced-motion: reduce){
+  .v2 .world[data-world="taiwan"] .w-body h3.sec::after{transform:none !important; transition:none}
+  .v2 .tw-lanterns i{transition:none}
+}

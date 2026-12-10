@@ -1,0 +1,157 @@
+/* =========================================================
+   v2 · Thailand, "on the water"
+   Palette, face and signature from the approved identity sheet (lab/identity.css): deep lagoon, a pale sea ink,
+   lagoon green and temple gold. Fredoka 600 for headings, Rubik for text. Soft, rounded corners: water has no edges.
+   The signature: the water line, a thin ripple under every chapter heading, drifting slowly.
+   The moment: the world's colour turns from the city's gold to the sea's green on the way down (js/v2/thai.js sets --sea).
+   Built on China's kit (css/v2/china.css): the same headings, facts, route, tables and callouts, in this world's colours.
+   ========================================================= */
+.v2 .world[data-world="thai"]{
+  --bg:#04171a; --ink:#e6f6f2; --acc:#3cc9bb; --sec:#f0c75a;
+  --muted:color-mix(in srgb, var(--ink) 66%, var(--bg)); --line:color-mix(in srgb, var(--sec) 24%, transparent);
+  --paper:color-mix(in srgb, var(--ink) 4%, transparent); --paper2:color-mix(in srgb, var(--ink) 7%, transparent);
+  --gold:var(--sec); --acc2:var(--sec); --navy:var(--sec);
+  --amb-tint:color-mix(in srgb, var(--acc) 5%, transparent);
+  /* the backdrop photos of this world are busy (signs, markets, neon): a deeper scrim keeps the copy calm */
+  --scrim:86%; --scrim-side:62%}
+.v2 .world[data-world="thai"] ::selection{background:var(--acc); color:var(--bg)}
+.v2 body[data-world="thai"]{--hud-bg:rgba(4,23,26,.94)}
+.v2 body[data-world="thai"] .d-prog{background:var(--acc)}
+
+/* ---------- opening ---------- */
+.v2 .world[data-world="thai"] .w-motif{display:none}
+.v2 .world[data-world="thai"] .w-rank{font-weight:500; color:var(--ink)}
+.v2 .world[data-world="thai"] .w-quick b{font-family:var(--display); font-weight:var(--dw)}
+/* the tide: gold in Bangkok, lagoon green by Koh Samui */
+.v2 .world[data-world="thai"]{--tide:color-mix(in srgb, var(--acc) calc(var(--sea, 1) * 100%), var(--sec));
+  --amb-tint:color-mix(in srgb, var(--tide) 6%, transparent)}
+.v2 .world[data-world="thai"] .w-progress i{background:var(--tide)}
+.v2 .world[data-world="thai"] .w-title{line-height:.95; font-size:clamp(92px,13vw,210px); letter-spacing:-.01em}
+/* the name is filled with the gold of Doi Suthep: a lighter veil than the default, and the lower half of the photo
+   (the chedi and the roofs, not the sky), keep the letters gold over the pale lagoon */
+.v2 .world[data-world="thai"] .w-title-fill{background-image:linear-gradient(rgba(255,255,255,.14),rgba(255,255,255,.08)), var(--fill);
+  background-position:center min(100%, calc(var(--fy) + 32%))}
+.v2 .world[data-world="thai"] .w-hero::before{background:
+  linear-gradient(to top, var(--bg) 0%, color-mix(in srgb, var(--bg) 68%, transparent) 26%, color-mix(in srgb, var(--bg) 16%, transparent) 54%, transparent 70%),
+  linear-gradient(to bottom, rgba(4,23,26,.42), transparent 24%)}
+
+/* ---------- chapter headings: the world's voice, in its face, with a hairline in the second colour ---------- */
+.v2 .world[data-world="thai"] .w-body h3.sec{font-size:clamp(34px,4.4vw,62px); line-height:1.06; letter-spacing:-.01em; max-width:18ch; text-wrap:balance}
+.v2 .world[data-world="thai"] .w-body h3.sec::after{width:min(240px, 60%); height:10px; border-radius:0; margin-top:18px; background:var(--tide);
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='10' viewBox='0 0 48 10'%3E%3Cpath d='M0 5 Q12 0 24 5 T48 5' fill='none' stroke='%23000' stroke-width='1.4'/%3E%3C/svg%3E") 0 0 / 48px 10px repeat-x; mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='10' viewBox='0 0 48 10'%3E%3Cpath d='M0 5 Q12 0 24 5 T48 5' fill='none' stroke='%23000' stroke-width='1.4'/%3E%3C/svg%3E") 0 0 / 48px 10px repeat-x; animation:thaiDrift 7s linear infinite; box-shadow:none; transform-origin:right; transform:scaleX(0);
+  transition:transform .5s var(--ease-out) .1s}
+.v2 .world[data-world="thai"] .w-body h3.sec.in::after{transform:none}
+
+/* ---------- why it's on the list + the facts ---------- */
+.v2 .world[data-world="thai"] .facts-card{background:transparent; box-shadow:none; border-radius:0; padding:4px 0 0; border-top:1px solid var(--sec)}
+.v2 .world[data-world="thai"] .facts-card h4{font:500 14px/1 var(--sans); color:var(--sec); margin:14px 0 6px}
+.v2 .world[data-world="thai"] .facts-card dl{gap:0}
+.v2 .world[data-world="thai"] .facts-card dl > div{padding:12px 0; border-bottom:1px solid var(--line)}
+.v2 .world[data-world="thai"] .facts-card dt{font-weight:500; color:var(--muted)}
+.v2 .world[data-world="thai"] .facts-card .big{font-family:var(--display); font-weight:var(--dw); font-size:28px; color:var(--ink)}
+.v2 .world[data-world="thai"] .facts-card .has-seal dt{display:flex; align-items:center; justify-content:space-between; gap:12px}
+
+/* ---------- the route ---------- */
+.v2 .world[data-world="thai"] .trip{background:transparent; box-shadow:none; border-radius:0; padding:0}
+.v2 .world[data-world="thai"] .nights div{border-radius:18px; background:color-mix(in srgb, var(--acc) 82%, var(--bg)); font-weight:500}
+.v2 .world[data-world="thai"] .nights div:nth-child(2n){background:color-mix(in srgb, var(--sec) 55%, var(--bg)); opacity:1}
+.v2 .world[data-world="thai"] .stops li{border-bottom:1px solid var(--line); padding:18px 0; grid-template-columns:64px 1fr}
+.v2 .world[data-world="thai"] .stops .n{font-family:var(--display); font-weight:var(--dw); font-size:34px; color:var(--ink); border:0; border-radius:0; transform:none; background:none; box-shadow:none; height:auto; width:100% !important; margin:0}
+.v2 .world[data-world="thai"] .stops .n *{font-size:12px; font-family:var(--sans); font-weight:500; color:var(--muted) !important; margin-top:6px}
+.v2 .world[data-world="thai"] .stops li, .v2 .world[data-world="thai"] .stops li:hover{border-radius:0; background:none}
+.v2 .world[data-world="thai"] .stops li:hover .n, .v2 .world[data-world="thai"] .w-body .stops li.is-active .n{background:none; color:var(--acc)}
+.v2 .world[data-world="thai"] .stops .n small{font-weight:500}
+.v2 .world[data-world="thai"] .stops h4{font-family:var(--display); font-weight:var(--dw); font-size:22px}
+.v2 .world[data-world="thai"] .stops li::after, .v2 .world[data-world="thai"] .stops li::before{content:none}
+.v2 .world[data-world="thai"] .route-map{border-radius:18px; border-color:var(--line); background:color-mix(in srgb, var(--bg) 80%, #000)}
+
+/* ---------- prices and "what it's like": a clean table and a review-style row of hairline bars ---------- */
+.v2 .world[data-world="thai"] .card{background:var(--paper); box-shadow:none; border:1px solid var(--line); border-radius:18px; padding:22px 24px}
+.v2 .world[data-world="thai"] .card::before, .v2 .world[data-world="thai"] .card::after{content:none}
+.v2 .world[data-world="thai"] .card h4{font-family:var(--display); font-weight:var(--dw); font-size:24px; margin:0 0 12px}
+.v2 .world[data-world="thai"] .prices{border-collapse:collapse; font-size:16px}
+.v2 .world[data-world="thai"] .prices td{padding:11px 0; border-bottom:1px solid var(--line); vertical-align:baseline}
+.v2 .world[data-world="thai"] .prices tr:last-child td{border-bottom:0}
+.v2 .world[data-world="thai"] .prices td:last-child{padding-inline-start:16px; font-weight:500; font-variant-numeric:tabular-nums}
+.v2 .world[data-world="thai"] .vibe{gap:0}
+.v2 .world[data-world="thai"] .vibe > div{grid-template-columns:120px 1fr 34px; gap:16px; padding:10px 0; border-bottom:1px solid var(--line)}
+.v2 .world[data-world="thai"] .vibe > div:last-child{border-bottom:0}
+.v2 .world[data-world="thai"] .vibe .m{height:2px; border-radius:0; background:var(--line)}
+.v2 .world[data-world="thai"] .vibe .m i{border-radius:0; background:var(--acc)}
+.v2 .world[data-world="thai"] .vibe b{font-family:var(--display); font-weight:var(--dw); font-size:20px; color:var(--ink); font-variant-numeric:tabular-nums}
+.v2 .world[data-world="thai"] .card .note{color:var(--muted)}
+
+/* ---------- the challenge and the calmer version: a margin rule, no warning box ---------- */
+.v2 .world[data-world="thai"] .callout{background:transparent; border-radius:0; border-inline-start:2px solid var(--acc); padding:4px 0; padding-inline-start:22px; margin-top:34px}
+.v2 .world[data-world="thai"] .callout.ok{border-color:var(--sec)}
+.v2 .world[data-world="thai"] .callout h4{font-family:var(--display); font-weight:var(--dw); font-size:24px; color:var(--ink); margin-bottom:8px}
+.v2 .world[data-world="thai"] .callout p{color:color-mix(in srgb, var(--ink) 86%, transparent)}
+
+/* ---------- next world ---------- */
+.v2 .world[data-world="thai"] .w-next small{font:500 14px/1 var(--sans); letter-spacing:0}
+
+/* ---------- the bill for two: one large number in the world's face ---------- */
+.v2 .world[data-world="thai"] .cost td.amt{font-weight:500}
+.v2 .world[data-world="thai"] .cost tr.tot td{border-top:1px solid var(--sec); border-bottom:0; padding-top:20px; color:var(--ink);
+  font-family:var(--display); font-weight:var(--dw); font-size:clamp(30px,3.4vw,46px); line-height:1; vertical-align:middle}
+.v2 .world[data-world="thai"] .cost tr.tot td:first-child{font-size:clamp(22px,2.2vw,28px)}
+
+/* the signature: the water line drifts, slowly, the way a river does */
+@keyframes thaiDrift{to{-webkit-mask-position:48px 0; mask-position:48px 0}}
+.v2 .world[data-world="thai"] .w-body .stops li:hover .n, .v2 .world[data-world="thai"] .w-body .stops li.is-active .n{color:var(--tide)}
+/* the nights bar tells the same story: the city in gold, the north in between, the islands in lagoon green */
+.v2 .world[data-world="thai"] .nights div, .v2 .world[data-world="thai"] .nights div:nth-child(2n){border-radius:999px; color:var(--ink); opacity:1;
+  background:color-mix(in srgb, var(--sec) 34%, var(--bg))}
+.v2 .world[data-world="thai"] .nights div:nth-child(2){background:color-mix(in srgb, color-mix(in srgb, var(--sec), var(--acc)) 34%, var(--bg))}
+.v2 .world[data-world="thai"] .nights div:nth-child(3){background:color-mix(in srgb, var(--acc) 34%, var(--bg))}
+.v2 .world[data-world="thai"] .vibe .m{border-radius:2px} .v2 .world[data-world="thai"] .vibe .m i{border-radius:2px; background:var(--tide)}
+
+/* ---------- places: a river, one sideways strip that stops at every card ---------- */
+.v2 .world[data-world="thai"] .xp[data-strip]{display:flex; gap:clamp(18px,2vw,28px); overflow-x:auto; scroll-snap-type:x mandatory; overscroll-behavior-x:contain;
+  margin:36px calc(var(--gutter) * -1) 0; padding:4px var(--gutter) 10px; scroll-padding-inline:var(--gutter); scrollbar-width:none}
+.v2 .world[data-world="thai"] .xp[data-strip]::-webkit-scrollbar{display:none}
+.v2 .world[data-world="thai"] .xp[data-strip]:focus-visible{outline:2px solid var(--acc); outline-offset:-2px}
+.v2 .world[data-world="thai"] .xp .xcard, .v2 .world[data-world="thai"] .xp .xcard:nth-child(n){flex:0 0 clamp(290px, 36vw, 500px); scroll-snap-align:start; grid-column:auto}
+/* the river runs on past the column, out to the edge of the screen, the way we read */
+.v2 .world[data-world="thai"] .xp[data-strip]{margin-inline-end:calc(50% - 50vw); padding-inline-end:calc(50vw - 50%)}
+.v2 .world[data-world="thai"] .xp .xcard{background:transparent; border:0; border-radius:0; box-shadow:none; overflow:visible}
+.v2 .world[data-world="thai"] .xp .xcard:hover{transform:none; box-shadow:none}
+.v2 .world[data-world="thai"] .xp .xcard::after{content:none}
+.v2 .world[data-world="thai"] .x-img, .v2 .world[data-world="thai"] .xp .xcard:nth-child(-n+2) .x-img{aspect-ratio:4 / 3; border-radius:22px; overflow:hidden; background:var(--bg)}
+.v2 .world[data-world="thai"] .x-img img{transition:transform .6s var(--ease-out)}
+@media (hover: hover) and (pointer: fine){ .v2 .world[data-world="thai"] .xcard:hover .x-img img{transform:scale(1.03)} }
+.v2 .world[data-world="thai"] .x-body{padding:18px 4px 0; gap:8px}
+.v2 .world[data-world="thai"] .xp .where{font:500 13px/1.2 var(--sans); letter-spacing:0; color:var(--sec)}
+.v2 .world[data-world="thai"] .xp h4{font-family:var(--display); font-weight:var(--dw); font-size:24px; line-height:1.15}
+.v2 .world[data-world="thai"] .xp p{font-size:15.5px; line-height:1.6; color:var(--muted)}
+.v2 .world[data-world="thai"] .xp a.ph{border:0; border-radius:0; padding:6px 0; color:var(--ink); font-weight:500; font-size:14px;
+  text-decoration:underline; text-decoration-color:color-mix(in srgb, var(--acc) 60%, transparent); text-underline-offset:5px}
+.v2 .world[data-world="thai"] .xp a.ph:hover{background:none; color:var(--acc)}
+
+@media (max-width:760px){
+  .v2 .world[data-world="thai"]{--scrim:88%; --scrim-side:88%}
+  .v2 .world[data-world="thai"] .xp .xcard, .v2 .world[data-world="thai"] .xp .xcard:nth-child(n){flex-basis:84%}
+  .v2 .world[data-world="thai"] .xp h4{font-size:22px}
+  .v2 .world[data-world="thai"] .stops li{grid-template-columns:52px 1fr}
+  .v2 .world[data-world="thai"] .stops .n{font-size:28px}
+  .v2 .world[data-world="thai"] .card{padding:18px}
+  .v2 .world[data-world="thai"] .vibe > div{grid-template-columns:96px 1fr 28px; gap:12px}
+  .v2 .world[data-world="thai"] .cost tr.tot td{font-size:26px}
+  .v2 .world[data-world="thai"] .cost tr.tot td:first-child{font-size:20px}
+  .v2 .world[data-world="thai"] .w-next{margin-bottom:28px}
+}
+@media (prefers-reduced-motion: reduce){
+  .v2 .world[data-world="thai"] .w-body h3.sec::after{transform:none !important; transition:none; animation:none}
+}
+
+/* ---------- the strip buttons (js/v2/thai.js): under the river here, and under Taiwan's alley ---------- */
+.v2 .strip-nav{display:flex; gap:10px; justify-content:flex-end; margin-top:14px}
+.v2 .strip-nav[hidden]{display:none}
+.v2 .strip-btn{width:44px; height:44px; display:grid; place-items:center; border-radius:50%; border:1px solid var(--line); background:transparent; color:var(--ink);
+  cursor:pointer; transition:background .18s ease, border-color .18s ease, opacity .18s ease}
+.v2 .strip-btn svg{width:20px; height:20px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round}
+.v2 .strip-btn:hover:not(:disabled){border-color:var(--acc); background:color-mix(in srgb, var(--acc) 14%, transparent)}
+.v2 .strip-btn:focus-visible{outline:2px solid var(--acc); outline-offset:2px}
+.v2 .strip-btn:disabled{opacity:.35; cursor:default}
+.v2 .world[data-world="taiwan"] .strip-btn{border-radius:0}
+@media (max-width:760px){ .v2 .strip-nav{display:none} }

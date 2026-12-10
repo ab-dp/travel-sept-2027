@@ -1,0 +1,27 @@
+/* v2.html only · Taiwan: the signature object. Nine lanterns hang on a string at the side of the screen and light
+   one by one as the reader goes down the world, in order, so the first lanterns come on as the alley opens.
+   Decorative (aria-hidden); with reduced motion they simply switch, without the glow fading in (css/v2/taiwan.css). */
+(function () {
+  'use strict';
+  var w = document.getElementById('w-taiwan');
+  if (!w) return;
+  var N = 9;
+  var row = document.createElement('div');
+  row.className = 'tw-lanterns';
+  row.setAttribute('aria-hidden', 'true');
+  for (var i = 0; i < N; i++) row.appendChild(document.createElement('i'));
+  w.appendChild(row);
+  var lamps = row.children, lit = -1, raf = 0;
+  function light() {
+    raf = 0;
+    var max = w.scrollHeight - w.clientHeight;
+    // one lantern is lit at the top of the world, all nine at its end
+    var n = 1 + Math.round((max > 0 ? w.scrollTop / max : 1) * (N - 1));
+    if (n === lit) return;
+    lit = n;
+    for (var i = 0; i < N; i++) lamps[i].classList.toggle('lit', i < n);
+  }
+  w.addEventListener('scroll', function () { if (!raf) raf = requestAnimationFrame(light); }, { passive: true });
+  document.addEventListener('world:opened', function (e) { if (e.detail.id === 'taiwan') light(); });
+  light();
+})();
