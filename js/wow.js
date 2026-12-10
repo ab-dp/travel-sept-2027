@@ -14,16 +14,19 @@
     return e;
   }
   var ease = function (t) { return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; };
-  var heroOf = function (id, i) {
+  var heroOf = function (id, i, width) {
     var imgs = document.querySelectorAll('#w-' + id + ' .w-hero-media img');
-    return (imgs[i] || imgs[0]).getAttribute('src');
+    return window.__srcFor(imgs[i] || imgs[0], width);
   };
-  var CODES = { china: 'CTU', korea: 'ICN', thai: 'BKK', japan: 'NRT', peru: 'EZE', taiwan: 'TPE' };
+  // per-destination facts come from data/destinations.json, inlined by tools/build.mjs
+  var DEST = {};
+  (window.__DEST || []).forEach(function (d) { DEST[d.id] = d; });
 
   /* =========================================================
      1. TAKEOFF: a plane flies the arc TLV → destination, then the world opens from the landing point
      ========================================================= */
-  var POS = { china: [430, 200], korea: [300, 150], thai: [480, 330], japan: [210, 190], peru: [90, 420], taiwan: [350, 260] };
+  var POS = {};
+  Object.keys(DEST).forEach(function (k) { POS[k] = DEST[k].map; });
   var TLV = [850, 320];
   var PLANE = 'M-9 -1.2 L5 -1.2 L10 0 L5 1.2 L-9 1.2 Z M-1 -1.2 L-5 -8 L-2.6 -8 L3 -1.2 Z M-1 1.2 L-5 8 L-2.6 8 L3 1.2 Z M-8 -1 L-10.5 -4.5 L-9 -4.5 L-6 -1 Z M-8 1 L-10.5 4.5 L-9 4.5 L-6 1 Z';
 
@@ -33,8 +36,8 @@
       ov.className = 'takeoff';
       ov.setAttribute('role', 'presentation');
       ov.innerHTML =
-        '<div class="to-bg" style="background-image:url(' + heroOf(id, 0) + ')"></div>' +
-        '<div class="to-hud"><span>TLV</span><i></i><span>' + CODES[id] + '</span></div>' +
+        '<div class="to-bg" style="background-image:url(' + heroOf(id, 0, 1280) + ')"></div>' +
+        '<div class="to-hud" dir="ltr">' + DEST[id].route.map(function (c) { return '<span>' + c + '</span>'; }).join('<i></i>') + '</div>' +
         '<div class="to-name">' + nav.names[id] + '</div>' +
         '<div class="to-skip">לחיצה לדילוג</div>';
       var svg = el('svg', { viewBox: '0 0 1000 500', preserveAspectRatio: 'xMidYMid meet', class: 'to-map', 'aria-hidden': 'true' });
@@ -59,7 +62,7 @@
 
       var len = arc.getTotalLength();
       arc.style.strokeDasharray = len; arc.style.strokeDashoffset = len;
-      var DUR = window.__takeoffDuration || 1500, t0 = null, done = false, raf;
+      var DUR = window.__takeoffDuration || 1200, t0 = null, done = false, raf;
 
       function landingPoint() {
         var m = svg.getScreenCTM();
@@ -111,8 +114,13 @@
     var t = w.querySelector('.w-title');
     if (!t) return;
     t.classList.add('w-title-fill');
-    // absolute URL: a relative one inside a custom property would resolve against css/
-    t.style.setProperty('--fill', 'url("' + new URL(heroOf(id, 1), location.href).href + '")');
+    // absolute URL: a relative one inside a custom property would resolve against css/.
+    // Set when the world is about to open (event from js/site.js), once the browser's AVIF support is known.
+    var setFill = function (e) {
+      if (e.detail.id !== id || t.style.getPropertyValue('--fill')) return;
+      t.style.setProperty('--fill', 'url("' + new URL(heroOf(id, 1, 1280), location.href).href + '")');
+    };
+    document.addEventListener('world:prepare', setFill);
     if (reduce) return;
     w.addEventListener('scroll', function () {
       var st = w.scrollTop;
@@ -124,16 +132,8 @@
   /* =========================================================
      3. ROUTE MAP: a HUD map of the itinerary that draws itself as you scroll
      ========================================================= */
-  var GEO = {
-    china: [[100.5, 13.75], [104.07, 30.67], [106.55, 29.56], [110.48, 29.12], [121.47, 31.23]],
-    korea: [[126.98, 37.57], [129.22, 35.86], [129.08, 35.18], [126.53, 33.5]],
-    thai: [[100.5, 13.75], [98.99, 18.79], [100.06, 9.51]],
-    japan: [[139.69, 35.69], [141.35, 43.06], [136.66, 36.56], [139.69, 35.69]],
-    peru: [[-58.38, -34.6], [-72.08, -13.33], [-71.97, -13.53], [-77.04, -12.05], [-58.38, -34.6]]
-  };
-
   function buildMap(w) {
-    var id = w.dataset.world, geo = GEO[id], trip = w.querySelector('.trip');
+    var id = w.dataset.world, geo = DEST[id] && DEST[id].stops, trip = w.querySelector('.trip');
     if (!geo || !trip) return;
     var stops = Array.prototype.slice.call(trip.querySelectorAll('.stops li'));
     if (stops.length !== geo.length) return;
@@ -314,6 +314,7 @@
   async function tour() {
     var my = ++runId;
     touring = true; document.body.classList.add('touring');
+    if (!barRaf) barRaf = requestAnimationFrame(bar);
     pill.hidden = false; btn.setAttribute('aria-pressed', 'true');
     for (; tourIdx < nav.ids.length && touring && my === runId; tourIdx++) {
       var id = nav.ids[tourIdx];
@@ -340,16 +341,17 @@
   ['wheel', 'touchstart', 'mousedown'].forEach(function (ev) {
     window.addEventListener(ev, function (e) { if (touring && !e.target.closest('.tour-btn, .tour-pill')) stop(); }, { passive: true, capture: true });
   });
+  // any key stops the tour (keys on the tour controls themselves excepted)
   document.addEventListener('keydown', function (e) {
-    if (e.target.closest && e.target.closest('select, input, textarea')) return;
-    if (e.key === 'p' || e.key === 'P' || e.key === 'פ') { touring ? stop() : start(); return; }
-    if (touring) stop();
+    if (!touring || (e.target.closest && e.target.closest('.tour-btn, .tour-pill'))) return;
+    stop();
   }, true);
-  (function bar() {
-    if (touring) {
-      var left = Math.max(0, stepEnd - performance.now());
-      pill.querySelector('.tp-bar i').style.transform = 'scaleX(' + (1 - left / stepLen) + ')';
-    }
-    requestAnimationFrame(bar);
-  })();
+  // progress bar of the tour pill: runs only while a tour plays
+  var barRaf = 0, barEl = pill.querySelector('.tp-bar i');
+  function bar() {
+    if (!touring) { barRaf = 0; return; }
+    var left = Math.max(0, stepEnd - performance.now());
+    barEl.style.transform = 'scaleX(' + (1 - left / stepLen) + ')';
+    barRaf = requestAnimationFrame(bar);
+  }
 })();

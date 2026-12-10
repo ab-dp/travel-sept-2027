@@ -1,31 +1,56 @@
 /* ספטמבר 2027 · world router, transitions and motion. Vanilla JS, no dependencies. */
 (function () {
   'use strict';
-  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var reduceMq = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var reduce = reduceMq.matches;
+  reduceMq.addEventListener('change', function (e) { reduce = e.matches; });
   var body = document.body;
+  var home = document.querySelector('.home');
+  var status = document.getElementById('world-status');
   var worlds = Array.prototype.slice.call(document.querySelectorAll('.world'));
   var ids = worlds.map(function (w) { return w.dataset.world; });
   var names = {};
   worlds.forEach(function (w) { names[w.dataset.world] = w.getAttribute('aria-label'); });
+  var dest = {};
+  (window.__DEST || []).forEach(function (d) { dest[d.id] = d; });
   var dock = document.querySelector('.dock');
   var current = null, busy = false, lastRect = null, homeScroll = 0, abortOpen = false;
 
-  /* ---------- numbering for section headings ---------- */
-  document.querySelectorAll('.home-main h2').forEach(function (h, i) { h.dataset.num = '0' + (i + 1); });
-  worlds.forEach(function (w) {
-    w.querySelectorAll('h3.sec').forEach(function (h, i) { h.dataset.num = '0' + (i + 1); });
+  /* ---------- images: pick a variant of a <picture> for a given CSS width ---------- */
+  // Reads the srcset of the image's <picture> and returns the smallest candidate that covers width * devicePixelRatio.
+  // AVIF when the browser already chose AVIF for a gate image (window.__avif), otherwise WebP.
+  var isAvif = function (im) { return /\.avif(\?|$)/.test(im.currentSrc || ''); };
+  window.__avif = false;
+  document.querySelectorAll('.slice img').forEach(function (im) {
+    var check = function () { if (isAvif(im)) window.__avif = true; };
+    if (im.complete) check(); else im.addEventListener('load', check, { once: true });
   });
+  window.__srcFor = function (img, cssWidth) {
+    if (!img) return '';
+    var fmt = window.__avif || isAvif(img) ? 'avif' : 'webp';
+    var pic = img.parentNode, source = pic && pic.tagName === 'PICTURE' ? pic.querySelector('source[type="image/' + fmt + '"]') : null;
+    if (!source) return img.getAttribute('src');
+    var need = (cssWidth || window.innerWidth) * Math.min(window.devicePixelRatio || 1, 2);
+    var cands = source.getAttribute('srcset').split(',').map(function (c) {
+      var p = c.trim().split(/\s+/);
+      return { url: p[0], w: parseInt(p[1], 10) };
+    }).sort(function (a, b) { return a.w - b.w; });
+    for (var i = 0; i < cands.length; i++) if (cands[i].w >= need) return cands[i].url;
+    return cands[cands.length - 1].url;
+  };
 
-  /* ---------- signature micro-interaction: pointer light on cards ---------- */
-  if (!reduce && window.matchMedia('(hover: hover)').matches) {
-    document.addEventListener('pointermove', function (e) {
-      var c = e.target.closest && e.target.closest('.world .xcard, .world .stops li');
-      if (!c) return;
-      var r = c.getBoundingClientRect();
-      c.style.setProperty('--mx', ((e.clientX - r.left) / r.width * 100).toFixed(1) + '%');
-      c.style.setProperty('--my', ((e.clientY - r.top) / r.height * 100).toFixed(1) + '%');
-    }, { passive: true });
-  }
+  /* ---------- per-world display fonts load when that world is about to open ---------- */
+  var fontsLoaded = {};
+  window.__loadWorldFont = function (id) {
+    var f = dest[id] && dest[id].font;
+    if (!f || fontsLoaded[f]) return;
+    fontsLoaded[f] = true;
+    var l = document.createElement('link');
+    l.rel = 'stylesheet';
+    l.href = 'https://fonts.googleapis.com/css2?family=' + f + '&display=swap';
+    document.head.appendChild(l);
+  };
+
   /* Thailand: water ripple where you tap a card */
   if (!reduce) {
     document.addEventListener('pointerdown', function (e) {
@@ -40,92 +65,37 @@
     });
   }
 
-  /* ---------- next-world teaser at the end of every world ---------- */
-  worlds.forEach(function (w, i) {
-    var nx = ids[(i + 1) % ids.length];
-    var src = document.querySelector('#w-' + nx + ' .w-hero-media img').getAttribute('src');
+  /* ---------- next-world teaser at the end of a world (built when the world first opens) ---------- */
+  function buildTeaser(w) {
+    var nx = ids[(ids.indexOf(w.dataset.world) + 1) % ids.length];
+    var im = document.querySelector('#w-' + nx + ' .w-hero-media img');
     w.querySelector('.w-next').innerHTML =
-      '<a href="#' + nx + '" data-go="' + nx + '"><img src="' + src + '" alt="" loading="lazy">' +
-      '<div class="wrap"><small dir="ltr">NEXT · 0' + ((i + 1) % ids.length + 1) + '</small>' +
-      '<strong>' + names[nx] + '</strong><span class="go">ליעד הבא ←</span></div></a>';
-  });
+      '<a href="#' + nx + '" data-go="' + nx + '"><img src="' + window.__srcFor(im, 1280) + '" alt="" width="' + im.getAttribute('width') + '" height="' + im.getAttribute('height') + '" loading="lazy" decoding="async">' +
+      '<div class="wrap"><small>היעד הבא</small>' +
+      '<strong>' + names[nx] + '</strong><span class="go">לעולם של ' + names[nx] + ' ←</span></div></a>';
+  }
 
-  /* ---------- split-flap title ---------- */
-  var HEB = 'אבגדהוזחטיכלמנסעפצקרשת0123456789';
-  document.querySelectorAll('[data-flap]').forEach(function (el, line) {
-    var text = el.textContent;
-    el.setAttribute('aria-label', text);
-    el.textContent = '';
-    var spans = [];
-    (text.match(/[0-9]+|./g) || []).forEach(function (tok) {
-      var s = document.createElement('span');
-      s.className = 'ch'; s.setAttribute('aria-hidden', 'true');
-      if (/[0-9]/.test(tok)) { s.dir = 'ltr'; s.style.unicodeBidi = 'isolate'; }
-      s.textContent = tok;
-      el.appendChild(s); spans.push({ el: s, ch: tok });
-    });
-    if (reduce) return;
-    spans.forEach(function (o, i) {
-      if (o.ch === ' ') return;
-      var n = 0, max = 6 + i * 2 + line * 6;
-      var t = setInterval(function () {
-        n++;
-        if (n >= max) { o.el.textContent = o.ch; clearInterval(t); return; }
-        o.el.textContent = /[0-9]/.test(o.ch) ? o.ch.replace(/[0-9]/g, function () { return (Math.random() * 10) | 0; }) : HEB[(Math.random() * 22) | 0];
-      }, 45);
-    });
-  });
-
-  /* ---------- flight routes canvas on the gate ---------- */
-  (function routes() {
-    var c = document.getElementById('routes');
-    if (!c) return;
-    var ctx = c.getContext('2d'), w, h, dpr = Math.min(window.devicePixelRatio || 1, 2), t0 = performance.now(), raf;
-    // destinations as relative points (rough projection, TLV on the right in RTL feel)
-    var tlv = [0.88, 0.62];
-    var pts = [[0.42, 0.38], [0.30, 0.30], [0.50, 0.66], [0.24, 0.40], [0.08, 0.86], [0.34, 0.50]];
-    var stars = [];
-    for (var i = 0; i < 90; i++) stars.push([Math.random(), Math.random(), Math.random() * 1.2 + .2]);
-    function size() { w = c.clientWidth; h = c.clientHeight; c.width = w * dpr; c.height = h * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
-    function draw(now) {
-      var t = (now - t0) / 1000;
-      ctx.clearRect(0, 0, w, h);
-      stars.forEach(function (s) { ctx.fillStyle = 'rgba(255,255,255,' + (0.15 + 0.25 * Math.abs(Math.sin(t * .4 + s[0] * 20))) + ')'; ctx.fillRect(s[0] * w, s[1] * h * .7, s[2], s[2]); });
-      pts.forEach(function (p, i) {
-        var x0 = tlv[0] * w, y0 = tlv[1] * h * .55, x1 = p[0] * w, y1 = p[1] * h * .55;
-        var cx = (x0 + x1) / 2, cy = Math.min(y0, y1) - 90 - i * 12;
-        ctx.strokeStyle = 'rgba(111,227,255,.13)'; ctx.lineWidth = 1; ctx.setLineDash([3, 6]);
-        ctx.beginPath(); ctx.moveTo(x0, y0); ctx.quadraticCurveTo(cx, cy, x1, y1); ctx.stroke();
-        ctx.setLineDash([]);
-        var k = ((t * .12 + i * .17) % 1), u = 1 - k;
-        var px = u * u * x0 + 2 * u * k * cx + k * k * x1, py = u * u * y0 + 2 * u * k * cy + k * k * y1;
-        ctx.fillStyle = 'rgba(255,181,71,.9)'; ctx.beginPath(); ctx.arc(px, py, 1.8, 0, 7); ctx.fill();
-        ctx.fillStyle = 'rgba(255,255,255,.5)'; ctx.beginPath(); ctx.arc(x1, y1, 2, 0, 7); ctx.fill();
-      });
-      ctx.fillStyle = '#ffb547'; ctx.beginPath(); ctx.arc(tlv[0] * w, tlv[1] * h * .55, 3.5, 0, 7); ctx.fill();
-      if (!reduce && !current) raf = requestAnimationFrame(draw);
-    }
-    size(); window.addEventListener('resize', size);
-    raf = requestAnimationFrame(draw);
-    window.__routesResume = function () { cancelAnimationFrame(raf); raf = requestAnimationFrame(draw); };
-  })();
-
-  /* ---------- world behaviour: reveals, parallax, progress, hero cycle ---------- */
+  /* ---------- world behaviour: draw-ins, parallax, progress, hero cycle ---------- */
   function setupWorld(w) {
     if (w.__ready) return; w.__ready = true;
-    var targets = w.querySelectorAll('.w-body .dgrid, .w-body h3.sec, .xcard, .trip, .two .card, .cost, .callout, .w-window, .w-body > .wrap > .prose, .w-body .xp + p');
-    targets.forEach(function (el) { if (!el.classList.contains('w-window')) el.classList.add('rv'); });
-    var io = new IntersectionObserver(function (es) {
-      es.forEach(function (e) {
-        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
-      });
-    }, { root: w, threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
-    targets.forEach(function (el) { io.observe(el); });
-    w.querySelectorAll('.two .card, .trip').forEach(function (el) { io.observe(el); });
-
+    buildTeaser(w);
+    // one-shot draw-ins: gauges fill, night bars grow, section underlines and per-world marks appear.
+    // Text is never hidden; only these decorative states wait for their element to come into view.
+    var draws = w.querySelectorAll('.w-window, .trip, .two .card, .w-body h3.sec');
+    if (reduce || !('IntersectionObserver' in window)) {
+      draws.forEach(function (el) { el.classList.add('in'); });
+    } else {
+      var dio = new IntersectionObserver(function (es) {
+        es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); dio.unobserve(e.target); } });
+      }, { root: w, threshold: 0.15 });
+      draws.forEach(function (el) { dio.observe(el); });
+    }
     var bar = w.querySelector('.w-progress i');
     var heroMedia = w.querySelector('.w-hero-media');
-    var wins = Array.prototype.slice.call(w.querySelectorAll('.w-window img'));
+    // parallax windows: the <img> moves inside its .w-window frame (its <picture> parent has no box of its own)
+    var wins = Array.prototype.map.call(w.querySelectorAll('.w-window:not(.w-dn) img'), function (im) {
+      return { img: im, box: im.closest('.w-window') };
+    });
     var ticking = false;
     function onScroll() {
       if (ticking) return; ticking = true;
@@ -136,21 +106,31 @@
         if (reduce) return;
         if (st < w.clientHeight * 1.2) heroMedia.style.transform = 'translate3d(0,' + (st * 0.35) + 'px,0)';
         var vh = w.clientHeight;
-        wins.forEach(function (im) {
-          var r = im.parentNode.getBoundingClientRect();
+        // read every window position first, then write the transforms
+        var rects = wins.map(function (o) { return o.box.getBoundingClientRect(); });
+        wins.forEach(function (o, i) {
+          var r = rects[i];
           if (r.bottom < 0 || r.top > vh) return;
           var p = (r.top + r.height / 2 - vh / 2) / vh;
-          im.style.transform = 'translate3d(0,' + (p * -12) + '%,0)';
+          o.img.style.transform = 'translate3d(0,' + (p * -12) + '%,0)';
         });
       });
     }
     w.addEventListener('scroll', onScroll, { passive: true });
 
+    // the hero's looping motif pauses once the hero has scrolled away (CSS: .world.hero-off)
+    var heroEl = w.querySelector('.w-hero');
+    if (heroEl && 'IntersectionObserver' in window) {
+      new IntersectionObserver(function (es) {
+        w.classList.toggle('hero-off', !es[0].isIntersecting);
+      }, { root: w, threshold: 0 }).observe(heroEl);
+    }
+
     // hero photos crossfade, slow ken-burns
     var imgs = w.querySelectorAll('.w-hero-media img'), k = 0;
     if (imgs.length > 1 && !reduce) {
       w.__cycle = setInterval(function () {
-        if (current !== w.dataset.world) return;
+        if (current !== w.dataset.world || w.classList.contains('hero-off')) return;
         imgs[k].classList.remove('on'); k = (k + 1) % imgs.length; imgs[k].classList.add('on');
       }, 4900);
     }
@@ -179,26 +159,32 @@
     var w = document.getElementById('w-' + id);
     if (!w || busy || current === id) return;
     var prev = current ? document.getElementById('w-' + current) : null;
-    // flight takeoff interlude (js/wow.js) when entering from the gate
-    if (!prev && !afterTakeoff && !reduce && window.__takeoff) {
+    window.__loadWorldFont(id);
+    // flight takeoff interlude (js/wow.js): only the first time the visitor leaves the gate in this session
+    if (!prev && !afterTakeoff && !reduce && window.__takeoff && !seenTakeoff()) {
       busy = true;
-      var keepRect = lastRect;
       abortOpen = false;
+      markTakeoff();
       window.__takeoff(id).then(function () {
         busy = false; lastRect = null;
         if (abortOpen) { abortOpen = false; if (location.hash) history.pushState(null, '', location.pathname); return; }
         openWorld(id, dir, true);
       });
-      void keepRect;
       return;
     }
     busy = true;
     if (!prev) homeScroll = window.scrollY;
     setupWorld(w);
+    document.dispatchEvent(new CustomEvent('world:prepare', { detail: { id: id } }));
+    // the first hero photo is lazy in the markup (hidden worlds must not download); fetch it now, first
+    var lead = w.querySelector('.w-hero-media img');
+    if (lead) { lead.fetchPriority = 'high'; lead.loading = 'eager'; }
     w.hidden = false; w.scrollTop = 0;
     w.style.zIndex = 2; if (prev) prev.style.zIndex = 1;
-    w.classList.remove('enter'); void w.offsetWidth; w.classList.add('enter');
+    w.classList.remove('enter');
+    if (dir !== 'key') { void w.offsetWidth; w.classList.add('enter'); }
     body.classList.add('locked'); body.dataset.view = 'world'; body.dataset.world = id;
+    home.inert = true;
     dock.hidden = false; dockUpdate(id);
     current = id;
     document.title = names[id] + ' · ספטמבר 2027';
@@ -217,9 +203,20 @@
     }
     var to = from.indexOf('circle') === 0 ? 'circle(150% at ' + from.slice(from.indexOf(' at ') + 4, -1) + ')' : 'inset(0 0 0 0 round 0px)';
     var media = w.querySelector('.w-hero-media');
-    anim(media, [{ transform: 'scale(1.25)' }, { transform: 'scale(1)' }], { duration: 1400, easing: 'cubic-bezier(.16,1,.3,1)' });
-    var p1 = anim(w, [{ clipPath: from }, { clipPath: to }], { duration: prev ? 1000 : 1100, easing: 'cubic-bezier(.7,0,.2,1)' });
-    var p2 = prev ? anim(prev, [{ transform: 'none', filter: 'brightness(1)' }, { transform: 'translateX(' + (dir === 'prev' ? '-12%' : '12%') + ') scale(.94)', filter: 'brightness(.4)' }], { duration: 1000, easing: 'cubic-bezier(.7,0,.2,1)' }) : Promise.resolve();
+    if (dir === 'key') {
+      // keyboard stepping: a short fade, no camera move
+      anim(w, [{ opacity: 0 }, { opacity: 1 }], { duration: 140, easing: 'cubic-bezier(.16,1,.3,1)' }).then(function () {
+        if (prev) { prev.hidden = true; prev.style.zIndex = ''; }
+        w.focus({ preventScroll: true });
+        busy = false;
+        document.dispatchEvent(new CustomEvent('world:opened', { detail: { id: id, from: prev ? prev.dataset.world : null } }));
+      });
+      lastRect = null;
+      return;
+    }
+    anim(media, [{ transform: 'scale(1.12)' }, { transform: 'scale(1)' }], { duration: 900, easing: 'cubic-bezier(.16,1,.3,1)' });
+    var p1 = anim(w, [{ clipPath: from }, { clipPath: to }], { duration: prev ? 600 : 800, easing: 'cubic-bezier(.7,0,.2,1)' });
+    var p2 = prev ? anim(prev, [{ transform: 'none', opacity: 1 }, { transform: 'translateX(' + (dir === 'prev' ? '-8%' : '8%') + ') scale(.96)', opacity: .5 }], { duration: 600, easing: 'cubic-bezier(.7,0,.2,1)' }) : Promise.resolve();
     Promise.all([p1, p2]).then(function () {
       if (prev) { prev.hidden = true; prev.style.zIndex = ''; }
       w.focus({ preventScroll: true });
@@ -228,6 +225,9 @@
     });
     lastRect = null;
   }
+
+  function seenTakeoff() { try { return sessionStorage.getItem('takeoff') === '1'; } catch (e) { return false; } }
+  function markTakeoff() { try { sessionStorage.setItem('takeoff', '1'); } catch (e) { /* storage blocked: the takeoff plays again, harmless */ } }
 
   function closeWorld(targetHash) {
     // home pressed during the takeoff interlude: abort the flight instead of landing in the world
@@ -239,11 +239,12 @@
     busy = true;
     var slice = document.querySelector('.slice[data-go="' + current + '"]');
     body.classList.remove('locked'); body.dataset.view = 'gate'; delete body.dataset.world;
+    home.inert = false;
     window.scrollTo({ top: targetHash ? 0 : homeScroll, behavior: 'instant' });
     dock.hidden = true;
     current = null;
     document.title = 'ספטמבר 2027 · לאן טסים';
-    if (window.__routesResume) window.__routesResume();
+    if (status) status.textContent = 'חזרה לדף הבית';
     // quick, light exit: the world lifts away and the gate is already live underneath
     anim(w, [{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'scale(1.04)' }], { duration: 520, easing: 'cubic-bezier(.16,1,.3,1)', fill: 'forwards' }).then(function () {
       w.hidden = true; busy = false;
@@ -304,10 +305,10 @@
     }
   });
 
-  function step(n) {
+  function step(n, viaKey) {
     if (!current) return;
     var i = (ids.indexOf(current) + n + ids.length) % ids.length;
-    go(ids[i], n > 0 ? 'next' : 'prev');
+    go(ids[i], viaKey ? 'key' : n > 0 ? 'next' : 'prev');
   }
   dock.querySelector('[data-next]').addEventListener('click', function () { step(1); });
   dock.querySelector('[data-prev]').addEventListener('click', function () { step(-1); });
@@ -315,8 +316,8 @@
 
   document.addEventListener('keydown', function (e) {
     if (!current || (e.target.closest && e.target.closest('select, input, textarea'))) return;
-    if (e.key === 'ArrowLeft') { e.preventDefault(); step(1); }      // RTL: left = forward
-    else if (e.key === 'ArrowRight') { e.preventDefault(); step(-1); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); step(1, true); }      // RTL: left = forward
+    else if (e.key === 'ArrowRight') { e.preventDefault(); step(-1, true); }
     else if (e.key === 'Escape') { history.pushState(null, '', location.pathname); closeWorld(null); }
   });
 
@@ -340,7 +341,7 @@
     function col(id) {
       var w = document.getElementById('w-' + id);
       var dl = w.querySelector('.facts-card dl'), vibe = w.querySelector('.vibe');
-      var src = w.querySelector('.w-hero-media img').getAttribute('src');
+      var src = window.__srcFor(w.querySelector('.w-hero-media img'), 640);
       return '<div class="vs-col" style="--acc:var(--c-' + id + ')"><div class="vs-ph"><img src="' + src + '" alt=""></div><h3>' + names[id] + '</h3>' +
         '<div class="vs-in">' + (dl ? '<dl>' + dl.innerHTML + '</dl>' : '') + (vibe ? '<div class="vibe">' + vibe.innerHTML + '</div>' : '') +
         '<a class="vs-go" href="#' + id + '">כניסה לעולם של ' + names[id] + ' ←</a></div></div>';
@@ -354,16 +355,6 @@
     A.addEventListener('change', render); B.addEventListener('change', render);
     render();
   })();
-
-  /* ---------- home: reveal passes as they enter ---------- */
-  if (!reduce && 'IntersectionObserver' in window) {
-    var hs = document.querySelectorAll('.home-main .pass, .home-main h2, .home-main .tablewrap, .home-main .cal, .home-main .bars, .home-main .finale, .home-main .grid3');
-    hs.forEach(function (el) { el.classList.add('rv'); });
-    var hio = new IntersectionObserver(function (es) {
-      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); hio.unobserve(e.target); } });
-    }, { threshold: 0.1 });
-    hs.forEach(function (el) { hio.observe(el); });
-  }
 
   /* ---------- hooks for js/wow.js ---------- */
   window.__nav = {

@@ -1,0 +1,59 @@
+{
+  "_note": "Single source of truth for per-destination facts used by tools/build.mjs and the page scripts (as window.__DEST). The long Hebrew text still lives in travel_sept_2027.html until each world is rebuilt; build.mjs checks that rank, score and window here match it.",
+  "destinations": [
+    {
+      "id": "china", "he": "סין", "native": "中国", "latin": "CHINA",
+      "rank": 1, "score": 92, "when": "12-28 בספטמבר",
+      "route": ["TLV", "BKK", "CTU"], "code": "CTU",
+      "city": "שנגחאי",
+      "font": "Frank+Ruhl+Libre:wght@500;700;900",
+      "map": [430, 200],
+      "stops": [[100.5, 13.75], [104.07, 30.67], [106.55, 29.56], [110.48, 29.12], [121.47, 31.23]]
+    },
+    {
+      "id": "korea", "he": "דרום קוריאה", "native": "대한민국", "latin": "KOREA",
+      "rank": 2, "score": 88, "when": "17-30 בספטמבר",
+      "route": ["TLV", "ICN"], "code": "ICN",
+      "city": "סיאול",
+      "font": "Heebo:wght@400;800;900",
+      "map": [300, 150],
+      "stops": [[126.98, 37.57], [129.22, 35.86], [129.08, 35.18], [126.53, 33.5]]
+    },
+    {
+      "id": "thai", "he": "תאילנד", "native": "ประเทศไทย", "latin": "THAILAND",
+      "rank": 3, "score": 86, "when": "1-20 בספטמבר",
+      "route": ["TLV", "BKK"], "code": "BKK",
+      "city": "בנגקוק",
+      "font": "Suez+One",
+      "map": [480, 330],
+      "stops": [[100.5, 13.75], [98.99, 18.79], [100.06, 9.51]]
+    },
+    {
+      "id": "japan", "he": "יפן", "native": "日本", "latin": "JAPAN",
+      "rank": 4, "score": 80, "when": "15-30 בספטמבר",
+      "route": ["TLV", "NRT"], "code": "NRT",
+      "city": "טוקיו",
+      "font": null,
+      "map": [210, 190],
+      "stops": [[139.69, 35.69], [141.35, 43.06], [136.66, 36.56], [139.69, 35.69]]
+    },
+    {
+      "id": "peru", "he": "ארגנטינה ופרו", "native": "PERÚ · ARGENTINA", "latin": "ANDES",
+      "rank": 5, "score": 76, "when": "15-30 בספטמבר",
+      "route": ["TLV", "EZE", "CUZ"], "code": "EZE",
+      "city": null,
+      "font": "Secular+One",
+      "map": [90, 420],
+      "stops": [[-58.38, -34.6], [-72.08, -13.33], [-71.97, -13.53], [-77.04, -12.05], [-58.38, -34.6]]
+    },
+    {
+      "id": "taiwan", "he": "טייוואן", "native": "臺灣", "latin": "TAIWAN",
+      "rank": 6, "score": 72, "when": "",
+      "route": ["TLV", "BKK", "TPE"], "code": "TPE",
+      "city": "טאיפיי",
+      "font": "Karantina:wght@400;700",
+      "map": [350, 260],
+      "stops": null
+    }
+  ]
+}
