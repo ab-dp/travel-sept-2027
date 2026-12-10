@@ -54,21 +54,21 @@ const html = `<!DOCTYPE html>
 <meta name="color-scheme" content="dark">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Hebrew:wght@200;300&family=Noto+Sans+Hebrew:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#15110d;--ink:#f4eee4;--muted:#ab9f8f;--acc:#e2bd84;--line:rgba(244,238,228,.13)}
+:root{--bg:#05070b;--ink:#e9eef5;--muted:#8f9bab;--acc:#ffb547;--line:rgba(255,255,255,.12)}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans Hebrew",system-ui,sans-serif;overflow-x:hidden}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 Rubik,system-ui,sans-serif;overflow-x:hidden}
 a{color:inherit}
 .wrap{max-width:960px;margin:0 auto;padding:0 16px}
 header{border-bottom:1px solid var(--line);padding:22px 0}
 header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
-.kicker{font:500 12px/1 "Noto Sans Hebrew",sans-serif;letter-spacing:.02em;color:var(--acc)}
+.kicker{font:500 12px/1 'JetBrains Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--acc)}
 .back{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:999px;text-decoration:none;font-weight:500;transition:border-color .2s,color .2s}
 .back:hover,.back:focus-visible{border-color:var(--acc);color:var(--acc)}
 a:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
-h1{font-family:"IBM Plex Sans Hebrew",sans-serif;font-weight:200;font-size:clamp(32px,6vw,52px);line-height:1.15;margin:48px 0 12px}
+h1{font-size:clamp(30px,6vw,48px);line-height:1.15;margin:48px 0 12px}
 h2{font-size:24px;margin:56px 0 14px}
 .prose p{color:var(--muted);max-width:68ch;margin:0}
 .sources{list-style:none;margin:20px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:0 28px}
@@ -76,14 +76,14 @@ h2{font-size:24px;margin:56px 0 14px}
 .sources a{text-decoration:none;overflow-wrap:anywhere}
 .sources a:hover{color:var(--acc);text-decoration:underline}
 .grp h3{font-size:18px;margin:36px 0 10px;display:flex;align-items:center;gap:10px}
-.n{font:500 12px/1 "Noto Sans Hebrew",sans-serif;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:4px 8px}
+.n{font:500 12px/1 'JetBrains Mono',monospace;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:4px 8px}
 .cr{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}
 .cr li{display:flex;gap:12px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:8px;min-width:0}
 .cr img{width:72px;height:54px;object-fit:cover;border-radius:6px;flex:none;background:#111}
 .cr div{min-width:0;text-align:left}
 .cr a{display:block;font-size:14px;font-weight:500;text-decoration:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .cr a:hover{color:var(--acc);text-decoration:underline}
-.cr p{margin:2px 0 0;font:12px/1.4 "Noto Sans Hebrew",sans-serif;color:var(--muted);overflow-wrap:anywhere}
+.cr p{margin:2px 0 0;font:12px/1.4 'JetBrains Mono',monospace;color:var(--muted);overflow-wrap:anywhere}
 .note{color:var(--muted);font-size:14px}
 footer{border-top:1px solid var(--line);margin-top:64px;padding:28px 0 40px}
 @media (max-width:420px){.sources,.cr{grid-template-columns:minmax(0,1fr)}}
@@ -93,7 +93,7 @@ footer{border-top:1px solid var(--line);margin-top:64px;padding:28px 0 40px}
 <body>
 <header>
   <div class="wrap">
-    <span class="kicker">ספטמבר 2027 · מקורות</span>
+    <span class="kicker">Sources · Credits</span>
     <a class="back" href="index.html">← חזרה לאתר</a>
   </div>
 </header>

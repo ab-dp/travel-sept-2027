@@ -1,7 +1,9 @@
 /* world ambient backdrop, editorial blocks, day/night windows. Listens to world:opened / world:closed */
+/* owned by the worlds agent */
 (function () {
   'use strict';
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var CODES = { china: 'CTU', korea: 'ICN', thai: 'BKK', japan: 'HND', peru: 'LIM', taiwan: 'TPE' };
   var worlds = Array.prototype.slice.call(document.querySelectorAll('.world'));
   if (!worlds.length) return;
   var current = null;
@@ -11,6 +13,7 @@
 
   /* ---------- editorial blocks: light DOM enhancement, no content removed ---------- */
   function editorial(w) {
+    var id = w.dataset.world;
     // "why it's on the list": the first sentence becomes an oversized lede
     var prose = w.querySelector('.dgrid > div:first-child .prose');
     if (prose) {
@@ -25,15 +28,20 @@
         } else p.classList.add('lede');
       }
     }
-    // facts card: data strip
+    // facts card: boarding data strip
     var fc = w.querySelector('.facts-card');
     if (fc) {
       fc.classList.add('bdata');
       var dg = fc.closest('.dgrid'); if (dg) dg.classList.add('dgrid-ed');
+      var head = fc.querySelector('h4');
+      if (head) head.insertAdjacentHTML('afterbegin', '<span class="bd-code" aria-hidden="true">TLV → ' + (CODES[id] || '') + '</span>');
     }
     // prices -> receipt, vibe -> gauges
     w.querySelectorAll('.two .card').forEach(function (c) {
-      if (c.querySelector('.prices')) c.classList.add('rcpt');
+      if (c.querySelector('.prices')) {
+        c.classList.add('rcpt');
+        c.insertAdjacentHTML('beforeend', '<div class="rc-foot" aria-hidden="true"><span>' + (CODES[id] || '') + ' · 09/2027</span><span class="rc-stamp">מחירון</span></div>');
+      }
       var v = c.querySelector('.vibe');
       if (v) {
         c.classList.add('gauges');
@@ -51,17 +59,21 @@
     if (cost) {
       cost.classList.add('stub');
       cost.style.setProperty('--rows', cost.querySelectorAll('tr:not(.tot)').length);
+      var tot = cost.querySelector('tr.tot td:last-child');
+      if (tot) tot.insertAdjacentHTML('beforeend', '<span class="st-stamp" aria-hidden="true">' + (CODES[id] || '') + '</span>');
     }
-    // challenge callouts
-    w.querySelectorAll('.w-body .callout').forEach(function (c) { c.classList.add('adv'); });
+    // challenge -> airport advisory
+    w.querySelectorAll('.w-body .callout').forEach(function (c) {
+      c.classList.add('adv');
+      c.insertAdjacentHTML('afterbegin', '<div class="adv-bar" aria-hidden="true"><span dir="ltr">' + (c.classList.contains('ok') ? 'NOTICE' : 'ADVISORY') + '</span><span dir="ltr">' + (CODES[id] || '') + ' · GATE INFO</span></div>');
+    });
   }
 
   /* ---------- ambient backdrop ---------- */
   function setup(w) {
     var body = w.querySelector('.w-body');
     if (!body) return null;
-    // image elements; their URLs are resolved when shown, after the browser's AVIF support is known
-    var heroes = Array.prototype.slice.call(w.querySelectorAll('.w-hero-media img'));
+    var heroes = Array.prototype.map.call(w.querySelectorAll('.w-hero-media img'), function (i) { return abs(i.getAttribute('src')); });
     var amb = mk('div', 'amb');
     amb.setAttribute('aria-hidden', 'true');
     amb.innerHTML = '<img alt="" decoding="async"><img alt="" decoding="async"><i class="amb-scrim"></i>';
@@ -71,7 +83,7 @@
     // active place: xcards and itinerary stops in the middle band of the viewport
     var cards = Array.prototype.slice.call(w.querySelectorAll('.xcard'));
     var photoOf = new Map();
-    cards.forEach(function (c) { var im = c.querySelector('.x-img img'); if (im) photoOf.set(c, im); });
+    cards.forEach(function (c) { var im = c.querySelector('.x-img img'); if (im) photoOf.set(c, abs(im.getAttribute('src'))); });
     w.querySelectorAll('.stops li').forEach(function (li, i) {
       var name = ((li.querySelector('h4') || {}).textContent || '').trim(), hit = null;
       if (name) cards.some(function (c) {
@@ -98,19 +110,18 @@
     });
     st.hero = w.querySelector('.w-hero');
     w.addEventListener('scroll', function () { tick(st); }, { passive: true });
+    show(st, heroes[0]);
     return st;
   }
 
-  function show(st, img) {
-    if (!img) return;
-    var url = abs(window.__srcFor(img));
-    if (url === st.want) return;
+  function show(st, url) {
+    if (!url || url === st.want) return;
     st.want = url;
     clearTimeout(st.later);
     if (url === st.cur) return;
     // never swap faster than the crossfade: a slot that is still fading out must not change its picture
     var since = performance.now() - (st.last || 0);
-    if (since < 1700) { st.later = setTimeout(function () { st.want = null; show(st, img); }, 1700 - since); return; }
+    if (since < 1700) { st.later = setTimeout(function () { var u = st.want; st.want = null; show(st, u); }, 1700 - since); return; }
     var nx = st.on === 0 ? 1 : 0, im = st.slots[nx];
     var swap = function () {
       if (st.want !== url) return;
@@ -138,12 +149,7 @@
       st.dn.forEach(function (o) {
         var r = o.el.getBoundingClientRect(), wr = w.getBoundingClientRect();
         var y = r.top - wr.top;
-        if (!o.loaded && y < vh * 2.2) {
-          var set = o.img.getAttribute('data-srcset');
-          if (set) o.img.srcset = set;
-          o.img.src = o.img.getAttribute('data-src');
-          o.loaded = true;
-        }
+        if (!o.loaded && y < vh * 2.2) { o.img.src = o.img.getAttribute('data-src'); o.loaded = true; }
         if (y > vh || y + r.height < 0) return;
         var p = clamp(((vh - y) / (vh + r.height) - 0.22) / 0.5, 0, 1);
         var off = ((1 - p) * 100).toFixed(2);
@@ -166,7 +172,6 @@
     var st = states.get(id);
     if (!st) return;
     current = id;
-    if (!st.cur) show(st, st.heroes[0]);
     st.w.classList.remove('amb-paused');
     tick(st);
     clearInterval(st.timer);
