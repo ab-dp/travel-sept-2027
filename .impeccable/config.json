@@ -11,6 +11,15 @@
         ],
         "createdAt": "2026-12-09T00:48:39.759Z",
         "reason": "User approved idea #2 (landscape photo shown through the country-name letters via background-clip:text); it is a photo fill, not a decorative gradient"
+      },
+      {
+        "rule": "dark-glow",
+        "value": "*",
+        "files": [
+          "lab/identity.html"
+        ],
+        "createdAt": "2026-12-10T19:19:46.693Z",
+        "reason": "plan v3 (docs/proposal/index.html): neon only on Korea's sign as its signature object; Taiwan's lit lanterns are its signature object"
       }
     ]
   }

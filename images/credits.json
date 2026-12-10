@@ -481,5 +481,33 @@
   "page": "https://commons.wikimedia.org/wiki/File:Fountain_Kenrokuen_Garden_Kanazawa_Japan.JPG",
   "artist": "Original uploader was Jovandavid at en.wikipedia",
   "license": "CC BY-SA 3.0"
+ },
+ "china-mist": {
+  "q": "Zhangjiajie National Forest Park 张家界国家森林公园, Hunan, 2023 (52669865292).jpg",
+  "title": "Zhangjiajie National Forest Park 张家界国家森林公园, Hunan, 2023 (52669865292).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Zhangjiajie_National_Forest_Park_%E5%BC%A0%E5%AE%B6%E7%95%8C%E5%9B%BD%E5%AE%B6%E6%A3%AE%E6%9E%97%E5%85%AC%E5%9B%AD,_Hunan,_2023_(52669865292).jpg",
+  "artist": "JL Cogburn",
+  "license": "CC BY-SA 2.0"
+ },
+ "china-hongyadong": {
+  "q": "重庆洪崖洞.jpg",
+  "title": "重庆洪崖洞.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:%E9%87%8D%E5%BA%86%E6%B4%AA%E5%B4%96%E6%B4%9E.jpg",
+  "artist": "GeoffLeng",
+  "license": "CC BY-SA 4.0"
+ },
+ "china-tianmen": {
+  "q": "Tianmen Mountain Heaven Gate arch Zhangjiajie.jpg",
+  "title": "Tianmen Mountain Heaven Gate arch Zhangjiajie.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Tianmen_Mountain_Heaven_Gate_arch_Zhangjiajie.jpg",
+  "artist": "Lianguanlun",
+  "license": "CC BY 4.0"
+ },
+ "china-bund": {
+  "q": "Shanghai Bund-20150516-RM-173803.jpg",
+  "title": "Shanghai Bund-20150516-RM-173803.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Shanghai_Bund-20150516-RM-173803.jpg",
+  "artist": "Ermell",
+  "license": "CC BY-SA 4.0"
  }
 }

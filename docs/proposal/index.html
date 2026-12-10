@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>תוכנית סופית: ספטמבר 2027</title>
+<meta name="claude:search" content="תוכנית עבודה סופית לשדרוג אתר החלטה לטיול בספטמבר 2027 עם שישה עולמות יעד. כוללת השוואה בין סרטונים למפות עומק, אבחון של מה שנראה כמו AI, זהות לכל יעד עם צבעים וגופנים, דף בית, תיקוני מובייל, פיצ'רים שנבחרו והוראות ביצוע חסכוניות לכל שלב עם פקודת פתיחה. עמוד קריאה בעברית עם דוגמיות צבע, טבלאות וצילומי מסך.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;900&family=Frank+Ruhl+Libre:wght@900&family=Karantina:wght@700&family=Fredoka:wght@600&family=Heebo:wght@300;800&family=Suez+One&family=Secular+One&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a studio's final working plan for the site's owner: decisive, specific, honest about risk.
+   IDEA: a passport with six visa pages: one shared base, each destination a page in its own ink.
+   PICTURE: six world cards, each set in its own typeface and palette, with swatches.
+   COLOUR and TYPE: the site's own night ground and warm white; Rubik for the base, each world's own font only on its card.
+   LAYOUT: one reading column up to 1000px, world cards in a two-column grid, section links at the top. */
+:root{color-scheme:light dark;--bg:light-dark(#f4f1ea,#0b0b0d);--card:light-dark(#fff,#141418);--ink:light-dark(#17181c,#eeeae2);--mute:light-dark(#5b5f68,#a2a5ad);--line:light-dark(#dcd6ca,#26272e);--acc:light-dark(#a94f10,#f0a43a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 Rubik,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,60px) max(5vw,16px)}
+.wrap{max-width:1000px;margin:0 auto}
+html{scroll-padding-top:24px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+h1{font-size:clamp(34px,5.6vw,56px);line-height:1.06;margin:0 0 16px;font-weight:900;text-wrap:balance}
+h2{font-size:clamp(27px,3.4vw,38px);line-height:1.12;margin:0 0 10px;font-weight:900;text-wrap:balance}
+h3{font-size:21px;line-height:1.3;margin:30px 0 8px;font-weight:700}
+p{margin:0 0 14px;max-width:72ch}
+.lead{font-size:19px;color:var(--mute)}
+.kick{color:var(--acc);font-weight:700;font-size:15px;margin-bottom:6px}
+section+section{border-top:1px solid var(--line)}
+.toc{display:flex;gap:8px;flex-wrap:wrap;margin-top:24px}
+.toc a{color:var(--ink);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:9px 15px;font-size:15px;min-height:44px;display:inline-flex;align-items:center}
+.toc a:hover,.toc a:focus-visible{border-color:var(--acc);outline:none}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15.5px;line-height:1.5;margin:12px 0 8px}
+th{text-align:start;font-weight:700;color:var(--mute);font-size:14px;border-bottom:1px solid var(--line);padding:8px 10px 8px 0}
+td{border-bottom:1px solid var(--line);padding:11px 10px 11px 0;vertical-align:top}
+td:first-child{font-weight:500}
+.win{font-weight:700;color:var(--acc)}
+.shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0}
+figure{margin:0}
+figure img{width:100%;display:block;border-radius:10px;border:1px solid var(--line)}
+figcaption{font-size:14px;color:var(--mute);margin-top:6px;line-height:1.45}
+.callout{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:18px 0}
+.callout p:last-child,.callout ul:last-child{margin-bottom:0}
+.verdict{border-color:var(--acc)}
+ul,ol{padding-inline-start:22px;margin:0 0 14px}li{margin-bottom:6px;max-width:72ch}
+.recs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:18px 0 0}
+.recs div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;font-size:15.5px;line-height:1.55}
+.recs b{display:block;font-size:17px;margin-bottom:4px}
+.recs .ch{font-size:13px;font-weight:700;color:var(--acc);margin-bottom:4px;display:block}
+.worlds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:18px}
+.w{border-radius:16px;padding:22px;border:1px solid var(--line);background:var(--wbg);color:var(--wink)}
+.w .wt{font-size:44px;line-height:1;margin:0 0 4px;color:var(--wacc)}
+.w .wn{font-size:15px;opacity:.75;margin-bottom:14px}
+.sw{display:flex;gap:6px;margin:0 0 14px}
+.sw i{width:34px;height:34px;border-radius:8px;border:1px solid color-mix(in srgb,var(--wink) 25%,transparent)}
+.w dl{margin:0;display:grid;grid-template-columns:6.4em 1fr;gap:6px 12px;font-size:15px;line-height:1.5}
+.w dt{opacity:.7}.w dd{margin:0}
+.china{--wbg:#13110f;--wink:#ede4d3;--wacc:#c8402f}.china .wt{font-family:"Frank Ruhl Libre",serif;font-weight:900}
+.korea{--wbg:#0b0e1a;--wink:#e8ebf4;--wacc:#ff4d94}.korea .wt{font-family:Karantina,sans-serif;font-size:58px}
+.thai{--wbg:#0a2321;--wink:#f1ead9;--wacc:#e8a033}.thai .wt{font-family:Fredoka,sans-serif;font-weight:600}
+.japan{--wbg:#f3efe7;--wink:#1c1b19;--wacc:#cf3a2a}.japan .wt{font-family:Heebo,sans-serif;font-weight:800;font-size:50px;letter-spacing:-.01em}
+.peru{--wbg:#15100c;--wink:#f0e6d8;--wacc:#d0703f}.peru .wt{font-family:"Suez One",serif}
+.taiwan{--wbg:#100d0b;--wink:#f3e9dc;--wacc:#f1b54a}.taiwan .wt{font-family:"Secular One",sans-serif}
+.phase{border:1px solid var(--line);border-radius:16px;padding:20px 22px;margin:16px 0;background:var(--card)}
+.phase h3{margin-top:0}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.meta span{font-size:13.5px;border:1px solid var(--line);border-radius:999px;padding:2px 11px;white-space:nowrap}
+.meta .g{border-color:var(--acc);color:var(--acc);font-weight:700}
+.cmd{display:block;background:light-dark(#efeae0,#0c0c0f);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:15px;margin:10px 0 0}
+.cmd::before{content:"פקודת פתיחה: ";color:var(--mute);font-size:13px}
+.done{font-size:15px;color:var(--mute);margin:10px 0 0}
+.done b{color:var(--ink)}
+code{font-size:.92em;background:light-dark(#efeae0,#1d1d22);padding:1px 5px;border-radius:5px;overflow-wrap:anywhere}
+.yes td:first-child::before{content:"✓ ";color:#3b9b5a;font-weight:700}
+.no td:first-child::before{content:"✕ ";color:#b5483a;font-weight:700}
+footer{color:var(--mute);font-size:14px}
+@media(max-width:820px){.worlds,.recs{grid-template-columns:1fr}.shots{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;white-space:normal;color:var(--mute);font-size:13px}.stack td:empty{display:none}.shots{grid-template-columns:1fr}.w dl{grid-template-columns:1fr}.w dt{margin-top:6px}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head>
+<body>
+
+<header class="band"><div class="wrap">
+  <div class="kick">ספטמבר 2027 · לאן טסים · התוכנית הסופית, גרסה 3 · 10 בדצמבר 2026</div>
+  <h1>אותו סגנון, עם עומק: כל תמונה היא חלון שנכנסים דרכו</h1>
+  <p class="lead">עברתי שוב על כל החלטה. התוכנית נשארת עם הבסיס שאתה אוהב, ומשנה דבר אחד מרכזי: התמונות החיות נעשות ממפות עומק ולא מסרטונים. זה מה שהופך את הכניסה לכל עולם למוחשית, וזה גם זול וצפוי יותר. בנוסף הכנסתי חמישה תיקונים, ושלושה מהם צמצמו את התוכנית.</p>
+  <div class="recs">
+    <div><span class="ch">שונה</span><b>מפות עומק במקום סרטונים</b>התמונות האמיתיות שכבר באתר מקבלות עומק תלת־ממדי עדין, והכניסה לעולם היא תנועת מצלמה לתוך התמונה. הנימוק המלא בהמשך.</div>
+    <div><span class="ch">צומצם</span><b>חפץ חתימה אחד לכל עולם</b>חותמת בסין, שלט ניאון בקוריאה, וכן הלאה. שש "תחפושות" לכרטיס המחירים ירדו, כי זו בדיוק המלכודת של מטפורה שחוזרת.</div>
+    <div><span class="ch">צומצם</span><b>שלב ניקוי ה־AI התאחד עם האב־טיפוס</b>במקום לנקות ואחר כך לעצב מחדש את אותם רכיבים, עושים את שניהם פעם אחת. חוסך סבב שלם.</div>
+    <div><span class="ch">נוסף</span><b>שלב טקסט ותנאי סיום לטלפון</b>ניסוח לקוראים מבחוץ וכותרות בקול של כל עולם, באישור שלך. תנאי סיום מדידים לטלפון: משקל, מהירות וקנבס אחד בלבד.</div>
+  </div>
+  <nav class="toc" aria-label="פרקים">
+    <a href="#depth">עומק מול סרטון</a><a href="#ai">סימני ה־AI</a><a href="#base">הבסיס</a><a href="#worlds">ששת העולמות</a><a href="#home">דף הבית</a><a href="#fix">שימושיות</a><a href="#features">פיצ'רים</a><a href="#phases">שלבים והוראות</a><a href="#save">חיסכון</a><a href="#final">האם זה סופי</a>
+  </nav>
+</div></header>
+
+<section class="band" id="depth"><div class="wrap">
+  <div class="kick">ההחלטה הגדולה</div>
+  <h2>סרטון אמיתי או מפת עומק: בדקתי שוב, וטעיתי קודם</h2>
+  <p>בגרסה הקודמת כתבתי שסרטון נותן יותר בפחות עבודה. כשבחנתי את זה לעומק, ההפך נכון לאתר הזה. הנקודה שהכריעה: ביקשת שהכניסה לכל עולם תרגיש מוחשית. סרטון מראה תנועה, אבל לא מכניס אותך לשום מקום. תמונה עם עומק מאפשרת למצלמה לנוע לתוכה.</p>
+  <div class="scroll"><table class="stack"><thead><tr><th>שאלה</th><th>סרטון</th><th>מפת עומק</th></tr></thead><tbody>
+    <tr><td>כניסה מוחשית לעולם</td><td>הסרטון רץ במקום, והמעבר אליו הוא חיתוך</td><td class="win">המצלמה נעה לתוך התמונה ועוברים בין שכבות. זו התחושה שביקשת</td></tr>
+    <tr><td>אמיתי, מהמקום עצמו</td><td>תלוי במה שמוצאים. סרטוני סטוק חינמיים נראים לרוב גנריים, ולא תמיד יש סרטון מהמקום המדויק</td><td class="win">משתמש בתמונות שכבר בחרנו, שמראות את המקום עצמו</td></tr>
+    <tr><td>מגיב למשתמש</td><td>לא. הוא מתנגן אותו דבר לכולם</td><td class="win">כן: לעכבר ולגלילה, ובטלפון "נשימה" איטית של המצלמה</td></tr>
+    <tr><td>עבודה</td><td>חיפוש ובדיקה של 12 עד 18 מועמדים, רישיונות, אישור שלך לכל אחד, קידוד</td><td class="win">סקריפט אחד שרץ אוטומטית על כל התמונות, ורכיב תצוגה אחד שמשרת את כל האתר</td></tr>
+    <tr><td>משקל בטלפון</td><td>כ־1MB לסרטון, פי 6 בשער</td><td class="win">כ־40KB למפת עומק לתמונה</td></tr>
+    <tr><td>אמינות בטלפון</td><td>במצב חיסכון סוללה ב־iPhone סרטונים לא מתנגנים אוטומטית</td><td>WebGL עובד בכל טלפון מודרני. אם לא, נשארת תמונה רגילה עם זום עדין</td></tr>
+    <tr><td>תנועה אמיתית (מים, ערפל, ניאון)</td><td class="win">כאן סרטון מנצח, ואי אפשר לזייף את זה לגמרי</td><td>שכבת אווירה קלה באותו רכיב: ערפל נע, אדים, הבהוב. משכנע אם היא עדינה</td></tr>
+    <tr><td>סיכון</td><td>בינוני: תוצאה תלויה במה שנמצא</td><td>בינוני: עומק מוגזם נראה כמו "גומי" בשוליים. פותרים בתנועה קטנה ובדיקה מוקדמת</td></tr>
+  </tbody></table></div>
+  <div class="callout verdict"><p><b>ההמלצה:</b> מפות עומק הן המערכת הראשית בכל האתר. הן נוצרות מקומית במודל קוד פתוח (Depth Anything V2 Small, ברישיון Apache 2.0) דרך Node, בלי Python. בדקתי שזה נתמך. גודל ההורדה של המודל (בערך 25 עד 100MB) ייבדק ויוצג לך לפני שמורידים. סרטונים יוצאים מהתוכנית. אחרי האב־טיפוס, אם תרצה, אפשר להוסיף סרטון בודד במקום אחד שבו התנועה היא העיקר. וכדי לא להמר: הדבר הראשון שנבנה אחרי התיקונים הוא בדיקה של העומק על 3 תמונות אמיתיות. אם זה לא נראה מצוין, עוברים לגיבוי (זום עדין ושכבות) לפני שמשקיעים עוד.</p></div>
+</div></section>
+
+<section class="band" id="ai"><div class="wrap">
+  <div class="kick">אבחון</div>
+  <h2>איפה האתר נראה כמו AI, ומה מחליף כל דבר</h2>
+  <p>זה מורגש בעיקר בתוך העולמות: אותה תבנית של כרטיסים כהים מעוגלים, עם אימוג'י, תוויות באנגלית בגופן מונו וצבעי ניאון. הכלל לתיקון: כל אלמנט צריך לבוא מהמקום או מהתוכן. מה שלא בא משם, יורד.</p>
+  <div class="shots">
+    <figure><img src="now-cards.png" alt="כרטיסי חוויות בסין עם אימוג'י בעיגולי זכוכית" loading="lazy"><figcaption>אימוג'י בעיגולי זכוכית, "‎—— 02" במונו, ריבוע כתום בלי תפקיד, ואותו כרטיס בכל העולמות.</figcaption></figure>
+    <figure><img src="now-cost.png" alt="טבעות ציון ממוספרות וקבלת מחירים" loading="lazy"><figcaption>טבעות ציון של דשבורד, מספרים במונו, ואותה קבלה בכל עולם.</figcaption></figure>
+    <figure><img src="now-takeoff.png" alt="מסך ההמראה" loading="lazy"><figcaption>מטפורת התעופה חוזרת כמעט בכל רכיב, עד שהיא מפסיקה להפתיע.</figcaption></figure>
+  </div>
+  <div class="scroll"><table class="stack"><thead><tr><th>סימן</th><th>איפה</th><th>מה במקומו</th></tr></thead><tbody>
+    <tr><td>41 אימוג'י בעיגולי זכוכית</td><td>כל כרטיס חוויה</td><td>יורדים. התמונה כבר מראה את המקום, ושם האזור מעל הכותרת מספיק</td></tr>
+    <tr><td>8 משפחות גופנים בלי היגיון. ביפן סריף עברי דק</td><td>כל האתר</td><td>Rubik לבסיס, וגופן תצוגה אחד לכל עולם, שנטען רק בעולם שלו. בלי סריף דק</td></tr>
+    <tr><td>תוויות באנגלית במונו: DEPARTURES, ‏NOW BOARDING, ‏"‎—— 02"</td><td>שער, דירוג, כותרות</td><td>עברית ב־Rubik. קודי שדות תעופה רק במקום שבו הם מידע</td></tr>
+    <tr><td>מספרים במונו</td><td>מחירים, ציונים, לילות</td><td>Rubik עם ספרות טבלאיות. מספר גדול אחד בכל רכיב, בגופן העולם</td></tr>
+    <tr><td>ניאון רווי וזוהר על כמעט־שחור</td><td>כל העולמות חוץ מיפן</td><td>פלטה מהמקום, וצבע הדגשה אחד בכל עולם. ניאון רק בקוריאה, ורק בשלט</td></tr>
+    <tr><td>תגיות "מקור" ירוקות</td><td>כל פסקה עם עובדה</td><td>מספר מורם קטן בצבע העולם, שמקשר לדף המקורות. "הערכה" בקו מנוקד</td></tr>
+    <tr><td>טבעות ציון של דשבורד</td><td>"חוויית הטיול"</td><td>שורות עם פס מילוי דק, כמו טבלת ביקורת בעיתון</td></tr>
+    <tr><td>אותה קבלה בכל עולם</td><td>"רמת המחירים"</td><td>טבלת מחירים נקייה ויפה, בגופן ובצבע של העולם, בלי תחפושת</td></tr>
+    <tr><td>טשטוש זכוכית על כל כרטיס, גרעין מונפש, נקודות מהבהבות, זרקור עכבר, אדוות בלחיצה</td><td>כל האתר</td><td>יורדים. החומר של כל עולם בא מצבע, מקו ומפריסה</td></tr>
+    <tr><td>אותן כותרות פרקים ×6</td><td>כל העולמות</td><td>כותרות בקול של כל מקום, באישור שלך. התוכן לא משתנה</td></tr>
+    <tr><td>אותו כרטיס מעוגל עם תמונה למעלה</td><td>חוויות</td><td>פריסה שונה לכל עולם (פירוט בפרק העולמות)</td></tr>
+    <tr><td>תמונות חובבניות</td><td>כמה כרטיסי חוויה</td><td>סקירה של כל 70 התמונות והחלפת החלשות, בתמונות מהמקום עצמו</td></tr>
+  </tbody></table></div>
+</div></section>
+
+<section class="band" id="base"><div class="wrap">
+  <div class="kick">הבסיס המשותף</div>
+  <h2>מה נשאר זהה בכל האתר</h2>
+  <ul>
+    <li><b>המעטפת לא זזה:</b> הסרגל העליון, הדוק, הניווט, המעברים ומבנה הטקסט. המשתמש תמיד יודע איפה הוא.</li>
+    <li><b>טיפוגרפיה:</b> Rubik לכל טקסט רץ, בארבעה גדלים (17, 21, 32 ותצוגה). כותרות בגופן העולם. שורות עד 70 תווים.</li>
+    <li><b>צבע:</b> ארבעה צבעים לכל עולם: רקע, דיו, הדגשה ומשני. הפלטות שומרות על משפחת הצבע של היום בכל עולם, ורק מעדנות אותה.</li>
+    <li><b>תנועה:</b> 180ms לתגובה, 400ms לממשק, 650ms לכניסה. טקסט מופיע מיד, רק תמונות זזות. גרסה מלאה לתנועה מופחתת.</li>
+    <li><b>רכיב "תמונה חיה" אחד:</b> קנבס WebGL אחד בכל רגע, שעובר לתמונה הפעילה. ההגדרות שלו לכל עולם (עוצמת עומק, שכבת אווירה, גוון) נמצאות בקובץ הנתונים.</li>
+    <li><b>חפץ חתימה אחד לכל עולם.</b> כל השאר נקי. זה הכלל שמונע קיטש.</li>
+    <li><b>כיוון טעם:</b> high-end-visual-design, הקרוב ביותר לסגנון של היום, ביד קלה: חומר אחד וצל אחד, בלי זכוכית.</li>
+  </ul>
+</div></section>
+
+<section class="band" id="worlds"><div class="wrap">
+  <div class="kick">הלב של התוכנית</div>
+  <h2>ששת העולמות</h2>
+  <p>לכל עולם יש פלטה, גופן, פריסת חוויות, חפץ חתימה, אווירה בעומק, כניסה ורגע אחד בגלילה שקשור לתוכן. הגופנים והצבעים כאן הם האמיתיים. בשלב 3 אבדוק לכל עולם שני גופנים מועמדים על טקסט אמיתי, ואראה לך רק את הזוכה.</p>
+  <div class="worlds">
+    <article class="w china"><h3 class="wt">סין</h3><div class="wn">דיו וערפל</div>
+      <div class="sw"><i style="background:#13110f"></i><i style="background:#ede4d3"></i><i style="background:#c8402f"></i><i style="background:#97a097"></i></div>
+      <dl><dt>גופן</dt><dd>Frank Ruhl Libre 900, סריף כבד כמו משיכת מכחול</dd>
+      <dt>חוויות</dt><dd>מגילות תלויות: תמונות גבוהות וצרות בשורה. בטלפון נגללות לרוחב</dd>
+      <dt>חפץ חתימה</dt><dd>חותמת צינבר מרובעת: על הדירוג, הוויזה וסכום המחיר</dd>
+      <dt>אווירה</dt><dd>ערפל שנע לאט בין שכבות העומק של עמודי האבן</dd>
+      <dt>כניסה</dt><dd>המצלמה עוברת דרך הערפל אל העמודים</dd>
+      <dt>רגע</dt><dd>חלון היום/לילה של הונגיאדונג, משופר</dd></dl></article>
+    <article class="w korea"><h3 class="wt">קוריאה</h3><div class="wn">סיאול אחרי חצות</div>
+      <div class="sw"><i style="background:#0b0e1a"></i><i style="background:#e8ebf4"></i><i style="background:#ff4d94"></i><i style="background:#8fc1ad"></i></div>
+      <dl><dt>גופן</dt><dd>Karantina 700, צר וגבוה כמו שלט</dd>
+      <dt>חוויות</dt><dd>קיר שלטים: רשת צפופה בגדלים שונים</dd>
+      <dt>חפץ חתימה</dt><dd>שלט ניאון: שם המדינה ופרק הלילה בלבד</dd>
+      <dt>אווירה</dt><dd>אור עירוני שמשתנה עם העומק. סלדון כצבע משני שקט</dd>
+      <dt>כניסה</dt><dd>המצלמה נכנסת לרחוב, והשלט נדלק עם הבהוב אחד</dd>
+      <dt>רגע</dt><dd>היום יורד ללילה במהלך הגלילה</dd></dl></article>
+    <article class="w thai"><h3 class="wt">תאילנד</h3><div class="wn">על המים</div>
+      <div class="sw"><i style="background:#0a2321"></i><i style="background:#f1ead9"></i><i style="background:#e8a033"></i><i style="background:#5bb5a2"></i></div>
+      <dl><dt>גופן</dt><dd>Fredoka 600, עגול ורך. המועמד השני ייבדק מולו, כי יש סיכון שייראה ילדותי</dd>
+      <dt>חוויות</dt><dd>נהר: רצועה אופקית אחת עם snap</dd>
+      <dt>חפץ חתימה</dt><dd>קו המים: מפריד בין פרקים כאדווה דקה</dd>
+      <dt>אווירה</dt><dd>אדווה עדינה במים שבקדמת התמונה</dd>
+      <dt>כניסה</dt><dd>המצלמה גולשת מעל המים אל הסלע</dd>
+      <dt>רגע</dt><dd>המעבר מבנגקוק לקו סמוי: הצבע משתנה מעיר לים</dd></dl></article>
+    <article class="w japan"><h3 class="wt">יפן</h3><div class="wn">מָה, החלל שבין</div>
+      <div class="sw"><i style="background:#f3efe7"></i><i style="background:#1c1b19"></i><i style="background:#cf3a2a"></i><i style="background:#2a3a57"></i></div>
+      <dl><dt>גופן</dt><dd>Heebo 800 לכותרות, בלי משקלים דקים. הסריף הדק יורד</dd>
+      <dt>חוויות</dt><dd>קומפוזיציה אסימטרית: תמונה גדולה אחת וטקסט מוזז, הרבה ריק</dd>
+      <dt>חפץ חתימה</dt><dd>חותמת האנקו האדומה. העולם הבהיר היחיד</dd>
+      <dt>אווירה</dt><dd>כמעט בלי. העומק לבדו, איטי מאוד</dd>
+      <dt>כניסה</dt><dd>מחיצת שוג'י נגררת הצידה, והמצלמה נכנסת לשער</dd>
+      <dt>רגע</dt><dd>תמונות שנחשפות כשמחיצות נייר זזות בגלילה</dd></dl></article>
+    <article class="w peru"><h3 class="wt">ארגנטינה ופרו</h3><div class="wn">טיפוס</div>
+      <div class="sw"><i style="background:#15100c"></i><i style="background:#f0e6d8"></i><i style="background:#d0703f"></i><i style="background:#86b0d1"></i></div>
+      <dl><dt>גופן</dt><dd>Suez One, יציב כמו אותיות חצובות</dd>
+      <dt>חוויות</dt><dd>ערימה לפי גובה, מהנמוך לגבוה</dd>
+      <dt>חפץ חתימה</dt><dd>מד הגובה בצד המסך</dd>
+      <dt>אווירה</dt><dd>עננים שעוברים ברקע הרחוק של העומק</dd>
+      <dt>כניסה</dt><dd>המצלמה יורדת מבעד לעננים אל ההרים</dd>
+      <dt>רגע</dt><dd>מד הגובה מטפס מבואנוס איירס (25 מ׳) לקוסקו (3,400 מ׳)</dd></dl></article>
+    <article class="w taiwan"><h3 class="wt">טייוואן</h3><div class="wn">שוק לילה</div>
+      <div class="sw"><i style="background:#100d0b"></i><i style="background:#f3e9dc"></i><i style="background:#f1b54a"></i><i style="background:#d8452c"></i></div>
+      <dl><dt>גופן</dt><dd>Secular One, שלט דוכן</dd>
+      <dt>חוויות</dt><dd>סמטה אופקית, דוכן אחרי דוכן. עולם קצר בכוונה</dd>
+      <dt>חפץ חתימה</dt><dd>פנסים: שורת אורות שמסמנת את ההתקדמות בגלילה</dd>
+      <dt>אווירה</dt><dd>אדים עולים מאזורי האור</dd>
+      <dt>כניסה</dt><dd>המצלמה נכנסת לסמטה, והפנסים נדלקים לפי הסדר</dd>
+      <dt>רגע</dt><dd>בסוף, "צרפו לקוריאה או לתאילנד"</dd></dl></article>
+  </div>
+</div></section>
+
+<section class="band" id="home"><div class="wrap">
+  <div class="kick">דף הבית</div>
+  <h2>שישה חלונות עם עומק, וכל אחד מהם הוא דלת</h2>
+  <ul>
+    <li><b>מה לא משתנה:</b> המבנה, הכותרת הגדולה, הרקע הכהה וזה שכל היעדים נראים מיד.</li>
+    <li><b>שנייה ראשונה:</b> הכותרת והרקע כבר במקום. שש הרצועות עולות במדורג, וכולן נראות אחרי 0.85 שנייה (היום אחרי 2 שניות).</li>
+    <li><b>כל רצועה מלמדת את העולם שלה:</b> שם היעד ברצועה כתוב בגופן ובצבע של העולם.</li>
+    <li><b>ריחוף בדסקטופ:</b> הרצועה מתרחבת, והתמונה בה מקבלת עומק שזז עם העכבר, כמו מבט דרך חלון. רקע השער עובר לאותו מקום.</li>
+    <li><b>הכניסה, הרגע המרכזי באתר:</b> הרצועה מתרחבת למסך מלא (GSAP Flip), ובאותו זמן המצלמה נעה לתוך העומק עם האווירה של העולם. 650ms, והעולם מתחיל. בחזרה הביתה הכול חוזר לרצועה.</li>
+    <li><b>טלפון:</b> כרטיסים ברוחב מלא. הכרטיס שבמרכז המסך "נושם" בעומק, ולחיצה אחת נכנסת ישר לעולם.</li>
+    <li><b>מתחת לשער:</b> לוח ההחלטה עם המשקלים מחליף את הדירוג הסטטי, עם רצועת תמונה לכל יעד. הסוף הוא ההמלצה, בתמונת עומק במסך מלא של העולם שמוביל.</li>
+  </ul>
+</div></section>
+
+<section class="band" id="fix"><div class="wrap">
+  <div class="kick">שימושיות</div>
+  <h2>תיקונים, גלילה חלקה וטלפון</h2>
+  <ul>
+    <li><b>מהירות:</b> מסך ההמראה יורד (2.9 שניות הופכות ל־0.65). המעבר בין עולמות יורד ל־600ms ונקטע בלחיצה חדשה. התמונות ב־AVIF/WebP עם srcset, בצינור שכבר נבנה ושמור בהיסטוריה. הגופנים נטענים לפי עולם.</li>
+    <li><b>גלילה חלקה:</b> מ־153 רכיבים מטושטשים ל־2. הגרעין המונפש יורד. לולאת גלילה אחת לכל עולם, וכל אנימציה נעצרת מחוץ למסך. Lenis בדסקטופ רק אם המדידה אחרי שלב 1 תראה צורך.</li>
+    <li><b>טלפון:</b> החלקה בתוך טבלה לא מחליפה עולם. מטרות לחיצה של 44px. גובה מסך ב־dvh. שוליים לחריץ. צבע רקע לתמונה עד שהיא נטענת.</li>
+    <li><b>באגים ונגישות:</b> "אחורה" באמצע מעבר, Tab שבורח לבית מוסתר (inert), ‏aria-live על כל העולמות, חצים שחוטפים גלילת טבלה, קודי שדות תעופה סותרים, favicon חסר, קוד מת.</li>
+  </ul>
+  <div class="callout"><p><b>תנאי סיום לטלפון (נמדד ב־Chrome DevTools מול השרת הדוחס, 4G ומעבד מואט פי 4):</b> טעינת דף הבית עד 1.2MB. ‏LCP מתחת ל־2.5 שניות. ‏CLS מתחת ל־0.05. ‏INP מתחת ל־200ms. קנבס WebGL אחד לכל היותר בכל רגע, שנעצר מחוץ למסך. גלילה בלי פריימים ארוכים בהקלטת ביצועים. שלב שלא עומד בזה לא נגמר.</p></div>
+</div></section>
+
+<section class="band" id="features"><div class="wrap">
+  <div class="kick">פיצ'רים</div>
+  <h2>מה נכנס, ומה לא</h2>
+  <p>המבחן: האם הפיצ'ר עוזר להחליט, או גורם לאתר להיות זכיר. שישה עברו.</p>
+  <div class="scroll"><table class="stack yes"><thead><tr><th>נכנס</th><th>למה</th><th>היקף</th></tr></thead><tbody>
+    <tr><td>לוח החלטה עם משקלים ומצב זוגי</td><td>הלב של אתר החלטה. מזיזים את החשיבות של כל קריטריון, והיעדים מסתדרים מחדש באנימציה. כל אחד מכם מכוון משלו, הבחירות נשמרות בקישור, ורואים איפה מסכימים</td><td>גדול</td></tr>
+    <tr><td>מחשבון תקציב</td><td>מחוון בין יוקרה חכמה ליוקרה מלאה, מספר לילות, ש"ח או דולר. הטווחים כבר בתוכן</td><td>בינוני</td></tr>
+    <tr><td>מצב הצגה כטריילר</td><td>הפיצ'ר כבר קיים ושבור: 2.3 דקות בלי שליטה. הופך ל־75 שניות עם השהיה, הבא והקודם, ומשתמש בתנועות העומק. זה מה שמראים למשפחה</td><td>בינוני</td></tr>
+    <tr><td>שעה מקומית ומצב לילה</td><td>השעה שם עכשיו וההפרש מישראל. אם עכשיו לילה שם, העולם נפתח בתמונת הלילה</td><td>קטן</td></tr>
+    <tr><td>חמש מילים עם הגייה</td><td>שלום, תודה, כמה זה עולה, לא חריף, חשבון. הקראה דרך הדפדפן, והכפתור מוסתר אם אין קול בשפה הזו</td><td>קטן</td></tr>
+    <tr><td>תמונת שיתוף לכל עולם</td><td>קישור בוואטסאפ מציג את העולם. נוצרת אוטומטית בבנייה</td><td>קטן</td></tr>
+  </tbody></table></div>
+  <div class="scroll"><table class="stack no"><thead><tr><th>לא נכנס</th><th>למה</th><th>&nbsp;</th></tr></thead><tbody>
+    <tr><td>סרטונים</td><td>מפות העומק נותנות יותר לאתר הזה (ראו למעלה). אפשרות פתוחה אחרי האב־טיפוס</td><td></td></tr>
+    <tr><td>מתכנן ספטמבר</td><td>יקר, והמידע החשוב בו כבר מופיע בכל עולם</td><td></td></tr>
+    <tr><td>ראש בראש במסך מפוצל</td><td>לוח המשקלים עושה את זה טוב יותר</td><td></td></tr>
+    <tr><td>צליל רקע</td><td>רישוי, משקל ותחזוקה, ולא עוזר להחליט</td><td></td></tr>
+    <tr><td>יומן, הדפסה, אפליקציה לטיול</td><td>שייכים לשלב שאחרי ההחלטה</td><td></td></tr>
+  </tbody></table></div>
+</div></section>
+
+<section class="band" id="phases"><div class="wrap">
+  <div class="kick">ביצוע</div>
+  <h2>שבעה שלבים ושלוש נקודות אישור</h2>
+  <p>כל שלב רץ בסשן חדש, עם פקודת הפתיחה שלו, והקובץ הזה הוא מקור האמת. הכלל: העבודה החדשה נבנית בעמוד נפרד, <code>v2.html</code> (נכנסים אליו דרך <code>?v=2</code>), והאתר החי משתנה רק בשלב 1 (תיקונים) ובשלב 7 (השקה אחרי אישור).</p>
+
+  <div class="phase" id="p1"><h3>1. בסיס ותיקונים</h3>
+    <div class="meta"><span>סשן אחד</span><span>Opus מתאם, Sonnet מבצע</span><span>עולה לאתר החי</span></div>
+    <ol>
+      <li>לשלוף קבצים, לא commits: <code>git show f44db17:tools/optimize-images.mjs</code> ו־<code>git show f44db17:data/destinations.json</code>. להריץ את צינור התמונות ולחבר srcset ו־width/height ב־<code>tools/build.mjs</code>.</li>
+      <li>להוריד את <code>__takeoff</code> מ־<code>js/wow.js</code>, ולהפעיל את ענף ה־zoom-from-card שכבר קיים ב־<code>js/site.js</code> כמעבר זמני.</li>
+      <li>לתקן את רשימת הבאגים והנגישות לפי file:line. רשימה סגורה, בלי הרחבות.</li>
+      <li>טשטוש, גרעין, לולאות גלילה, לולאות ברקע. גופנים: Rubik בלבד בטעינה הראשונה.</li>
+    </ol>
+    <span class="cmd">"בצע את שלב 1 לפי docs/proposal/index.html"</span>
+    <p class="done"><b>גמור כש:</b> תנאי הסיום לטלפון מתקיימים בבדיקת סיום אחת. אחר כך commit ופרסום.</p></div>
+
+  <div class="phase" id="p2"><h3>2. מנוע התמונות החיות</h3>
+    <div class="meta"><span>סשן אחד</span><span>Opus לשיידר, Sonnet לצינור</span><span>context7 לפני קוד</span></div>
+    <ol>
+      <li>להציג לך שם, מקור וגודל של המודל, ולהוריד רק אחרי אישור. התקנה כתלות פיתוח בלבד: <code>@huggingface/transformers</code>.</li>
+      <li><code>tools/depth.mjs</code>: מפת עומק לכל תמונת פתיחה, מוקטנת ל־512px, ב־WebP. רץ פעם אחת ונשמר ב־git.</li>
+      <li><code>js/live.js</code>: קנבס אחד, שיידר אחד: תזוזת עומק לפי עכבר, גלילה ו"נשימה", תנועת מצלמה פנימה, ושכבת אווירה (ערפל, אדים, אדווה, ענן) לפי הגדרה. רזולוציה עד פי 1.5, נעצר מחוץ למסך, ובתנועה מופחתת הופך לתמונה סטטית.</li>
+      <li>עמוד בדיקה עם 3 תמונות אמיתיות: עמודי האבן, סיאול בלילה ומאצ'ו פיצ'ו.</li>
+    </ol>
+    <span class="cmd">"בצע את שלב 2 לפי docs/proposal/index.html"</span>
+    <p class="done"><b>גמור כש:</b> אין שוליים "גומיים" בשום תמונה, 60 פריימים בשנייה בדסקטופ, ותנאי הטלפון מתקיימים. אם לא, מחליפים לגיבוי (זום ושכבות) לפני שלב 3.</p></div>
+
+  <div class="phase" id="p3"><h3>3. גיליון הזהויות והטקסט</h3>
+    <div class="meta"><span>סשן אחד</span><span>Opus</span><span class="g">אישור 1</span></div>
+    <ol>
+      <li>לכל עולם, שני גופנים מועמדים על כותרת ופסקה אמיתיות. לבחור בעצמי ולהראות רק את הזוכה.</li>
+      <li>עמוד אחד: ששת העולמות, כל אחד עם תמונת עומק חיה, כותרת, פסקה, כרטיס חוויה, חפץ החתימה וטבלת מחירים. בדסקטופ ובטלפון.</li>
+      <li>טבלת טקסט: כותרות הפרקים בקול של כל עולם, והמשפטים בגוף שני שמנוסחים מחדש לקוראים מבחוץ. לפני ואחרי.</li>
+      <li>רשימת התמונות החלשות עם החלופות (קישור למקור ולרישיון), עוד בלי להוריד.</li>
+    </ol>
+    <span class="cmd">"בצע את שלב 3 לפי docs/proposal/index.html"</span>
+    <p class="done"><b>ההחלטה שלך:</b> שאלה אחת. מאשר את הגיליון כמו שהוא, או מסמן מה לשנות.</p></div>
+
+  <div class="phase" id="p4"><h3>4. אב־טיפוס: דף הבית, הכניסה וסין</h3>
+    <div class="meta"><span>סשן אחד</span><span>Opus</span><span>gsap-skills, ‏impeccable</span><span class="g">אישור 2</span></div>
+    <ol>
+      <li>מתג: <code>?v=2</code> (נשמר ב־localStorage) מוסיף <code>class="v2"</code>, והסגנון החדש יושב ב־<code>css/v2/</code>.</li>
+      <li>ניקוי ה־AI בבסיס ובסין, לפי הטבלה, באותו מעבר.</li>
+      <li>השער: רצועות עומק, שמות בגופני העולמות. הכניסה: GSAP Flip יחד עם תנועת המצלמה. API עדכני מ־context7.</li>
+      <li>סין במלואה. התבנית שלה (פריסה, חפץ חתימה, טבלת מחירים, כותרות) הופכת לערכה שהעולמות האחרים ממלאים.</li>
+      <li>להחליף את התמונות החלשות של סין שאושרו.</li>
+    </ol>
+    <span class="cmd">"בצע את שלב 4 לפי docs/proposal/index.html"</span>
+    <p class="done"><b>ההחלטה שלך:</b> עמוד השוואה, היום מול <code>?v=2</code>, בדסקטופ ובטלפון, וסרטון קצר של הכניסה. אם זה לא טוב יותר באופן ברור, מתקנים כאן לפני שבונים עוד חמישה עולמות.</p></div>
+
+  <div class="phase" id="p5"><h3>5. חמשת העולמות</h3>
+    <div class="meta"><span>שני סשנים במקביל, באותה תיקייה</span><span>Opus</span><span>רק אחרי אישור 2</span></div>
+    <ol>
+      <li>כל עולם בקובץ משלו (<code>css/v2/korea.css</code> וכן הלאה), על הערכה של סין. סשן א: יפן ופרו. סשן ב: קוריאה, תאילנד וטייוואן.</li>
+      <li>שני הסשנים עובדים באותה תיקייה, ולכן כל אחד נוגע רק בקבצים של העולמות שלו. ב־<code>travel_sept_2027.html</code> כל סשן עורך רק את הקטע של העולמות שלו. לפני שינוי בקובץ משותף (<code>data/destinations.json</code>, <code>tools/build.mjs</code>, <code>css/v2/base.css</code>, <code>js/v2.js</code>) הסשן עוצר ושואל אותך.</li>
+      <li>ב־commit מוסיפים רק את הקבצים של העולמות שלך ואת תוצרי הבנייה, אף פעם לא <code>git add -A</code>.</li>
+      <li>טקסט ותמונות לפי מה שאושר בשלב 3, כולל שלוש התוספות מאישור 1 (ראו CLAUDE.md).</li>
+      <li>אחרי כל עולם, צילום אחד בדסקטופ ואחד בטלפון. בלי בדיקת סיום באמצע.</li>
+    </ol>
+    <span class="cmd">"בצע את שלב 5, עולמות יפן ופרו, לפי docs/proposal/index.html. שיחה אחרת עובדת במקביל על קוריאה, תאילנד וטייוואן."</span>
+    <span class="cmd">"בצע את שלב 5, עולמות קוריאה, תאילנד וטייוואן, לפי docs/proposal/index.html. שיחה אחרת עובדת במקביל על יפן ופרו."</span>
+    <p class="done"><b>גמור כש:</b> שני הסשנים סיימו וכל ששת העולמות עובדים ב־<code>v2.html</code>. רק אז מתחילים את שלב 6.</p></div>
+
+  <div class="phase" id="p6"><h3>6. פיצ'רים</h3>
+    <div class="meta"><span>סשן אחד, אחרי ששלב 5 הסתיים</span><span>Opus ללוח ההחלטה, Sonnet לשאר</span></div>
+    <p>לא במקביל לשלב 5: הפיצ'רים נוגעים בקבצים המשותפים (קובץ הנתונים, קובץ הבנייה ודף הבית), וכל הסשנים עובדים באותה תיקייה. עבודה במקביל הייתה חוסכת זמן, לא טוקנים, ומסכנת דריסה של עבודה.</p>
+    <ol>
+      <li>להוסיף ל־<code>data/destinations.json</code>: אזור זמן, משפטים, טווחי מחיר וציוני קריטריונים.</li>
+      <li>לוח ההחלטה: המשקלים נשמרים בפרמטר query בקישור (ה־hash משמש לניתוב), והסידור מחדש באנימציית Flip.</li>
+      <li>מצב ההצגה: ציר זמן של GSAP עם השהיה, הבא והקודם, שמשתמש בכניסות העומק.</li>
+      <li>תמונות השיתוף נוצרות בבנייה עם ffmpeg.</li>
+    </ol>
+    <span class="cmd">"בצע את שלב 6 לפי docs/proposal/index.html"</span></div>
+
+  <div class="phase" id="p7"><h3>7. בדיקת סיום והשקה</h3>
+    <div class="meta"><span>סשן אחד</span><span>finish-check פעם אחת</span><span class="g">אישור 3</span></div>
+    <ol>
+      <li>בדיקת סיום אחת על כל השינויים: סוקר קוד וסוכן ויזואלי במקביל, ומדידה מול השרת הדוחס.</li>
+      <li>תיקון החוסמים, ובדיקה חוזרת רק של מה שתוקן.</li>
+      <li>אחרי האישור שלך: <code>.v2</code> הופך לברירת המחדל, הקוד הישן נמחק, פרסום, ועדכון CLAUDE.md.</li>
+    </ol>
+    <span class="cmd">"בצע את שלב 7 לפי docs/proposal/index.html"</span></div>
+</div></section>
+
+<section class="band" id="save"><div class="wrap">
+  <div class="kick">חיסכון</div>
+  <h2>עשרה כללים שחוסכים טוקנים, זמן וכסף</h2>
+  <ol>
+    <li><b>סשן חדש לכל שלב.</b> שיחה ארוכה עולה יותר בכל הודעה. המצב נשמר ב־git, ב־CLAUDE.md ובקובץ הזה.</li>
+    <li><b>מודל לפי העבודה.</b> Opus לעיצוב, לשיידר ולמערכות. Sonnet (כסוכן) לעבודה מכנית: תמונות, באגים, נתונים. Haiku לחיפושים.</li>
+    <li><b>לא קוראים קבצים גדולים.</b> <code>index.html</code> ו־<code>legacy.css</code> הם תוצרי בנייה. את <code>travel_sept_2027.html</code> מחפשים ב־grep וקוראים רק טווח שורות.</li>
+    <li><b>עורכים מקור, לא תוצר,</b> ומריצים <code>node tools/build.mjs</code>.</li>
+    <li><b>ממחזרים מההיסטוריה</b> את צינור התמונות ואת קובץ הנתונים.</li>
+    <li><b>מתג במקום החזרה לאחור.</b> לא בונים על האתר החי משהו שאולי יימחק.</li>
+    <li><b>בודקים את הסיכון הגדול ראשון.</b> מנוע העומק נבדק על 3 תמונות לפני שבונים עליו עולמות.</li>
+    <li><b>צילומים רק בנקודות החלטה,</b> אחד בדסקטופ ואחד בטלפון לכל מסך שהשתנה.</li>
+    <li><b>בדיקת סיום אחת לשלב שעולה לאוויר</b> (שלבים 1 ו־7). מדידת מהירות רק מול השרת הדוחס.</li>
+    <li><b>שלוש החלטות, שאלה אחת בכל אחת.</b> אין סבבי קונספטים. context7 לפני כל קוד שתלוי בגרסה.</li>
+  </ol>
+</div></section>
+
+<section class="band" id="final"><div class="wrap">
+  <div class="kick">האם זה סופי</div>
+  <h2>כן. מה שעוד יכול להשתנות, משתנה בנקודות האישור</h2>
+  <p>בדקתי כל החלטה שוב. מהתוכנית הראשונה נשארו התיקונים והכניסה הישירה, והם עדיין נכונים. מהשנייה נשארו הזהויות והפיצ'רים. מהתיקונים, שלושה צמצמו את העבודה ושניים הוסיפו בדיוק את מה שהיה חסר. השינוי הגדול הוא העומק במקום הסרטונים, כי הוא עונה ישירות על מה שביקשת: כניסה מוחשית לכל עולם.</p>
+  <p>שלושה דברים עדיין לא ידועים, ולכל אחד יש מקום מוגדר שבו הוא מוכרע:</p>
+  <ul>
+    <li><b>איך העומק נראה על התמונות שלנו:</b> שלב 2, עם גיבוי מוכן.</li>
+    <li><b>הגופנים בעברית אמיתית:</b> שלב 3.</li>
+    <li><b>האם השער החדש באמת טוב יותר מהיום:</b> שלב 4, בהשוואה צד לצד.</li>
+  </ul>
+  <p>זה מכוון: הסיכונים נבדקים מוקדם ובזול, ולא אחרי שכבר נבנו שישה עולמות.</p>
+</div></section>
+
+<footer class="band"><div class="wrap">גרסה 3, נכתבה ב־10 בדצמבר 2026. הבסיס: מעבר על האתר החי בדסקטופ ובטלפון, ביקורת קוד ועיצוב מלאה, סריקת אזורי התוכן בסין וביפן, ובדיקה שמפות עומק נתמכות ב־Node דרך Transformers.js. מחליפה את שתי הגרסאות הקודמות.</div></footer>
+</body>
+</html>

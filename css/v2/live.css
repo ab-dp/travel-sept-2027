@@ -1,0 +1,17 @@
+/* Live image host (js/live.js). The photo is the real content: it paints first and stays under the canvas,
+   so the page never waits for WebGL. The canvas fades in over it once its first frame is drawn. */
+.live{position:relative; overflow:hidden; background:var(--live-bg, #111)}
+.live img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 50%;
+  /* matches OVERSCAN in js/live.js, so the photo and the canvas line up exactly */
+  transform:scale(1.06)}
+.live-canvas{position:absolute; inset:0; width:100%; height:100%; display:block; opacity:0; transition:opacity .4s cubic-bezier(.2,.7,.2,1)}
+.live-on .live-canvas.live-shown{opacity:1}
+
+/* no WebGL: one slow zoom on the plain photo, then it rests */
+@keyframes live-zoom{from{transform:scale(1.06)}to{transform:scale(1.12)}}
+.live-static img{animation:live-zoom 12s cubic-bezier(.2,.7,.2,1) both}
+
+@media (prefers-reduced-motion: reduce){
+  .live-static img{animation:none}
+  .live-canvas{transition:none}
+}

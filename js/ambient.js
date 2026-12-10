@@ -2,6 +2,7 @@
 (function () {
   'use strict';
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var V2 = document.documentElement.classList.contains('v2');
   var nav = window.__nav;
   var worlds = Array.prototype.slice.call(document.querySelectorAll('.world'));
   if (!worlds.length || !nav) return;
@@ -30,6 +31,8 @@
         } else p.classList.add('lede');
       }
     }
+    // v2: no airport costumes (boarding strip, receipt, gauges, ticket stub, advisory). The world's own kit styles the plain parts
+    if (V2) return;
     // facts card: boarding data strip
     var fc = w.querySelector('.facts-card');
     if (fc) {

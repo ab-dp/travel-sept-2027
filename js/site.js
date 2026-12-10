@@ -2,6 +2,8 @@
 (function () {
   'use strict';
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // v2.html (the redesign, ?v=2): live depth images and each world's new face; js/v2.js does the rest
+  var V2 = document.documentElement.classList.contains('v2');
   var body = document.body;
   var home = document.querySelector('.home');
   var status = document.getElementById('world-status');
@@ -30,7 +32,7 @@
   /* ---------- per-world fonts: load the display face only when a world is about to open ---------- */
   var fontsDone = {};
   function loadFont(id) {
-    var f = DEST[id] && DEST[id].font;
+    var d = DEST[id], f = d && (V2 ? d.font : (d.fontV1 || d.font));
     if (!f) return Promise.resolve();
     if (fontsDone[id]) return fontsDone[id];
     var l = document.createElement('link');
@@ -88,7 +90,7 @@
   function onScroll(w, fn) { w.__scrollFns.push(fn); }
 
   /* ---------- signature micro-interaction: pointer light on cards ---------- */
-  if (!reduce && window.matchMedia('(hover: hover)').matches) {
+  if (!V2 && !reduce && window.matchMedia('(hover: hover)').matches) {
     document.addEventListener('pointermove', function (e) {
       var c = e.target.closest && e.target.closest('.world .xcard, .world .stops li');
       if (!c) return;
@@ -98,7 +100,7 @@
     }, { passive: true });
   }
   /* Thailand: water ripple where you tap a card */
-  if (!reduce) {
+  if (!V2 && !reduce) {
     document.addEventListener('pointerdown', function (e) {
       var c = e.target.closest && e.target.closest('.world[data-world="thai"] .xcard');
       if (!c || !c.animate) return;
@@ -201,7 +203,8 @@
 
     var bar = w.querySelector('.w-progress i');
     var heroMedia = w.querySelector('.w-hero-media');
-    var wins = Array.prototype.slice.call(w.querySelectorAll('.w-window img'));
+    // v2: the windows get their depth and their scroll motion from the live image (js/v2.js)
+    var wins = V2 ? [] : Array.prototype.slice.call(w.querySelectorAll('.w-window img'));
     var heroOff = false;
     onScroll(w, function (st, vh) {
       var max = w.scrollHeight - vh;
@@ -224,7 +227,7 @@
 
     // hero photos crossfade, only while the hero is on screen
     var imgs = w.querySelectorAll('.w-hero-media img'), k = 0;
-    if (imgs.length > 1 && !reduce) {
+    if (!V2 && imgs.length > 1 && !reduce) {
       w.__cycle = setInterval(function () {
         if (current !== w.dataset.world || heroOff || document.hidden) return;
         imgs[(k + 1) % imgs.length].loading = 'eager';
@@ -282,6 +285,7 @@
     w.hidden = false;
     w.style.zIndex = 2; if (prev) prev.style.zIndex = 1;
     w.classList.add('enter');
+    document.dispatchEvent(new CustomEvent('world:opening', { detail: { id: id, from: prev ? prev.dataset.world : null, instant: !!instant } }));
     body.classList.add('locked'); body.dataset.view = 'world'; body.dataset.world = id;
     dock.hidden = false; dockUpdate(id);
     current = id;
@@ -318,7 +322,8 @@
     }
     var dur = prev ? SWITCH_MS : OPEN_MS;
     var media = w.querySelector('.w-hero-media');
-    anim(media, [{ transform: 'scale(1.18)' }, { transform: 'scale(1)' }], { duration: dur + 300, easing: 'cubic-bezier(.16,1,.3,1)' });
+    // v2: the camera moves into the picture's depth instead (js/v2.js on world:opening)
+    if (!V2) anim(media, [{ transform: 'scale(1.18)' }, { transform: 'scale(1)' }], { duration: dur + 300, easing: 'cubic-bezier(.16,1,.3,1)' });
     var ease = prev ? 'cubic-bezier(.77,0,.175,1)' : 'cubic-bezier(.23,1,.32,1)';
     var p1 = anim(w, [{ clipPath: from }, { clipPath: 'inset(0 0 0 0 round 0px)' }], { duration: dur, easing: ease });
     var p2 = prev ? anim(prev, [{ transform: 'none', filter: 'brightness(1)' }, { transform: 'translateX(' + (dir === 'prev' ? '-12%' : '12%') + ') scale(.94)', filter: 'brightness(.4)' }], { duration: dur, easing: ease }) : Promise.resolve();

@@ -1,0 +1,194 @@
+/* Phase 3 identity sheet (lab only). Each world sets its four colours and display font on .w; everything else is shared. */
+*{box-sizing:border-box}
+html{background:#0b0b0c; scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
+body{margin:0; background:#0b0b0c; color:#efebe4; font:17px/1.65 Rubik, "Segoe UI", Arial, sans-serif; -webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:2px solid currentColor; outline-offset:3px}
+.sr-only{position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap}
+.num{font-variant-numeric:tabular-nums}
+
+/* ---------- sheet header and index ---------- */
+.top{padding:clamp(40px,7vw,88px) max(16px,5vw) 28px; max-width:1240px; margin:0 auto}
+.top small{display:block; color:#a8a39a; font-size:15px}
+.top h1{margin:6px 0 12px; font-size:clamp(34px,5vw,56px); line-height:1.05; font-weight:700; letter-spacing:-.01em}
+.top p{margin:0; max-width:62ch; color:#cfcac2}
+.idx{display:flex; flex-wrap:wrap; gap:8px; margin-top:24px; padding:0; list-style:none}
+.idx a{display:inline-flex; align-items:center; min-height:44px; padding:0 16px; border:1px solid rgba(239,235,228,.2); border-radius:999px; text-decoration:none; font-size:15px; transition:border-color .18s}
+.idx a:hover{border-color:#efebe4}
+
+/* ---------- world ---------- */
+.w{--muted:color-mix(in srgb, var(--ink) 76%, var(--bg)); --line:color-mix(in srgb, var(--ink) 16%, transparent);
+  background:var(--bg); color:var(--ink)}
+.w h2, .w h3, .w .disp{font-family:var(--display); font-weight:var(--dw); font-stretch:var(--ds, 100%); letter-spacing:var(--dl, 0)}
+
+.hero{position:relative; height:min(88svh, 900px); min-height:520px}
+.hero .live{position:absolute; inset:0}
+.hero::after{content:''; position:absolute; inset:auto 0 0; height:62%; z-index:1; pointer-events:none;
+  background:linear-gradient(to top, color-mix(in srgb, var(--bg) 92%, transparent) 0%, color-mix(in srgb, var(--bg) 40%, transparent) 45%, transparent)}
+.hero-copy{position:absolute; z-index:2; inset-inline:max(16px,5vw); inset-block-end:clamp(28px,6svh,64px); max-width:1240px; margin:0 auto}
+.kicker{display:flex; align-items:center; gap:12px; font-size:15px; color:var(--ink)}
+.hero h2{margin:10px 0 8px; font-size:clamp(64px,11vw,160px); line-height:.92}
+.hero p{margin:0; font-size:clamp(17px,1.6vw,21px); max-width:44ch}
+
+.body{max-width:1240px; margin:0 auto; padding:clamp(48px,7vw,96px) max(16px,5vw) clamp(64px,8vw,112px);
+  display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,1fr); gap:clamp(40px,6vw,88px)}
+@media (max-width: 900px){ .body{grid-template-columns:1fr} }
+.col{display:flex; flex-direction:column; gap:clamp(40px,5vw,64px); min-width:0}
+
+.label{margin:0 0 14px; font:500 14px/1.3 Rubik, sans-serif; color:var(--muted)}
+.chap{margin:0 0 18px; font-size:clamp(30px,3.3vw,42px); line-height:1.08; color:var(--ink)}
+.chap + .was{margin:-8px 0 18px; font-size:14px; color:var(--muted)}
+.prose p{margin:0; max-width:64ch; color:color-mix(in srgb, var(--ink) 88%, var(--bg))}
+.prose p + p{margin-top:14px}
+sup.src a{font-size:.68em; color:var(--acc); text-decoration:none; padding-inline:2px; font-weight:500}
+sup.src a:hover{text-decoration:underline}
+.est{text-decoration:underline dotted color-mix(in srgb, var(--ink) 55%, transparent); text-underline-offset:4px; text-decoration-thickness:1.5px}
+
+/* palette + type spec */
+.spec{display:grid; gap:18px}
+.chips{display:grid; grid-template-columns:repeat(4,1fr); gap:8px}
+.chip{border-radius:10px; overflow:hidden; border:1px solid var(--line); font-size:13px}
+.chip i{display:block; height:56px}
+.chip span{display:block; padding:8px 10px 9px; color:var(--muted)}
+.chip b{display:block; font-weight:500; color:var(--ink)}
+.type{display:flex; align-items:baseline; gap:16px; flex-wrap:wrap; border-top:1px solid var(--line); padding-top:16px}
+.type .disp{font-size:44px; line-height:1}
+.type span{font-size:14px; color:var(--muted)}
+
+/* experience card (layout varies per world, see below) */
+.xp{margin:0; display:grid; gap:18px}
+.xp .ph{position:relative; overflow:hidden; background:var(--ph, #222); border-radius:var(--r, 6px)}
+.xp .ph img{display:block; width:100%; height:100%; object-fit:cover}
+.xp .where{font-size:14px; color:var(--muted)}
+.xp h4{margin:2px 0 8px; font-family:var(--display); font-weight:var(--dw); font-stretch:var(--ds,100%); font-size:clamp(26px,2.6vw,32px); line-height:1.1}
+.xp p{margin:0; color:color-mix(in srgb, var(--ink) 86%, var(--bg)); max-width:52ch}
+
+/* price table */
+.prices{width:100%; border-collapse:collapse; font-size:16px}
+.prices caption{text-align:start; padding:0 0 10px; font-size:14px; color:var(--muted)}
+.prices td{padding:11px 0; border-bottom:1px solid var(--line); vertical-align:baseline}
+.prices td:last-child{text-align:end; white-space:nowrap; padding-inline-start:16px; font-variant-numeric:tabular-nums}
+.total{display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:16px; padding-top:20px}
+.total small{display:block; font-size:14px; color:var(--muted)}
+.total .disp{font-size:clamp(34px,3.5vw,50px); line-height:1; white-space:nowrap; font-variant-numeric:tabular-nums}
+
+/* ---------- world: China (ink and mist) ---------- */
+.w-china{--bg:#140807; --ink:#f3e7d8; --acc:#d9442c; --sec:#c9a26a; --display:"Frank Ruhl Libre",serif; --dw:900}
+.w-china .xp{grid-template-columns:minmax(0,.8fr) minmax(0,1fr); align-items:end}
+.w-china .xp .ph{aspect-ratio:3/5; --r:2px; outline:1px solid color-mix(in srgb, var(--sec) 40%, transparent); outline-offset:6px}
+.seal{--s:64px; position:relative; flex:none; width:var(--s); height:var(--s); display:grid; place-items:center; background:var(--acc); color:#fbf1e4;
+  border-radius:3px; font:700 calc(var(--s)*.36)/1 "Noto Serif SC", serif; writing-mode:vertical-rl; letter-spacing:.02em;
+  box-shadow:inset 0 0 0 calc(var(--s)*.045) var(--acc), inset 0 0 0 calc(var(--s)*.075) #fbf1e4; filter:url(#ink); transform:rotate(-2deg)}
+.seal.sm{--s:40px}
+
+/* ---------- world: Korea (Seoul after midnight) ---------- */
+.w-korea{--bg:#07081a; --ink:#eef0ff; --acc:#ff4d97; --sec:#9cc7b4; --display:"Karantina",sans-serif; --dw:700; --dl:.005em}
+.w-korea .xp{grid-template-columns:repeat(6,1fr); gap:6px}
+.w-korea .xp .ph{grid-column:span 4; aspect-ratio:4/3; --r:0}
+.w-korea .xp .tile{grid-column:span 2; background:color-mix(in srgb, var(--ink) 6%, var(--bg)); padding:18px; display:flex; flex-direction:column; justify-content:flex-end}
+.w-korea .xp .tile.side{justify-content:flex-start; gap:10px; padding:0 0 16px}
+.w-korea .xp .tile.side .ph{aspect-ratio:1/1; --r:0}
+.w-korea .xp .tile.side .where, .w-korea .xp .tile.side h4{padding-inline:14px}
+.w-korea .xp .tile.side h4{font-size:24px; margin:0}
+.w-korea .xp .tile.wide{grid-column:span 6; padding:18px 18px 20px}
+@media (max-width:560px){
+  .w-korea .xp .ph{grid-column:span 6} .w-korea .xp .tile{grid-column:span 6}
+  .w-korea .xp .tile.side{order:3; flex-direction:row; align-items:center; padding:0 0 0 14px}
+  .w-korea .xp .tile.side .ph{flex:none; width:88px; grid-column:auto}
+  .w-korea .xp .tile.side .where{display:none}
+  .w-korea .xp .tile.side h4{font-size:22px}
+}
+.neon{color:#ffe6f1; text-shadow:0 0 2px #fff, 0 0 10px var(--acc), 0 0 28px var(--acc), 0 0 56px color-mix(in srgb, var(--acc) 60%, transparent)}
+.neon.on{animation:flick 1.1s steps(1,end) .25s both}
+@keyframes flick{0%{opacity:.15} 8%{opacity:1} 12%{opacity:.25} 18%{opacity:1} 100%{opacity:1}}
+
+/* ---------- world: Thailand (on the water) ---------- */
+.w-thai{--bg:#04171a; --ink:#e6f6f2; --acc:#3cc9bb; --sec:#f0c75a; --display:"Fredoka",sans-serif; --dw:600}
+.w-thai .xp{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr); align-items:center; gap:24px}
+.w-thai .xp .ph{aspect-ratio:16/10; --r:22px}
+@media (max-width:560px){ .w-thai .xp{grid-template-columns:1fr} }
+.waterline{display:block; width:100%; height:18px; color:var(--acc); overflow:hidden}
+.waterline path{fill:none; stroke:currentColor; stroke-width:1.4; vector-effect:non-scaling-stroke}
+.waterline .b{opacity:.4}
+.waterline g{animation:drift 9s linear infinite}
+@keyframes drift{to{transform:translateX(-200px)}}
+
+/* ---------- world: Japan (ma, the space between) ---------- */
+.w-japan{--bg:#f3efe6; --ink:#17161a; --acc:#c8102e; --sec:#8a8378; --display:"Heebo",sans-serif; --dw:800; color-scheme:light}
+.w-japan .hero::after{background:linear-gradient(to top, rgba(243,239,230,.94) 0%, rgba(243,239,230,.5) 42%, transparent)}
+.w-japan .xp{grid-template-columns:repeat(12,1fr); gap:0}
+.w-japan .xp .ph{grid-column:1 / span 10; aspect-ratio:3/2; --r:0}
+.w-japan .xp .txt{grid-column:5 / span 8; margin-top:-56px; background:var(--bg); padding:28px 28px 0 0; position:relative}
+@media (max-width:560px){ .w-japan .xp .ph{grid-column:1 / -1} .w-japan .xp .txt{grid-column:3 / -1; margin-top:-40px; padding:20px 20px 0 0} }
+.hanko{--s:64px; flex:none; width:var(--s); height:var(--s); border-radius:50%; display:grid; place-items:center; color:var(--acc);
+  border:calc(var(--s)*.06) solid currentColor; font:700 calc(var(--s)*.5)/1 "Noto Serif JP", serif; filter:url(#ink); transform:rotate(-6deg)}
+.hanko.sm{--s:40px}
+
+/* ---------- world: Argentina and Peru (the climb) ---------- */
+.w-peru{--bg:#0b1215; --ink:#eaf1f3; --acc:#e8843f; --sec:#9cc9e3; --display:"Suez One",serif; --dw:400}
+.w-peru .xp{grid-template-columns:auto minmax(0,1fr); gap:20px; align-items:stretch}
+.w-peru .xp .alt{display:flex; flex-direction:column; justify-content:flex-start; gap:6px; border-inline-end:1px solid var(--line); padding-inline-end:16px}
+.w-peru .xp .alt .disp{font-size:clamp(32px,3.4vw,44px); line-height:1; color:var(--acc)}
+.w-peru .xp .alt small{font-size:14px; color:var(--muted)}
+.w-peru .xp .ph{aspect-ratio:16/10; --r:4px}
+.w-peru .xp .txt{grid-column:1 / -1}
+.meter{display:grid; grid-template-columns:auto 1fr; gap:0 18px; align-items:stretch}
+.meter .rail{position:relative; width:3px; background:var(--line); border-radius:2px; height:240px}
+.meter .fill{position:absolute; inset-inline:0; bottom:0; height:calc(var(--p,0) * 100%); background:var(--acc); border-radius:2px}
+.meter .dot{position:absolute; inset-inline-start:-5px; bottom:calc(var(--p,0) * 100% - 6px); width:13px; height:13px; border-radius:50%; background:var(--acc); box-shadow:0 0 0 4px var(--bg)}
+.meter ol{position:relative; list-style:none; margin:0; padding:0; height:240px; font-size:14px}
+.meter li{position:absolute; inset-inline-start:0; bottom:calc(var(--i) * 25%); transform:translateY(50%); white-space:nowrap; line-height:1.2; color:var(--muted); transition:color .18s}
+.meter li b{font-weight:500; font-variant-numeric:tabular-nums; color:var(--ink)}
+.meter li.here, .meter li.here b{color:var(--acc)}
+.meter .now{grid-column:1 / -1; margin-top:16px; font-size:44px; line-height:1; font-variant-numeric:tabular-nums}
+
+/* ---------- world: Taiwan (night market) ---------- */
+.w-taiwan{--bg:#07110c; --ink:#eaf5ec; --acc:#ffb347; --sec:#5fcf8f; --display:"Secular One",sans-serif; --dw:400}
+.w-taiwan .xp{grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:0; border-top:3px solid var(--acc)}
+.w-taiwan .xp .ph{aspect-ratio:1/1; --r:0}
+.w-taiwan .xp .txt{padding:22px; background:color-mix(in srgb, var(--ink) 5%, var(--bg)); display:flex; flex-direction:column; justify-content:flex-end}
+@media (max-width:560px){ .w-taiwan .xp{grid-template-columns:1fr} .w-taiwan .xp .ph{aspect-ratio:4/3} }
+.lanterns{display:flex; gap:clamp(8px,2vw,18px); padding:6px 0 0; border-top:1px solid var(--line)}
+.lanterns i{position:relative; width:18px; height:24px; border-radius:46% 46% 40% 40%; background:color-mix(in srgb, var(--ink) 14%, var(--bg)); margin-top:12px; transition:background .4s, box-shadow .4s}
+.lanterns i::before{content:''; position:absolute; top:-12px; left:50%; width:1px; height:12px; background:var(--line)}
+.lanterns i.lit{background:var(--acc); box-shadow:0 0 18px -2px color-mix(in srgb, var(--acc) 70%, transparent)}
+
+/* ---------- appendices: copy and images ---------- */
+.ap{max-width:1240px; margin:0 auto; padding:clamp(64px,8vw,112px) max(16px,5vw)}
+.ap h2{margin:0 0 8px; font-size:clamp(30px,3.6vw,44px); line-height:1.1; font-weight:700}
+.ap > p{margin:0 0 28px; max-width:64ch; color:#cfcac2}
+.ap h3{margin:44px 0 14px; font-size:21px; font-weight:500}
+.cmp{width:100%; border-collapse:collapse; font-size:16px}
+.cmp th{text-align:start; font-weight:500; font-size:14px; color:#a8a39a; padding:0 0 10px; border-bottom:1px solid rgba(239,235,228,.2)}
+.cmp td{padding:14px 0; border-bottom:1px solid rgba(239,235,228,.12); vertical-align:top}
+.cmp td + td, .cmp th + th{padding-inline-start:24px}
+.cmp td:first-child{width:16%; color:#a8a39a; font-size:15px}
+.cmp .old{color:#a8a39a; width:38%}
+.cmp .new{color:#f6f2ec}
+.cmp .new b{font-weight:500; font-family:var(--display, inherit)}
+@media (max-width:760px){
+  .cmp thead{display:none}
+  .cmp tr{display:grid; grid-template-columns:1fr; padding:14px 0; border-bottom:1px solid rgba(239,235,228,.12)}
+  .cmp td{border:0; padding:2px 0; width:auto !important}
+  .cmp td + td{padding-inline-start:0}
+  .cmp .old::before{content:'היום: '; color:#7f7a72}
+  .cmp .new::before{content:'מוצע: '; color:#7f7a72}
+}
+.imgs{display:grid; gap:14px}
+.imgrow{display:grid; grid-template-columns:200px 200px minmax(0,1fr); gap:16px; align-items:start; padding:14px 0; border-bottom:1px solid rgba(239,235,228,.12)}
+.imgrow figure{margin:0}
+.imgrow img{display:block; width:100%; aspect-ratio:3/2; object-fit:cover; border-radius:4px; background:#222}
+.imgrow .none{aspect-ratio:3/2; border:1px dashed rgba(239,235,228,.25); border-radius:4px; display:grid; place-items:center}
+.imgrow figcaption{font-size:13px; color:#a8a39a; margin-top:6px}
+.imgrow h4{margin:0 0 4px; font-size:17px; font-weight:500}
+.imgrow p{margin:0; font-size:15px; color:#cfcac2}
+.imgrow p + p{margin-top:6px}
+.imgrow a{text-underline-offset:3px}
+@media (max-width:760px){ .imgrow{grid-template-columns:1fr 1fr} .imgrow > div{grid-column:1 / -1} }
+
+@media (prefers-reduced-motion: reduce){
+  .neon.on{animation:none}
+  .waterline g{animation:none}
+  .lanterns i, .meter li{transition:none}
+}

@@ -1,0 +1,13 @@
+{
+  "name": "travel-sept-2027",
+  "private": true,
+  "description": "Build tools for the travel site. The site itself has no runtime dependencies.",
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "serve": "node tools/serve.mjs",
+    "depth": "node tools/depth.mjs"
+  },
+  "devDependencies": {
+    "@huggingface/transformers": "^4.3.2"
+  }
+}

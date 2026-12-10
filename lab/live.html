@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>בדיקת תמונות חיות · שלב 2</title>
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#05070b">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;800&display=swap">
+<link rel="stylesheet" href="../css/v2/live.css">
+<style>
+  :root{--bg:#05070b; --ink:#f1ece3; --mute:#b9b3a8; --line:rgba(241,236,227,.18)}
+  *{box-sizing:border-box}
+  html{background:var(--bg)}
+  body{margin:0; background:var(--bg); color:var(--ink); font:17px/1.6 Rubik, "Segoe UI", Arial, sans-serif}
+  .bar{position:fixed; z-index:5; inset-block-start:max(12px, env(safe-area-inset-top)); inset-inline-start:max(12px, env(safe-area-inset-right)); inset-inline-end:max(12px, env(safe-area-inset-left));
+    display:flex; gap:8px; align-items:center; flex-wrap:wrap; pointer-events:none}
+  .bar > *{pointer-events:auto}
+  .bar button{font:500 15px/1 Rubik, sans-serif; color:var(--ink); background:rgba(5,7,11,.72); border:1px solid var(--line);
+    border-radius:999px; min-height:44px; padding:0 18px; cursor:pointer; transition:border-color .18s}
+  .bar button:hover{border-color:var(--ink)}
+  .bar button:focus-visible{outline:2px solid var(--ink); outline-offset:2px}
+  .bar button[aria-disabled="true"]{cursor:default}
+  .bar button[aria-pressed="false"]{color:var(--mute)}
+  .sr-only{position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap}
+  .fps{font-size:14px; color:var(--mute); font-variant-numeric:tabular-nums; background:rgba(5,7,11,.72); border-radius:999px; padding:12px 14px; line-height:1}
+  section{height:100svh; min-height:520px; position:relative}
+  .live{height:100%}
+  section::after{content:''; position:absolute; inset:auto 0 0; height:45%; z-index:1; pointer-events:none;
+    background:linear-gradient(to top, rgba(5,7,11,.55), rgba(5,7,11,0))}
+  .cap{position:absolute; z-index:2; inset-inline-start:max(20px, 5vw); inset-block-end:max(28px, 6svh); max-width:34ch;
+    text-shadow:0 1px 18px rgba(0,0,0,.55)}
+  .cap h2{margin:0; font-size:clamp(40px, 7vw, 84px); line-height:1; font-weight:800; letter-spacing:-.01em}
+  .cap p{margin:10px 0 0; color:var(--ink); font-size:17px}
+</style>
+</head>
+<body>
+<h1 class="sr-only">בדיקת תמונות חיות</h1>
+<div class="bar" aria-label="בקרות בדיקה" role="group">
+  <button type="button" id="toggle" aria-pressed="true">עומק</button>
+  <button type="button" id="enter">כניסה לתמונה</button>
+  <span class="fps" id="fps" aria-live="off"></span>
+</div>
+<main id="list"></main>
+
+<script src="../js/live.js"></script>
+<script>
+(async () => {
+  const ORDER = ['china', 'korea', 'peru', 'thai', 'japan', 'taiwan'];
+  const NOTE = {
+    fog: 'ערפל שנע בין העמודים',
+    lights: 'אורות העיר מנצנצים ברחוק',
+    cloud: 'עננים עוברים מעל ההרים הרחוקים',
+    ripple: 'אדווה במים שבקדמת התמונה',
+    steam: 'אדים עולים מאזורי האור',
+    none: 'רק העומק, בלי שכבת אווירה',
+  };
+  const [data, manifest] = await Promise.all([
+    fetch('../data/destinations.json').then((r) => r.json()),
+    fetch('../images/manifest.json').then((r) => r.json()),
+  ]);
+  const byId = Object.fromEntries(data.destinations.map((d) => [d.id, d]));
+  const list = document.getElementById('list');
+
+  ORDER.forEach((id, i) => {
+    const d = byId[id], cfg = d.live, m = manifest[cfg.img];
+    const set = (fmt) => m.ws.map((w) => `../images/w/${cfg.img}-${w}.${fmt} ${w}w`).join(', ');
+    const sec = document.createElement('section');
+    sec.innerHTML = `
+      <div class="live" style="--live-bg:${m.c}">
+        <picture>
+          <source type="image/avif" srcset="${set('avif')}" sizes="100vw">
+          <source type="image/webp" srcset="${set('webp')}" sizes="100vw">
+          <img src="../images/${cfg.img}.jpg" width="${m.w}" height="${m.h}" alt="" ${i ? 'loading="lazy"' : 'fetchpriority="high"'}>
+        </picture>
+      </div>
+      <div class="cap"><h2>${d.he}</h2><p>${NOTE[cfg.atmo]}</p></div>`;
+    sec.dataset.id = id;
+    sec._cfg = { ...cfg, depth: `../images/depth/${cfg.img}.webp` };
+    list.append(sec);
+  });
+
+  let inside = false, depthOn = true, moving = false;
+  const enter = document.getElementById('enter');
+
+  // one canvas: it follows the section that fills most of the screen
+  const ratios = new Map();
+  let active = null;
+  const pick = new IntersectionObserver((entries) => {
+    for (const e of entries) ratios.set(e.target, e.intersectionRatio);
+    let best = null, top = 0.35;
+    for (const [sec, r] of ratios) if (r > top) { best = sec; top = r; }
+    if (best && best !== active) {
+      active = best;
+      if (!depthOn) return;
+      inside = false;
+      enter.textContent = 'כניסה לתמונה';
+      Live.attach(best.querySelector('.live'), best._cfg);
+    }
+  }, { threshold: [0, 0.35, 0.6, 0.85, 1] });
+  for (const sec of list.children) pick.observe(sec);
+
+  // off = the engine is fully stopped (not just hidden), so the frame rate compares the page with and without it
+  const toggle = document.getElementById('toggle');
+  toggle.addEventListener('click', () => {
+    depthOn = !depthOn;
+    toggle.setAttribute('aria-pressed', depthOn);
+    inside = false;
+    enter.textContent = 'כניסה לתמונה';
+    if (depthOn && active) Live.attach(active.querySelector('.live'), active._cfg);
+    else Live.detach();
+  });
+
+  // aria-disabled, not disabled: a disabled button would drop keyboard focus during the move
+  enter.addEventListener('click', async () => {
+    if (moving || !depthOn) return;
+    moving = true;
+    enter.setAttribute('aria-disabled', 'true');
+    inside = !inside;
+    await Live.push(inside ? 1 : 0, 650);
+    enter.textContent = inside ? 'יציאה מהתמונה' : 'כניסה לתמונה';
+    enter.removeAttribute('aria-disabled');
+    moving = false;
+  });
+
+  // frame rate of the page, for the done-criterion (60 fps on desktop)
+  const fps = document.getElementById('fps');
+  if (!Live.supported || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    fps.textContent = Live.supported ? 'תנועה מופחתת: תמונות סטטיות' : 'אין WebGL: תמונה רגילה';
+    toggle.hidden = enter.hidden = true;
+    return;
+  }
+  let n = 0, t0 = performance.now();
+  (function count(now) {
+    n++;
+    if (now - t0 >= 1000) { fps.textContent = Math.round((n * 1000) / (now - t0)) + ' פריימים לשנייה'; n = 0; t0 = now; }
+    requestAnimationFrame(count);
+  })(t0);
+})();
+</script>
+</body>
+</html>

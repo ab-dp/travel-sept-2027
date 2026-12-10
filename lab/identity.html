@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>גיליון הזהויות · שלב 3</title>
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0b0b0c">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- the sheet loads all six display fonts at once; the site will load each only inside its own world -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&family=Frank+Ruhl+Libre:wght@900&family=Karantina:wght@700&family=Fredoka:wght@600&family=Heebo:wght@800&family=Suez+One&family=Secular+One&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@700&family=Noto+Serif+JP:wght@700&text=%E4%B8%AD%E5%9B%BD%E6%97%85&display=swap">
+<link rel="stylesheet" href="../css/v2/live.css">
+<link rel="stylesheet" href="identity.css">
+</head>
+<body>
+<!-- rough ink edge for the two seals (China, Japan) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <filter id="ink"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="2.2"/></filter>
+</svg>
+
+<header class="top">
+  <small>ספטמבר 2027 · לאן טסים · שלב 3, נקודת אישור 1</small>
+  <h1>גיליון הזהויות</h1>
+  <p>ששת העולמות זה לצד זה, כמו שייראו באתר: תמונת עומק חיה, פלטה, גופן, פסקה אמיתית, כרטיס חוויה, חפץ החתימה וטבלת מחירים. בסוף הדף: הטקסטים המוצעים, לפני ואחרי, ורשימת התמונות החלשות עם חלופות.</p>
+  <nav aria-label="תוכן הגיליון"><ul class="idx">
+    <li><a href="#china">סין</a></li><li><a href="#korea">קוריאה</a></li><li><a href="#thai">תאילנד</a></li>
+    <li><a href="#japan">יפן</a></li><li><a href="#peru">ארגנטינה ופרו</a></li><li><a href="#taiwan">טייוואן</a></li>
+    <li><a href="#copy">הטקסטים</a></li><li><a href="#images">התמונות</a></li>
+  </ul></nav>
+</header>
+
+<main id="worlds"></main>
+
+<section class="ap" id="copy" aria-labelledby="copy-h">
+  <h2 id="copy-h">הטקסטים, לפני ואחרי</h2>
+  <p>התוכן לא משתנה. משתנים רק כותרות הפרקים, שמקבלות את הקול של כל מקום, והמשפטים שפנו אליך בגוף שני. האתר נקרא עכשיו גם על ידי חברים ומשפחה, ולכן הקול הוא שלכם כזוג, ברבים.</p>
+  <h3>כותרות הפרקים</h3>
+  <table class="cmp"><thead><tr><th>עולם</th><th>היום</th><th>מוצע</th></tr></thead><tbody id="heads"></tbody></table>
+  <h3>משפטים בגוף שני</h3>
+  <table class="cmp"><thead><tr><th>איפה</th><th>היום</th><th>מוצע</th></tr></thead><tbody id="voice"></tbody></table>
+</section>
+
+<section class="ap" id="images" aria-labelledby="img-h">
+  <h2 id="img-h">התמונות החלשות והחלופות</h2>
+  <p>עברתי על כל 70 התמונות. אלה שלא עומדות ברמה: צילום חובבני, תמונה כפולה, או תמונה שלא מראה את מה שהכרטיס מתאר. החלופות מוויקישיתוף, עם קישור למקור ולרישיון. עוד לא הורדתי אף אחת.</p>
+  <div class="imgs" id="imgs"></div>
+</section>
+
+<script src="../js/live.js"></script>
+<script src="weak-images.js"></script>
+<script src="identity.js"></script>
+</body>
+</html>

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>בדיקת גופנים · שלב 3</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500&family=Frank+Ruhl+Libre:wght@900&family=David+Libre:wght@700&family=Karantina:wght@700&family=Noto+Sans+Hebrew:wdth,wght@62.5,800&family=Fredoka:wght@600&family=Varela+Round&family=Heebo:wght@800&family=IBM+Plex+Sans+Hebrew:wght@700&family=Suez+One&family=Bona+Nova:wght@700&family=Secular+One&family=Amatic+SC:wght@700&display=swap">
+<style>
+  *{box-sizing:border-box}
+  body{margin:0; font:17px/1.6 Rubik, sans-serif; background:#111}
+  .w{display:grid; grid-template-columns:1fr 1fr; gap:0}
+  .c{padding:36px 40px 40px; background:var(--bg); color:var(--ink); border-bottom:1px solid rgba(128,128,128,.25)}
+  .c small{display:block; font-size:13px; opacity:.6; margin-bottom:10px; direction:ltr; text-align:right}
+  .c h2{margin:0; font-size:72px; line-height:1}
+  .c h3{margin:14px 0 12px; font-size:30px; line-height:1.15; color:var(--acc)}
+  .c p{margin:0; max-width:56ch; color:color-mix(in srgb, var(--ink) 84%, var(--bg))}
+  .c b{display:block; margin-top:16px; font-size:44px; line-height:1; font-weight:inherit; font-variant-numeric:tabular-nums}
+  .china{--bg:#140807; --ink:#f3e7d8; --acc:#d9442c}
+  .korea{--bg:#07081a; --ink:#eef0ff; --acc:#ff4d97}
+  .thai{--bg:#031417; --ink:#e6f6f2; --acc:#3cc9bb}
+  .japan{--bg:#f3efe6; --ink:#17161a; --acc:#c8102e}
+  .peru{--bg:#0b1215; --ink:#eaf1f3; --acc:#e8843f}
+  .taiwan{--bg:#07110c; --ink:#eaf5ec; --acc:#ffb347}
+</style>
+</head>
+<body>
+<main id="m"></main>
+<script>
+const W = [
+  ['china', 'סין', 'הרי אווטאר בערפל, עיר ניאון על צוקים', 'בג׳אנגג׳יאג׳ייה עמודי אבן של מאות מטרים מזדקרים מתוך הערפל, ועולים אליהם במעלית זכוכית וברכבל, בלי טרק אחד.', '$5,700–8,800',
+    ["'Frank Ruhl Libre'", 900], ["'David Libre'", 700]],
+  ['korea', 'דרום קוריאה', 'העיר הכי צעירה ברשימה', 'שכונות שלמות של בתי קפה ומעצבים, שווקים פתוחים עד מאוחר, ומסעדות ברביקיו מלאות בצעירים בשתיים בלילה.', '$7,500–11,000',
+    ["'Karantina'", 700], ["'Noto Sans Hebrew'", 800, 'font-stretch:62.5%']],
+  ['thai', 'תאילנד', 'ברי גג, מקדשים בצפון, ווילה מול איי הגיר', 'טיסה ישירה בשובר, אפס בירוקרטיה, יוקרה זולה במיוחד ובונוס של חוף טרופי אמיתי.', '$6,000–11,000',
+    ["'Fredoka'", 600], ["'Varela Round'", 400]],
+  ['japan', 'יפן', 'טוקיו בלילה, אגמים געשיים וקנאזאווה', 'השילוב של טוקיו העצומה, הטבע הפראי של הוקאידו עם אונסן אמיתי, וקנאזאווה השקטה והאלגנטית.', '$11,000–18,000',
+    ["'Heebo'", 800], ["'IBM Plex Sans Hebrew'", 700]],
+  ['peru', 'ארגנטינה ופרו', 'טנגו, מאצ׳ו פיצ׳ו ברכבת, ארוחת טעימות בלימה', 'אל על טסה לבואנוס איירס, ומשם טיסת המשך זולה פותחת את פרו ואת העמק הקדוש.', '$8,900–12,900',
+    ["'Suez One'", 400], ["'Bona Nova'", 700]],
+  ['taiwan', 'טייוואן', 'שווקי לילה ומעיינות חמים בתוך העיר', 'אחד מגני העדן של אוכל הרחוב בעולם, עם הרים ירוקים מעל העיר ומעיינות חמים במרחק נסיעה ברכבת התחתית.', '3–4 לילות',
+    ["'Secular One'", 400], ["'Amatic SC'", 700]],
+];
+const m = document.getElementById('m');
+for (const [id, he, sub, p, num, ...cands] of W) {
+  const row = document.createElement('div');
+  row.className = 'w';
+  row.innerHTML = cands.map(([f, wt, extra = '']) => {
+    const st = `font-family:${f}, sans-serif; font-weight:${wt}; ${extra}`;
+    return `<div class="c ${id}"><small>${f.replace(/'/g, '')} ${wt}</small><h2 style="${st}">${he}</h2><h3 style="${st}">${sub}</h3><p>${p}</p><b style="${st}" dir="ltr">${num}</b></div>`;
+  }).join('');
+  m.append(row);
+}
+</script>
+</body>
+</html>
