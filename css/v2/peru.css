@@ -1,0 +1,175 @@
+/* =========================================================
+   v2 · Argentina and Peru, "the climb" (phase 5), on China's kit (css/v2/china.css).
+   Night-blue mountain air, one warm orange (the Andes at sunrise), a glacier blue as the quiet second colour.
+   Suez One for headings, Rubik for text.
+   Atmosphere: clouds passing far behind the ridges (data/destinations.json live: atmo "cloud").
+   Entry: the camera comes down through a bank of cloud onto the mountains.
+   Signature object: the altimeter at the side of the screen (js/v2/peru.js), climbing with the scroll.
+   Experiences: stacked by altitude, lowest first, each with its height in the margin (tools/v2/peru.mjs).
+   ========================================================= */
+.v2 .world[data-world="peru"]{
+  --bg:#0b1215; --ink:#eaf1f3; --acc:#e8843f; --sec:#9cc9e3;
+  --muted:color-mix(in srgb, var(--ink) 70%, var(--bg)); --line:color-mix(in srgb, var(--sec) 22%, transparent);
+  --paper:color-mix(in srgb, var(--ink) 4%, transparent); --paper2:color-mix(in srgb, var(--ink) 7%, transparent);
+  --gold:var(--sec); --acc2:var(--sec); --navy:var(--sec);
+  --scrim:86%; --scrim-side:62%; --amb-tint:color-mix(in srgb, var(--sec) 5%, transparent)}
+.v2 .world[data-world="peru"] ::selection{background:var(--acc); color:var(--bg)}
+.v2 body[data-world="peru"]{--hud-bg:rgba(11,18,21,.94)}
+.v2 body[data-world="peru"] .d-prog{background:#e8843f; box-shadow:none}
+
+/* ---------- opening ---------- */
+.v2 .world[data-world="peru"] .w-rank{font-weight:500; color:var(--ink)}
+.v2 .world[data-world="peru"] .w-title{letter-spacing:0; line-height:1; font-size:clamp(72px,10.5vw,170px); text-wrap:balance}
+.v2 .world[data-world="peru"] .w-quick div{background:color-mix(in srgb, var(--bg) 55%, transparent); border:1px solid var(--line); border-radius:4px}
+.v2 .world[data-world="peru"] .w-quick b{font-family:var(--display); font-weight:400}
+
+/* the entry: a bank of cloud the camera comes down through, thinning out as the world opens (no blur filter: soft gradients) */
+.v2 .world[data-world="peru"] .w-motif{z-index:1; opacity:0; mix-blend-mode:normal; animation:none; background:
+  radial-gradient(60% 45% at 20% 30%, rgba(244,242,238,.95), rgba(244,242,238,0) 70%),
+  radial-gradient(55% 40% at 78% 22%, rgba(244,242,238,.9), rgba(244,242,238,0) 70%),
+  radial-gradient(70% 50% at 55% 62%, rgba(236,238,240,.92), rgba(236,238,240,0) 72%),
+  radial-gradient(50% 40% at 12% 80%, rgba(230,234,238,.85), rgba(230,234,238,0) 70%),
+  radial-gradient(60% 45% at 90% 78%, rgba(230,234,238,.85), rgba(230,234,238,0) 70%),
+  rgba(220,226,232,.55)}
+.v2 .world[data-world="peru"].enter .w-motif{animation:v2cloud .6s cubic-bezier(.23,1,.32,1) both}
+@keyframes v2cloud{
+  0%{opacity:.7; transform:scale(1) translateY(0)}
+  100%{opacity:0; transform:scale(1.35) translateY(-8%)}}
+
+/* ---------- chapter headings ---------- */
+.v2 .world[data-world="peru"] .w-body h3.sec{font-size:clamp(32px,4.2vw,58px); line-height:1.12; letter-spacing:0; max-width:19ch; text-wrap:balance}
+.v2 .world[data-world="peru"] .w-body h3.sec::after{width:56px; height:2px; border-radius:0; margin-top:22px; background:var(--acc); box-shadow:none; transform-origin:right; transform:scaleX(0);
+  transition:transform .5s var(--ease-out) .1s}
+.v2 .world[data-world="peru"] .w-body h3.sec.in::after{transform:none}
+
+/* ---------- why it's on the list + the facts ---------- */
+.v2 .world[data-world="peru"] .facts-card{background:transparent; box-shadow:none; border-radius:0; padding:4px 0 0; border-top:1px solid var(--sec)}
+.v2 .world[data-world="peru"] .facts-card h4{font:500 14px/1 var(--sans); color:var(--sec); margin:14px 0 6px}
+.v2 .world[data-world="peru"] .facts-card dl{gap:0}
+.v2 .world[data-world="peru"] .facts-card dl > div{padding:12px 0; border-bottom:1px solid var(--line)}
+.v2 .world[data-world="peru"] .facts-card dt{font-weight:500; color:var(--muted)}
+.v2 .world[data-world="peru"] .facts-card .big{font-family:var(--display); font-weight:400; font-size:26px; color:var(--ink)}
+
+/* ---------- seven places, stacked by altitude: the height in the margin, a rail that climbs through them ---------- */
+.v2 .world[data-world="peru"] .xp{display:flex; flex-direction:column; gap:0; margin-top:40px}
+.v2 .world[data-world="peru"] .xp .xcard,
+.v2 .world[data-world="peru"] .xp .xcard:nth-child(n){display:grid; grid-template-columns:148px minmax(0,1.2fr) minmax(0,1fr); align-items:center; column-gap:clamp(24px,3vw,44px);
+  background:transparent; border:0; border-radius:0; box-shadow:none; overflow:visible}
+.v2 .world[data-world="peru"] .xp .xcard:hover{transform:none}
+.v2 .world[data-world="peru"] .xp .xcard::after{content:none}
+.v2 .world[data-world="peru"] .w-body .xcard.is-active{box-shadow:none}
+/* the height: one large number in the world's face, on a rail that runs through the whole stack */
+.v2 .world[data-world="peru"] .x-alt{align-self:stretch; margin:0; padding:22px 0; padding-inline-end:22px; border-inline-end:1px solid var(--line);
+  display:flex; flex-direction:column; justify-content:center; gap:4px; position:relative}
+.v2 .world[data-world="peru"] .x-alt::after{content:""; position:absolute; inset-inline-end:-5px; top:50%; width:9px; height:9px; margin-top:-4.5px; border-radius:50%;
+  background:var(--bg); box-shadow:inset 0 0 0 1.5px var(--acc)}
+.v2 .world[data-world="peru"] .x-alt b{font-family:var(--display); font-weight:400; font-size:clamp(30px,2.8vw,40px); line-height:1; color:var(--acc);
+  font-variant-numeric:tabular-nums; white-space:nowrap}
+.v2 .world[data-world="peru"] .x-alt b small{font:500 .5em/1 var(--sans); color:var(--muted); margin-inline-end:2px}
+.v2 .world[data-world="peru"] .x-alt span{font-size:13px; color:var(--muted)}
+.v2 .world[data-world="peru"] .x-img,
+.v2 .world[data-world="peru"] .xp .xcard:nth-child(-n+2) .x-img{aspect-ratio:16 / 10; border-radius:4px; margin:22px 0}
+.v2 .world[data-world="peru"] .x-img img{transition:transform .6s var(--ease-out)}
+@media (hover: hover) and (pointer: fine){ .v2 .world[data-world="peru"] .xcard:hover .x-img img{transform:scale(1.03)} }
+.v2 .world[data-world="peru"] .x-body{padding:22px 0; gap:8px}
+.v2 .world[data-world="peru"] .xp .where{font:500 13px/1.2 var(--sans); letter-spacing:0; color:var(--sec)}
+.v2 .world[data-world="peru"] .xp h4{font-family:var(--display); font-weight:400; font-size:clamp(23px,2vw,28px); line-height:1.2}
+.v2 .world[data-world="peru"] .xp p{font-size:15.5px; line-height:1.6; color:var(--muted)}
+.v2 .world[data-world="peru"] .xp a.ph{border:0; border-radius:0; padding:6px 0; color:var(--ink); font-weight:500; font-size:14px; align-self:flex-start;
+  text-decoration:underline; text-decoration-color:color-mix(in srgb, var(--acc) 60%, transparent); text-underline-offset:5px}
+.v2 .world[data-world="peru"] .xp a.ph:hover{background:none; color:var(--acc)}
+
+/* ---------- the altimeter: fixed at the screen's left edge on wide screens while the altitude stack is on screen; it reads
+   the height of the experience in the middle of the screen (js/v2/peru.js). The text column makes room for it. ---------- */
+.v2 .alti{display:none}
+@media (min-width:1360px){
+  .v2 .world[data-world="peru"] .w-body > .wrap{padding-inline-end:calc(var(--gutter) + 72px)}
+  .v2 .world[data-world="peru"] .alti{display:grid; gap:14px; position:fixed; z-index:5; left:20px; top:50%; transform:translateY(-40%);
+    width:136px; pointer-events:none; color:var(--ink); opacity:0; transition:opacity .4s ease}
+  .v2 .world[data-world="peru"] .alti.on{opacity:1}
+  .v2 .world[data-world="peru"] .alti-now{margin:0; display:flex; align-items:baseline; gap:6px; font:400 34px/1 var(--display); color:var(--acc); font-variant-numeric:tabular-nums}
+  .v2 .world[data-world="peru"] .alti-now span{direction:ltr; unicode-bidi:isolate; min-width:3.6ch; text-align:end}
+  .v2 .world[data-world="peru"] .alti-now small{font:500 14px/1 var(--sans); color:var(--muted)}
+  .v2 .world[data-world="peru"] .alti-scale{display:grid; grid-template-columns:auto 1fr; gap:0 14px}
+  .v2 .world[data-world="peru"] .alti-rail{position:relative; width:2px; height:220px; background:var(--line)}
+  .v2 .world[data-world="peru"] .alti-fill{position:absolute; inset-inline:0; bottom:0; height:100%; background:var(--acc); transform-origin:bottom; transform:scaleY(var(--p, 0))}
+  .v2 .world[data-world="peru"] .alti-dot{position:absolute; left:-5px; bottom:-6px; width:12px; height:12px; border-radius:50%; background:var(--acc);
+    box-shadow:0 0 0 4px var(--bg); transform:translateY(calc(var(--p, 0) * -220px))}
+  .v2 .world[data-world="peru"] .alti ol{position:relative; list-style:none; margin:0; padding:0; height:220px; font-size:12.5px}
+  .v2 .world[data-world="peru"] .alti li{position:absolute; inset-inline-start:0; bottom:calc(var(--i) * 25%); transform:translateY(50%); white-space:nowrap; line-height:1.2; color:var(--muted); transition:color .18s}
+  .v2 .world[data-world="peru"] .alti li b{font-weight:500; font-variant-numeric:tabular-nums; color:var(--ink)}
+  .v2 .world[data-world="peru"] .alti li.here, .v2 .world[data-world="peru"] .alti li.here b{color:var(--acc)}
+}
+
+/* ---------- the route ---------- */
+.v2 .world[data-world="peru"] .trip{background:transparent; box-shadow:none; border-radius:0; padding:0}
+.v2 .world[data-world="peru"] .nights div{border-radius:2px; background:color-mix(in srgb, var(--acc) 82%, var(--bg)); color:#140b05; font-weight:500}
+.v2 .world[data-world="peru"] .nights div:nth-child(2n){background:color-mix(in srgb, var(--sec) 55%, var(--bg)); color:var(--ink); opacity:1}
+.v2 .world[data-world="peru"] .stops li{border-bottom:1px solid var(--line); padding:18px 0; grid-template-columns:64px 1fr}
+.v2 .world[data-world="peru"] .stops .n{font-family:var(--display); font-weight:400; font-size:34px; color:var(--ink); border:0; border-radius:0; transform:none; background:none; box-shadow:none; height:auto; width:100% !important; margin:0}
+.v2 .world[data-world="peru"] .stops .n *{font-size:12px; font-family:var(--sans); font-weight:500; color:var(--muted) !important; margin-top:6px}
+.v2 .world[data-world="peru"] .stops li, .v2 .world[data-world="peru"] .stops li:hover{border-radius:0; background:none}
+.v2 .world[data-world="peru"] .stops li:hover .n, .v2 .world[data-world="peru"] .w-body .stops li.is-active .n{background:none; color:var(--acc)}
+.v2 .world[data-world="peru"] .stops h4{font-family:var(--display); font-weight:400; font-size:22px}
+.v2 .world[data-world="peru"] .stops li::after, .v2 .world[data-world="peru"] .stops li::before{content:none}
+.v2 .world[data-world="peru"] .route-map{border-radius:4px; border-color:var(--line); background:color-mix(in srgb, var(--bg) 80%, #000)}
+
+/* ---------- prices and "what it's like" ---------- */
+.v2 .world[data-world="peru"] .card{background:var(--paper); box-shadow:none; border:1px solid var(--line); border-radius:4px; padding:22px 24px}
+.v2 .world[data-world="peru"] .card::before, .v2 .world[data-world="peru"] .card::after{content:none}
+.v2 .world[data-world="peru"] .card h4{font-family:var(--display); font-weight:400; font-size:24px; margin:0 0 12px}
+.v2 .world[data-world="peru"] .prices{border-collapse:collapse; font-size:16px}
+.v2 .world[data-world="peru"] .prices td{padding:11px 0; border-bottom:1px solid var(--line); vertical-align:baseline}
+.v2 .world[data-world="peru"] .prices tr:last-child td{border-bottom:0}
+.v2 .world[data-world="peru"] .prices td:last-child{padding-inline-start:16px; font-weight:500; font-variant-numeric:tabular-nums}
+.v2 .world[data-world="peru"] .vibe{gap:0}
+.v2 .world[data-world="peru"] .vibe > div{grid-template-columns:120px 1fr 34px; gap:16px; padding:10px 0; border-bottom:1px solid var(--line)}
+.v2 .world[data-world="peru"] .vibe > div:last-child{border-bottom:0}
+.v2 .world[data-world="peru"] .vibe .m{height:2px; border-radius:0; background:var(--line)}
+.v2 .world[data-world="peru"] .vibe .m i{border-radius:0; background:var(--acc)}
+.v2 .world[data-world="peru"] .vibe b{font-family:var(--display); font-weight:400; font-size:20px; color:var(--ink); font-variant-numeric:tabular-nums}
+.v2 .world[data-world="peru"] .card .note{color:var(--muted)}
+
+/* ---------- the bill for two: one large number in the world's face ---------- */
+.v2 .world[data-world="peru"] .cost td.amt{font-weight:500; padding-right:16px; white-space:nowrap} /* the amount cell runs left to right: the gap goes on its right, next to the label */
+.v2 .world[data-world="peru"] .cost tr.tot td{border-top:1px solid var(--acc); border-bottom:0; padding-top:20px; color:var(--ink);
+  font-family:var(--display); font-weight:400; font-size:clamp(30px,3.4vw,46px); line-height:1; vertical-align:middle}
+.v2 .world[data-world="peru"] .cost tr.tot td:first-child{font-size:clamp(22px,2.2vw,28px)}
+
+/* ---------- the challenge: a margin rule, no warning box ---------- */
+.v2 .world[data-world="peru"] .callout{background:transparent; border:0; border-radius:0; border-inline-start:2px solid var(--acc); padding:4px 0; padding-inline-start:22px; margin-top:34px}
+.v2 .world[data-world="peru"] .callout.ok{border-color:var(--sec)}
+.v2 .world[data-world="peru"] .callout h4{font-family:var(--display); font-weight:400; font-size:24px; color:var(--ink); margin-bottom:8px}
+.v2 .world[data-world="peru"] .callout p{color:color-mix(in srgb, var(--ink) 86%, transparent)}
+
+/* ---------- next world ---------- */
+.v2 .world[data-world="peru"] .w-next small{font:500 14px/1 var(--sans); letter-spacing:0}
+
+@media (max-width:1000px){
+  .v2 .world[data-world="peru"] .xp .xcard, .v2 .world[data-world="peru"] .xp .xcard:nth-child(n){grid-template-columns:112px minmax(0,1fr)}
+  .v2 .world[data-world="peru"] .x-alt{grid-row:1 / span 2}
+  .v2 .world[data-world="peru"] .x-img, .v2 .world[data-world="peru"] .xp .xcard:nth-child(-n+2) .x-img{margin:22px 0 0}
+  .v2 .world[data-world="peru"] .x-body{padding:16px 0 26px}
+}
+/* phones: the height sits above each photo, on a rail at the side */
+@media (max-width:760px){
+  .v2 .world[data-world="peru"] .xp .xcard, .v2 .world[data-world="peru"] .xp .xcard:nth-child(n){grid-template-columns:minmax(0,1fr);
+    border-inline-start:1px solid var(--line); padding-inline-start:18px}
+  .v2 .world[data-world="peru"] .x-alt{grid-row:auto; flex-direction:row; justify-content:flex-start; align-items:baseline; gap:8px; border:0; padding:26px 0 0}
+  .v2 .world[data-world="peru"] .x-alt::after{inset-inline-end:auto; inset-inline-start:-23.5px; top:auto; bottom:9px}
+  .v2 .world[data-world="peru"] .x-alt b{font-size:30px}
+  .v2 .world[data-world="peru"] .x-img, .v2 .world[data-world="peru"] .xp .xcard:nth-child(-n+2) .x-img{margin:12px 0 0}
+  .v2 .world[data-world="peru"] .x-body{padding:14px 0 4px}
+  .v2 .world[data-world="peru"] .stops li{grid-template-columns:52px 1fr}
+  .v2 .world[data-world="peru"] .stops .n{font-size:28px}
+  .v2 .world[data-world="peru"] .card{padding:18px}
+  .v2 .world[data-world="peru"] .vibe > div{grid-template-columns:96px 1fr 28px; gap:12px}
+  .v2 .world[data-world="peru"] .cost tr.tot td{font-size:26px}
+  .v2 .world[data-world="peru"] .cost tr.tot td:first-child{font-size:20px}
+  .v2 .world[data-world="peru"] .w-next{margin-bottom:28px}
+}
+@media (prefers-reduced-motion: reduce){
+  .v2 .world[data-world="peru"].enter .w-motif{animation:none}
+  .v2 .world[data-world="peru"] .w-body h3.sec::after{transform:none !important; transition:none}
+  .v2 .world[data-world="peru"] .alti, .v2 .world[data-world="peru"] .alti li{transition:none}
+}
