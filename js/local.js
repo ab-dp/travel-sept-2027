@@ -1,6 +1,6 @@
-/* The world in its own time: the hour there now and the gap from Israel, the night photo when it is night
-   there, five words read aloud by the browser, and the world's share link (s/<id>.html, made by tools/build.mjs).
-   Loads before js/v2.js, so a world that opens straight from a link already has its night photo when the depth attaches.
+/* The world in its own time: the hour there now and the gap from Israel, five words read aloud by the browser,
+   and the world's share link (s/<id>.html, made by tools/build.mjs). The opening photo stays the day photo with its
+   depth at any hour (phase 7: the night swap was dropped; the night photos live in the day/night windows).
    Depends on window.__DEST (each world's "clock") and window.__nav (js/site.js). */
 (function () {
   'use strict';
@@ -49,33 +49,7 @@
   document.addEventListener('world:opening', function (e) { run(e.detail.id); });
   document.addEventListener('world:closed', function () { if (!nav.current()) clearInterval(tick); });
 
-  /* ---------- night there: the world opens on its night photo ---------- */
-  function isNight(id) {
-    var d = nav.dest[id];
-    if (!d || !d.clock) return false;
-    var h = hourIn(d.clock[d.clock.length - 1].tz, new Date());
-    return h >= 19 || h < 6;
-  }
-  // swaps once per visit to the page; the template (tools/build.mjs) carries the night photo and its depth map
-  function night(w) {
-    var t = w.querySelector('template.w-night'), media = w.querySelector('.w-hero-media');
-    if (!t || !media || !isNight(w.dataset.world)) return;
-    var pic = media.querySelector('picture') || media.querySelector('img');
-    var fresh = t.content.cloneNode(true);
-    var img = fresh.querySelector('img');
-    if (pic.querySelector && pic.querySelector('img') && pic.querySelector('img').loading === 'eager') img.loading = 'eager';
-    pic.replaceWith(fresh);
-    media.setAttribute('data-depth', t.getAttribute('data-depth'));
-    media.dataset.night = '1';
-    t.remove();
-  }
-  document.querySelectorAll('.world').forEach(night);
-  // a page left open into the evening: a world that has not been opened yet still checks again
-  document.addEventListener('world:opening', function (e) {
-    var w = document.getElementById('w-' + e.detail.id);
-    if (w && !w.__seen) { w.__seen = true; night(w); }
-  });
-  if (nav.current()) { var cw = document.getElementById('w-' + nav.current()); cw.__seen = true; run(nav.current()); }
+  if (nav.current()) run(nav.current());
 
   /* ---------- five words, read aloud ---------- */
   var synth = window.speechSynthesis;

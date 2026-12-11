@@ -151,13 +151,6 @@ function marks(t, group) {
     .replace(/<span class="tag est">([^<]*)<\/span>/g, '<small class="est">$1</small>');
 }
 
-// v2: when it is night there now, the world opens on its night photo (js/local.js swaps it in before the world opens).
-// Only for a world whose opening photo is a day photo and that has a night photo with its own depth map.
-function nightTpl(w, heroKey) {
-  const nk = `${w.id}-night`;
-  if (v2key(heroKey) === nk || !manifest[nk] || !depthOf(nk)) return '';
-  return `<template class="w-night" data-depth="${depthOf(nk)}">${pic(nk, { cls: 'on', sizes: coverSizes(nk) })}</template>`;
-}
 // v2: five words for the road, with how to say them; the play button shows only when the browser has a voice in that language
 function phrases(w) {
   const p = w.phrases;
@@ -231,7 +224,7 @@ function buildWorld(w, wi) {
           <div><small>ציון התאמה</small><b>${w.score}</b></div>
           <div class="w-clock" hidden><small>השעה שם עכשיו</small><b></b><span></span></div>
         </div>
-      </div>${nightTpl(w, heroKeys[0])}
+      </div>
       <div class="w-cue" aria-hidden="true"><span></span>גללו לעולם</div>
     </header>`;
   s = s.replace(/<figure class="banner"[\s\S]*?<\/figure>/, '');
