@@ -200,6 +200,8 @@
   /* =========================================================
      3. PRESENTATION TOUR: auto-plays every world like a trailer. Any input stops it
      ========================================================= */
+  // v2.html has its own presentation mode with controls (js/show.js)
+  if (V2) return;
   var hud = document.querySelector('.hud-top');
   var btn = document.createElement('button');
   btn.type = 'button'; btn.className = 'tour-btn';
