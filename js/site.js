@@ -197,7 +197,7 @@
       w.focus({ preventScroll: true });
       busy = false;
       document.dispatchEvent(new CustomEvent('world:opened', { detail: { id: id, from: prev ? prev.dataset.world : null } }));
-      // the dock, arrows and swipe have no hover: fetch the neighbours' opening photos now
+      // the dock and arrows have no hover on touch: fetch the neighbours' opening photos now
       var i = ids.indexOf(id);
       warm(ids[(i + 1) % ids.length], false); warm(ids[(i - 1 + ids.length) % ids.length], false);
     };
@@ -340,18 +340,7 @@
     step(e.key === 'ArrowLeft' ? 1 : -1); // RTL: left = forward
   });
 
-  // horizontal swipe between worlds on touch screens; a swipe inside a sideways-scrolling table scrolls the table
-  var sx = 0, sy = 0, st = 0, swipeOk = false;
-  document.addEventListener('touchstart', function (e) {
-    if (!current || e.touches.length > 1) { swipeOk = false; return; }
-    sx = e.touches[0].clientX; sy = e.touches[0].clientY; st = Date.now();
-    swipeOk = !inSideScroller(e.target);
-  }, { passive: true });
-  document.addEventListener('touchend', function (e) {
-    if (!current || !swipeOk) return;
-    var dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
-    if (Math.abs(dx) > 70 && Math.abs(dx) > Math.abs(dy) * 1.8 && Date.now() - st < 600) step(dx > 0 ? 1 : -1);
-  }, { passive: true });
+  // no swipe between worlds: a slightly sideways scroll on a phone threw the reader into another world; the dock and its arrows move between them
 
   /* ---------- versus ---------- */
   (function versus() {
