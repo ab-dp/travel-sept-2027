@@ -1,7 +1,7 @@
 /* =========================================================
    v2 features (phase 6): the decision board, the budget calculator, the local clock, five words for the road,
    the share button and the presentation bar. Shared by all worlds; each uses the world's own --acc, --ink and --line.
-   Bundled into css/bundle-v2.css by tools/build.mjs.
+   Bundled into css/bundle.css by tools/build.mjs.
    ========================================================= */
 
 /* ---------- one slider, used by the board and the calculator: a thin line, filled up to the thumb ---------- */

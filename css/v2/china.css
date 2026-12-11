@@ -134,3 +134,6 @@
   /* the old rule tilts the heading mark; the hairline stays straight and simply shows */
   .v2 .world[data-world="china"] .w-body h3.sec::after{transform:none !important; transition:none}
 }
+
+/* the name over the misty pillars: a brighter veil, so the letters read as light stone with the view showing through */
+.v2 .world[data-world="china"] .w-title-fill{background-image:linear-gradient(rgba(255,250,240,.66),rgba(255,250,240,.56)), var(--fill)}

@@ -405,13 +405,12 @@ th,td{border-bottom-color:var(--line)}
 @keyframes cue{0%{transform:scaleY(0); transform-origin:top}50%{transform:scaleY(1); transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0); transform-origin:bottom}}
 
 /* hero entrance (class added by JS on world open) */
-.world.enter .w-title{animation:titleIn .8s var(--ease-out) both .1s}
+.world.enter .w-title{animation:titleIn .8s var(--ease-out) backwards .1s}
 .world.font-wait .w-title{animation-play-state:paused}
 .world.enter .w-tag, .world.enter .w-quick, .world.enter .w-rank{animation:fadeUp .6s var(--ease-out) both .25s}
 
 @keyframes titleIn{from{clip-path:inset(0 0 100% 0); transform:translateY(.35em)}to{clip-path:inset(-10% 0 -10% 0); transform:none}}
 @keyframes fadeUp{from{opacity:0; transform:translateY(18px)}to{opacity:1; transform:none}}
-@keyframes nativeIn{from{opacity:0; transform:translateX(-6%)}to{opacity:.8; transform:none}}
 
 /* body */
 .w-body{position:relative; padding-bottom:40px}
@@ -523,7 +522,6 @@ th,td{border-bottom-color:var(--line)}
 .world[data-world="korea"] .w-motif{background:repeating-linear-gradient(to bottom, rgba(57,230,255,.06) 0 1px, transparent 1px 4px); mix-blend-mode:screen; animation:scan 6s linear infinite}
 @keyframes scan{to{background-position:0 120px}}
 
-@keyframes neon{0%,92%,100%{opacity:.85}93%{opacity:.35}95%{opacity:.85}96%{opacity:.5}}
 .world[data-world="korea"] .xcard:hover{box-shadow:0 0 0 1px var(--acc2), 0 0 40px -10px var(--acc2)}
 
 /* Thailand: lagoon turquoise, sun gold, water caustics */
@@ -707,7 +705,7 @@ body[data-world="japan"] .toggle button[aria-pressed="true"]{background:#17161a;
 @keyframes tubeOn{0%{opacity:0}10%{opacity:1}14%{opacity:.2}22%{opacity:1}30%{opacity:.4}36%,100%{opacity:1}}
 .world[data-world="korea"] .stops .n{box-shadow:0 0 12px color-mix(in srgb,var(--acc) 60%, transparent)}
 
-/* Thailand: a moving wave line, warm sun under the cursor, ripple on tap */
+/* Thailand: a moving wave line and a warm tint on hover */
 .world[data-world="thai"] .xcard{--glow:rgba(255,207,74,.16)}
 .world[data-world="thai"] h3.sec::after{height:10px; width:160px; background:none;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='10'%3E%3Cpath d='M0 5 Q10 0 20 5 T40 5' fill='none' stroke='%2322e0cf' stroke-width='2'/%3E%3C/svg%3E"); background-size:40px 10px}
@@ -745,7 +743,6 @@ body[data-world="japan"] .toggle button[aria-pressed="true"]{background:#17161a;
   .s-name{font-size:18px; white-space:normal}
 }
 @media (max-width:760px){
-
   .slice:not(:first-child) .s-meta, .slice:not(:first-child) .s-code, .slice:not(:first-child) .s-enter{display:none}
   .slice:not(:first-child) .s-info{padding:16px 18px}
   .slice:not(:first-child) .s-rank{top:auto; bottom:16px; left:16px; right:auto}
@@ -777,7 +774,6 @@ body[data-world="japan"] .toggle button[aria-pressed="true"]{background:#17161a;
 .route-map{position:relative; margin:4px 0 22px; border-radius:18px; overflow:hidden; border:1px solid var(--line); background:radial-gradient(120% 90% at 50% 40%, color-mix(in srgb,var(--acc) 9%, transparent), transparent 70%), color-mix(in srgb,var(--bg) 70%, #000)}
 .route-map svg{display:block; width:100%; height:auto}
 .rm-grid line{stroke:color-mix(in srgb,var(--ink) 7%, transparent); stroke-width:1}
-.rm-ticks text{font:500 11px var(--mono); fill:var(--muted); letter-spacing:.08em}
 .rm-ghost{fill:none; stroke:color-mix(in srgb,var(--ink) 18%, transparent); stroke-width:1.5; stroke-dasharray:3 7}
 .rm-path{fill:none; stroke:var(--acc); stroke-width:3; stroke-linecap:round; filter:drop-shadow(0 0 6px color-mix(in srgb,var(--acc) 70%, transparent))}
 .rm-plane{fill:var(--ink); transition:opacity .3s}
@@ -791,7 +787,7 @@ body[data-world="japan"] .toggle button[aria-pressed="true"]{background:#17161a;
 .rm-stop.on text{opacity:1; transform:none}
 .rm-stop.dup .rm-halo{display:none}
 .world[data-world="japan"] .route-map{background:#fff}
-@media (max-width:760px){ .rm-name{font-size:34px} .rm-nights{font-size:24px} .rm-ticks text{font-size:18px} }
+@media (max-width:760px){ .rm-name{font-size:34px} .rm-nights{font-size:24px} }
 
 /* 5. presentation tour */
 .tour-btn{display:flex; align-items:center; gap:8px; font:500 14px var(--sans); color:var(--ink); background:rgba(5,7,11,.72); border:1px solid var(--line); border-radius:999px; padding:0 16px; min-height:44px; cursor:pointer; transition:background .25s, transform .2s}
@@ -802,17 +798,8 @@ body[data-world="japan"] .toggle button[aria-pressed="true"]{background:#17161a;
 body[data-view="world"] .tour-btn{margin-inline-start:auto}
 body[data-world="japan"] .tour-btn{background:rgba(242,238,230,.8); color:#17161a; border-color:rgba(0,0,0,.12)}
 
-.tp-dot{width:8px; height:8px; border-radius:50%; background:#ff4b4b; animation:pulse 1.6s infinite}
-.tp-bar{width:70px; height:3px; border-radius:3px; background:rgba(255,255,255,.18); overflow:hidden}
-.tp-bar i{display:block; height:100%; background:#fff; transform-origin:right; transform:scaleX(0)}
-
 @media (max-width:760px){ .tour-btn span{display:none} .tour-btn{padding:0 12px} }
 .route-map text{direction:ltr; unicode-bidi:plaintext}
-/* presentation film: letterbox, chapter card, quiet chrome */
-
-@keyframes lbIn{from{transform:scaleY(0)} to{transform:scaleY(1)}}
-
-@keyframes tcIn{0%{opacity:0; transform:translateY(16px)} 15%,70%{opacity:1; transform:none} 100%{opacity:0; transform:translateY(-8px)}}
 
 @media (max-width:760px){ .world{scrollbar-width:none} .world::-webkit-scrollbar{display:none} }
 /* comfortable touch targets */
@@ -887,7 +874,7 @@ picture{display:contents}
 .gate.previewing .slice{--grow:1; animation:none}
 .gate.previewing .deck:hover .slice, .gate.previewing .deck:focus-within .slice{--grow:1}
 .gate.previewing .deck .slice:hover, .gate.previewing .deck .slice:focus-visible{--grow:1.35}
- .gate.previewing .slice .s-meta, .gate.previewing .slice .s-enter, .gate.previewing .slice .s-code{display:none}
+.gate.previewing .slice .s-meta, .gate.previewing .slice .s-enter, .gate.previewing .slice .s-code{display:none}
 .gate.previewing .slice .s-info{padding:12px 14px}
 .gate.previewing .slice .s-name{font-size:16px}
 .gate.previewing .slice .s-rank{top:10px; inset-inline-end:10px; font-size:11px; padding:4px 7px}
@@ -959,9 +946,6 @@ picture{display:contents}
 .bs-frame figcaption{position:absolute; z-index:1; inset-inline:24px; bottom:22px; display:flex; align-items:baseline; gap:16px; color:#fff}
 .bs-frame figcaption b{font:600 clamp(54px,6vw,96px)/.9 var(--mono); color:var(--acc); letter-spacing:-.04em}
 .bs-frame figcaption span{font-size:clamp(26px,2.6vw,40px); font-weight:900; letter-spacing:-.02em}
-.bs-flap{position:absolute; z-index:2; top:18px; inset-inline-start:18px}
-.bs-flap span{display:inline-flex; align-items:center; gap:8px; font:600 11px/1 var(--mono); letter-spacing:.2em; padding:9px 12px; border-radius:999px; background:rgba(5,7,11,.78); color:#fff}
-.bs-flap span::before{content:""; width:7px; height:7px; border-radius:50%; background:var(--good); box-shadow:0 0 10px var(--good)}
 
 .board-head, #rank .pass{display:grid; grid-template-columns:64px minmax(0,1fr) 128px 132px 92px; column-gap:16px}
 .board-head{padding:0 12px 12px; border-bottom:1px solid var(--line); font:500 11px/1 var(--mono); letter-spacing:.16em; color:var(--muted)}
@@ -1238,7 +1222,6 @@ body[data-world="taiwan"] .d-prog{background:#ffb347}
    ========================================================= */
 @media (max-width:1000px){
   .w-body .mag{column-count:1}
-
 }
 @media (max-width:760px){
   .world{--scrim:84%; --scrim-side:84%}
@@ -1249,7 +1232,6 @@ body[data-world="taiwan"] .d-prog{background:#ffb347}
 
   .dn-tags span{font-size:10.5px; padding:6px 9px}
   .dn-edge{width:50px}
-
 }
 @media (prefers-reduced-motion: reduce){
   .amb img, .amb img.on{animation:none; transition:opacity .01s; transform:none}
@@ -1281,7 +1263,7 @@ body[data-world="taiwan"] .d-prog{background:#ffb347}
 /* =========================================================
    v2 base (plan v3): the shared layer of the redesign, over css/bundle.css.
    Rubik for all running text, one display face per world, no mono costume labels, no glass, no glow.
-   Each world's kit sits in its own file (css/v2/china.css ...). Bundled into css/bundle-v2.css by tools/build.mjs.
+   Each world's kit sits in its own file (css/v2/china.css ...). Bundled into css/bundle.css by tools/build.mjs.
    ========================================================= */
 
 /* every "mono" label of the current page becomes Rubik; numbers stay tabular */
@@ -1447,7 +1429,7 @@ body[data-world="taiwan"] .d-prog{background:#ffb347}
 
 /* ---------- home: the last costume labels, and the month calendar ---------- */
 /* the ranking's photo needs no "now boarding" tag: its own number and name say which row it shows */
-.v2 .bs-flap{display:none}
+
 .v2 .bs-frame{transition-duration:.55s}
 /* the add-on tag stays on one line and quiet: a hairline, not a green pill */
 .v2 .addon{white-space:nowrap; color:var(--muted); background:none; border:1px solid var(--line); padding:3px 10px; font-weight:500}
@@ -1498,6 +1480,19 @@ body[data-world="taiwan"] .d-prog{background:#ffb347}
    jumping on every scroll frame (CLS) and the opening photo's drift resolved its scroll timeline to the wrong box */
 .v2 .w-hero, .v2 .w-window, .v2 .dn-day, .v2 .w-dn .dn-night{overflow:clip}
 
+/* two time zones (Argentina and Peru) on a phone: the label and the gap share the first line, both clocks the second */
+@media (max-width:760px){
+  .v2 .w-quick .w-clock.two small{grid-column:1; grid-row:1}
+  .v2 .w-quick .w-clock.two span{grid-column:2; grid-row:1; text-align:end}
+  .v2 .w-quick .w-clock.two b{grid-column:1 / -1; grid-row:2; white-space:nowrap; text-align:start; align-self:auto}
+}
+
+/* tablets and small laptops: the info strip is a single row, so a long clock (two time zones) wraps instead of spilling */
+@media (min-width:761px) and (max-width:1100px){ .v2 .w-quick .w-clock b{white-space:normal} }
+
+/* Taiwan's row in the ranking (phones and tablets): the add-on label takes the empty cell beside its cost, not the text */
+@media (max-width:900px){ .v2 #rank .pass .addon{grid-row:4; grid-column:2; align-self:end; justify-self:start; margin-top:10px} }
+
 /* =========================================================
    v2 · focal points: where a photo is cropped when its frame has another shape than the photo.
    Only photos whose subject sits off centre are listed. js/live.js reads the same object-position,
@@ -1519,7 +1514,7 @@ body[data-world="taiwan"] .d-prog{background:#ffb347}
 /* =========================================================
    v2 features (phase 6): the decision board, the budget calculator, the local clock, five words for the road,
    the share button and the presentation bar. Shared by all worlds; each uses the world's own --acc, --ink and --line.
-   Bundled into css/bundle-v2.css by tools/build.mjs.
+   Bundled into css/bundle.css by tools/build.mjs.
    ========================================================= */
 
 /* ---------- one slider, used by the board and the calculator: a thin line, filled up to the thumb ---------- */
@@ -1800,6 +1795,9 @@ body[data-world="taiwan"] .d-prog{background:#ffb347}
   .v2 .world[data-world="china"] .w-body h3.sec::after{transform:none !important; transition:none}
 }
 
+/* the name over the misty pillars: a brighter veil, so the letters read as light stone with the view showing through */
+.v2 .world[data-world="china"] .w-title-fill{background-image:linear-gradient(rgba(255,250,240,.66),rgba(255,250,240,.56)), var(--fill)}
+
 /* =========================================================
    v2 · Korea, "Seoul after midnight"
    Palette, face and signature from the approved identity sheet (lab/identity.css): night blue, a cool white ink, neon pink
@@ -1968,6 +1966,12 @@ body[data-world="taiwan"] .d-prog{background:#ffb347}
   .v2 .world[data-world="korea"] .w-body h3.sec::after{transform:none !important; transition:none}
   .v2 .world[data-world="korea"] .xp h4.neon.on{animation:none}
 }
+
+/* numbers stay in Rubik: in Karantina a 7 reads like a question mark (dates, prices, nights, scores) */
+.v2 .world[data-world="korea"] .facts-card .big, .v2 .world[data-world="korea"] .stops .n, .v2 .world[data-world="korea"] .vibe b{font-family:var(--sans); font-weight:700; letter-spacing:-.01em}
+.v2 .world[data-world="korea"] .facts-card .big{font-size:30px}
+.v2 .world[data-world="korea"] .stops .n, .v2 .world[data-world="korea"] .vibe b{font-size:26px}
+.v2 .world[data-world="korea"] .cost tr.tot td.amt{font-family:var(--sans); font-weight:700; font-size:clamp(24px,2.6vw,34px); letter-spacing:-.01em}
 
 /* =========================================================
    v2 · Thailand, "on the water"
@@ -2412,6 +2416,8 @@ body[data-world="taiwan"] .d-prog{background:#ffb347}
 .v2 .alti{display:none}
 @media (min-width:1360px){
   .v2 .world[data-world="peru"] .w-body > .wrap{padding-inline-end:calc(var(--gutter) + 72px)}
+  /* the extra room for the altimeter shifts the column by half of it: the full-width photo windows shift back */
+  .v2 .world[data-world="peru"] .w-body > .wrap > .w-window{margin-inline-start:calc(50% - 50vw + 36px); margin-inline-end:calc(50% - 50vw - 36px)}
   .v2 .world[data-world="peru"] .alti{display:grid; gap:14px; position:fixed; z-index:5; left:20px; top:50%; transform:translateY(-40%);
     width:136px; pointer-events:none; color:var(--ink); opacity:0; transition:opacity .4s ease}
   .v2 .world[data-world="peru"] .alti.on{opacity:1}

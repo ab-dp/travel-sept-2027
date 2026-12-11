@@ -6,15 +6,18 @@
 //   rankMark html put before the rank line of the opening
 //   decorate(s, kit)  last changes to the world's v2 markup (after the headings, before the source marks);
 //            kit = { pic, key, has, manifest, depthOf, v2key, w }
+//   fill     the photo inside the letters of the name (default: the second opening photo)
 //   live     shallow-merged over the world's "live" in data/destinations.json, on the page
 // A world's own script, js/v2/<id>.js, is added after js/v2.js on its own.
 //   head     html added to <head> of the page;  bodyStart  html added right after <body>
-// The world's look lives in css/v2/<id>.css, which the build adds to css/bundle-v2.css on its own.
+// The world's look lives in css/v2/<id>.css, which the build adds to css/bundle.css on its own.
 
 // the signature object: a square cinnabar seal (lab/identity.css), in three places only
 const SEAL = (sm) => `<span class="seal${sm ? ' sm' : ''}" aria-hidden="true">中国</span>`;
 
 export default {
+  // the photo inside the letters of the name: a bright day view (a night photo made the letters muddy)
+  fill: 'china-hero-0',
   images: {
     'china-mist': { file: 'Zhangjiajie National Forest Park 张家界国家森林公园, Hunan, 2023 (52669865292).jpg', w: 1920, replaces: 'china-hero-0' },
     'china-hongyadong': { file: '重庆洪崖洞.jpg', w: 1920, replaces: 'china-hero-1' },

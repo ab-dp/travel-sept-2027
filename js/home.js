@@ -153,13 +153,9 @@
       fig.style.setProperty('--acc', 'var(--c-' + id + ')');
       // only the first frame loads with the page; the others load when their row becomes active (and one ahead)
       fig.innerHTML = '<img ' + (k ? 'data-src' : 'src') + '="' + esc(src) + '" alt="" loading="lazy" decoding="async">' +
-        '<figcaption><b dir="ltr">0' + (k + 1) + '</b><span>' + esc(name.split(':')[0]) + '</span></figcaption>';
+        '<figcaption><b dir="ltr">0' + (k + 1) + '</b><span>' + esc(name.split(':')[0]).replace(/(\d)-(\d)/g, '$1\u2011$2') + '</span></figcaption>';
       stage.appendChild(fig);
     });
-    var flap = document.createElement('div');
-    flap.className = 'bs-flap';
-    flap.innerHTML = '<span dir="ltr">NOW BOARDING</span>';
-    stage.appendChild(flap);
     passes.parentNode.insertBefore(board, passes);
     var list = document.createElement('div');
     list.className = 'board-list';

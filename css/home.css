@@ -38,7 +38,7 @@
 .gate.previewing .slice{--grow:1; animation:none}
 .gate.previewing .deck:hover .slice, .gate.previewing .deck:focus-within .slice{--grow:1}
 .gate.previewing .deck .slice:hover, .gate.previewing .deck .slice:focus-visible{--grow:1.35}
- .gate.previewing .slice .s-meta, .gate.previewing .slice .s-enter, .gate.previewing .slice .s-code{display:none}
+.gate.previewing .slice .s-meta, .gate.previewing .slice .s-enter, .gate.previewing .slice .s-code{display:none}
 .gate.previewing .slice .s-info{padding:12px 14px}
 .gate.previewing .slice .s-name{font-size:16px}
 .gate.previewing .slice .s-rank{top:10px; inset-inline-end:10px; font-size:11px; padding:4px 7px}
@@ -110,9 +110,6 @@
 .bs-frame figcaption{position:absolute; z-index:1; inset-inline:24px; bottom:22px; display:flex; align-items:baseline; gap:16px; color:#fff}
 .bs-frame figcaption b{font:600 clamp(54px,6vw,96px)/.9 var(--mono); color:var(--acc); letter-spacing:-.04em}
 .bs-frame figcaption span{font-size:clamp(26px,2.6vw,40px); font-weight:900; letter-spacing:-.02em}
-.bs-flap{position:absolute; z-index:2; top:18px; inset-inline-start:18px}
-.bs-flap span{display:inline-flex; align-items:center; gap:8px; font:600 11px/1 var(--mono); letter-spacing:.2em; padding:9px 12px; border-radius:999px; background:rgba(5,7,11,.78); color:#fff}
-.bs-flap span::before{content:""; width:7px; height:7px; border-radius:50%; background:var(--good); box-shadow:0 0 10px var(--good)}
 
 .board-head, #rank .pass{display:grid; grid-template-columns:64px minmax(0,1fr) 128px 132px 92px; column-gap:16px}
 .board-head{padding:0 12px 12px; border-bottom:1px solid var(--line); font:500 11px/1 var(--mono); letter-spacing:.16em; color:var(--muted)}

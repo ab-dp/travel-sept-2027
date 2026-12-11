@@ -6,10 +6,12 @@
 const STRIP = '<div class="xp" data-strip tabindex="0" role="region" aria-label="המקומות, רצועה שגוללים לצדדים">';
 
 export default {
+  // the photo inside the letters of the name: Taipei 101 against the evening sky, bright and warm
+  fill: 'taiwan-hero-2',
   images: {
     // the opening is Jiufen's lantern stairs at night: the camera walks into the alley, the lanterns light up
     'taiwan-jiufen': { file: 'Jiufen at night lantern glow.jpg', w: 1920, replaces: 'taiwan-hero-0' },
-    // the second opening photo fills the letters of the name: the stalls of Raohe
+    // the night market of Raohe, in the window before the route
     'taiwan-raohe': { file: 'Raohe Night Market 2022.jpg', w: 1920, replaces: 'taiwan-hero-1' },
     'taiwan-beitou': { file: 'Thermal Valley in Beitou.jpg', w: 1280, replaces: 'taiwan-xp-2' },
     'taiwan-xinyi': { file: 'Xinyi Taipei 2016 panorama.jpg', w: 1280, replaces: 'taiwan-xp-3' },

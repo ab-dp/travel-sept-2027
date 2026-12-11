@@ -8,7 +8,6 @@
 // Usage: node tools/build.mjs
 import fs from 'node:fs';
 import path from 'node:path';
-import { spawnSync } from 'node:child_process';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname.replace(/^\/(\w:)/, '$1')), '..');
 const src = fs.readFileSync(path.join(ROOT, 'travel_sept_2027.html'), 'utf8');
@@ -211,7 +210,7 @@ function buildWorld(w, wi) {
   // every world photo is lazy: a closed world is display:none, so nothing loads until it opens (js/site.js warms the hero early)
   const hero = `
     <header class="w-hero" data-hero>
-      <div class="w-hero-media" aria-hidden="true"${depthOf(v2key(heroKeys[0])) ? ` data-depth="${depthOf(v2key(heroKeys[0]))}"` : ''} data-fill="${v2key(heroKeys[1])}">
+      <div class="w-hero-media" aria-hidden="true"${depthOf(v2key(heroKeys[0])) ? ` data-depth="${depthOf(v2key(heroKeys[0]))}"` : ''} data-fill="${P.fill || v2key(heroKeys[1])}">
         ${pic(heroKeys[0], { cls: 'on', sizes: coverSizes(heroKeys[0]) })}
       </div>
       <div class="w-motif" aria-hidden="true"></div>
@@ -319,8 +318,7 @@ const html = `<!DOCTYPE html>
 <script>try{localStorage.removeItem('v2')}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ספטמבר 2027 · לאן טסים</title>
-<meta name="description" content="שישה יעדים לטיול זוגי בספטמבר 2027, מדורגים, עם מסלולים, עלויות ותמונות אמיתיות.">
-${ogTags({ title: 'ספטמבר 2027 · לאן טסים', desc: 'שישה יעדים לטיול זוגי בספטמבר 2027, מדורגים, עם מסלולים, עלויות ותמונות אמיתיות.', img: 'images/og/home.jpg', url: SITE })}
+${ogTags({ title: 'ספטמבר 2027 · לאן טסים', img: 'images/og/site.jpg', url: SITE })}
 <meta name="theme-color" content="#05070b">
 <link rel="icon" href="${favicon}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -417,46 +415,28 @@ ${legacyScript.trim()}
 const file = 'index.html';
 fs.writeFileSync(path.join(ROOT, file), html
   .replace(/<div class="x"><h4>/g, '<div class="x"><h4 role="heading" aria-level="3">')
-  // sideways-scrolling areas take keyboard focus, so arrow keys scroll them
+  // the ranking table scrolls sideways on a phone: it takes keyboard focus, so arrow keys scroll it
   .replace(/<div class="tablewrap">/g, '<div class="tablewrap" tabindex="0" role="region" aria-label="טבלת הדירוג, אפשר לגלול לצדדים">')
-  .replace(/<div class="cal">/g, '<div class="cal" tabindex="0" role="region" aria-label="לוח החלונות בספטמבר, אפשר לגלול לצדדים">'));
+  );
 console.log(file + ' written', (html.length / 1024).toFixed(0) + 'KB');
 }
-// ---------- share previews: a link sent in WhatsApp shows the world ----------
+// ---------- share previews: a link sent in WhatsApp shows a picture of the site ----------
 // A chat app reads the page without running it and without the #hash, so every world gets a small page of its own
-// (s/<id>.html) that carries its preview and sends the visitor on to the world. The preview images are made here
-// with ffmpeg from the world's opening photo (images/og/, 1200x630); the gate's is the six opening photos together.
-function ogTags({ title, desc, img, url }) {
+// (s/<id>.html) that carries its preview and sends the visitor on to the world. The preview is a picture of the site
+// itself and nothing else (no description line, Alon's choice at launch): images/og/site.jpg is the gate and
+// images/og/<id>.jpg each world's opening, 1200x630 screenshots of the page taken in the browser after a design change.
+function ogTags({ title, img, url }) {
+  if (!fs.existsSync(path.join(ROOT, img))) throw new Error('share preview missing: ' + img + ' (a 1200x630 screenshot of the page)');
   return [`<meta property="og:type" content="website">`, `<meta property="og:locale" content="he_IL">`,
-    `<meta property="og:title" content="${esc(title)}">`, `<meta property="og:description" content="${esc(desc)}">`,
+    `<meta property="og:title" content="${esc(title)}">`,
     `<meta property="og:url" content="${url}">`, `<meta property="og:image" content="${SITE + img}">`,
     `<meta property="og:image:width" content="1200">`, `<meta property="og:image:height" content="630">`,
     `<meta name="twitter:card" content="summary_large_image">`].join('\n');
-}
-function ogImages() {
-  const dir = path.join(ROOT, 'images', 'og');
-  fs.mkdirSync(dir, { recursive: true });
-  const ff = (args, out, srcs) => {
-    // made again only when a photo is newer than its preview
-    if (fs.existsSync(out) && srcs.every((s) => fs.statSync(s).mtimeMs <= fs.statSync(out).mtimeMs)) return;
-    const r = spawnSync('ffmpeg', ['-y', '-loglevel', 'error', ...args, '-frames:v', '1', '-q:v', '4', out]);
-    if (r.error || r.status) throw new Error('ffmpeg (share preview ' + path.basename(out) + '): ' + (r.error ? r.error.message : r.stderr));
-  };
-  const photo = (w) => path.join(ROOT, 'images', v2key(key(w.id + '-hero-0', w.id + '-hero-0')) + '.jpg');
-  for (const w of W) {
-    ff(['-i', photo(w), '-vf', 'scale=1200:630:force_original_aspect_ratio=increase,crop=1200:630'], path.join(dir, w.id + '.jpg'), [photo(w)]);
-  }
-  const srcs = W.map(photo);
-  ff([...srcs.flatMap((s) => ['-i', s]), '-filter_complex',
-    srcs.map((s, i) => `[${i}:v]scale=400:315:force_original_aspect_ratio=increase,crop=400:315,format=rgb24[t${i}]`).join(';') + ';' +
-    srcs.map((s, i) => `[t${i}]`).join('') + 'xstack=inputs=6:layout=0_0|400_0|800_0|0_315|400_315|800_315'],
-    path.join(dir, 'home.jpg'), srcs);
 }
 function sharePages() {
   const dir = path.join(ROOT, 's');
   fs.mkdirSync(dir, { recursive: true });
   for (const w of W) {
-    const tagline = section(w.id).match(/<figcaption class="cap">[\s\S]*?<p>(.*?)<\/p>/)[1].replace(/<[^>]+>/g, '');
     const to = `../#${w.id}`;
     fs.writeFileSync(path.join(dir, w.id + '.html'), `<!DOCTYPE html>
 <html lang="he" dir="rtl">
@@ -465,8 +445,7 @@ function sharePages() {
 <!-- Generated by tools/build.mjs: the share page of one world. Do not edit. -->
 <title>${w.he} · ספטמבר 2027 · לאן טסים</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="${esc(tagline)}">
-${ogTags({ title: `${w.he} · ספטמבר 2027`, desc: tagline, img: `images/og/${w.id}.jpg`, url: SITE + `s/${w.id}.html` })}
+${ogTags({ title: `${w.he} · ספטמבר 2027`, img: `images/og/${w.id}.jpg`, url: SITE + `s/${w.id}.html` })}
 <link rel="canonical" href="${SITE}#${w.id}">
 <meta http-equiv="refresh" content="0; url=${to}">
 <script>location.replace('${to}')</script>
@@ -497,7 +476,6 @@ fs.writeFileSync(path.join(ROOT, 'v2.html'), `<!DOCTYPE html>
 </body>
 </html>
 `);
-ogImages();
 sharePages();
 console.log('share pages written: s/' + W.map((w) => w.id).join('.html, s/') + '.html');
 

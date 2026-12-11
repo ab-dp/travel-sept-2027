@@ -112,7 +112,6 @@
       });
     }, { root: w, threshold: 0, rootMargin: '0px 0px -8% 0px' });
     targets.forEach(function (el) { io.observe(el); });
-    w.querySelectorAll('.two .card, .trip').forEach(function (el) { io.observe(el); });
 
     var bar = w.querySelector('.w-progress i');
     var heroMedia = w.querySelector('.w-hero-media');

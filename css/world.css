@@ -93,7 +93,6 @@ body[data-world="taiwan"] .d-prog{background:#ffb347}
    ========================================================= */
 @media (max-width:1000px){
   .w-body .mag{column-count:1}
-
 }
 @media (max-width:760px){
   .world{--scrim:84%; --scrim-side:84%}
@@ -104,7 +103,6 @@ body[data-world="taiwan"] .d-prog{background:#ffb347}
 
   .dn-tags span{font-size:10.5px; padding:6px 9px}
   .dn-edge{width:50px}
-
 }
 @media (prefers-reduced-motion: reduce){
   .amb img, .amb img.on{animation:none; transition:opacity .01s; transform:none}

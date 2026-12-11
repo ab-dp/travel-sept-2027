@@ -19,9 +19,6 @@
   function hm(tz, now) {
     return new Intl.DateTimeFormat('he-IL', { timeZone: tz, hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(now);
   }
-  function hourIn(tz, now) {
-    return +new Intl.DateTimeFormat('en-US', { timeZone: tz, hour: 'numeric', hourCycle: 'h23' }).format(now);
-  }
   function gap(mins) {
     var h = Math.abs(mins) / 60, n = h % 1 ? h.toFixed(1) : String(h);
     if (!mins) return 'כמו בישראל';
@@ -37,6 +34,7 @@
     box.querySelector('b').textContent = c.map(function (z) { return (z.he ? z.he + ' ' : '') + hm(z.tz, now); }).join(' · ');
     // two zones (Argentina and Peru): the gap of the first, where the trip lands
     box.querySelector('span').textContent = gap(offset(c[0].tz, now) - il);
+    box.classList.toggle('two', c.length > 1);
     box.hidden = false;
   }
   var tick = null;

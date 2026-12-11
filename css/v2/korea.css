@@ -166,3 +166,9 @@
   .v2 .world[data-world="korea"] .w-body h3.sec::after{transform:none !important; transition:none}
   .v2 .world[data-world="korea"] .xp h4.neon.on{animation:none}
 }
+
+/* numbers stay in Rubik: in Karantina a 7 reads like a question mark (dates, prices, nights, scores) */
+.v2 .world[data-world="korea"] .facts-card .big, .v2 .world[data-world="korea"] .stops .n, .v2 .world[data-world="korea"] .vibe b{font-family:var(--sans); font-weight:700; letter-spacing:-.01em}
+.v2 .world[data-world="korea"] .facts-card .big{font-size:30px}
+.v2 .world[data-world="korea"] .stops .n, .v2 .world[data-world="korea"] .vibe b{font-size:26px}
+.v2 .world[data-world="korea"] .cost tr.tot td.amt{font-family:var(--sans); font-weight:700; font-size:clamp(24px,2.6vw,34px); letter-spacing:-.01em}

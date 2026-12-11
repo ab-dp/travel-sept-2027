@@ -23,12 +23,11 @@
     if (id === 'japan') return; // Japan keeps solid ink type on purpose
     var t = w.querySelector('.w-title');
     if (!t) return;
-    // v2: Korea's name is its neon sign (css/v2/base.css), lit once by js/v2.js
+    // Korea's name is its neon sign (css/v2/base.css), lit once by js/v2.js
     if (id === 'korea') { t.classList.add('neon'); return; }
-    var imgs = w.querySelectorAll('.w-hero-media img');
     t.classList.add('w-title-fill');
     // absolute URL: a relative one inside a custom property would resolve against css/
-    t.style.setProperty('--fill', 'url("' + new URL(nav.img(w.querySelector('.w-hero-media').getAttribute('data-fill') || imgs[1] || imgs[0], 1280), location.href).href + '")');
+    t.style.setProperty('--fill', 'url("' + new URL(nav.img(w.querySelector('.w-hero-media').getAttribute('data-fill'), 1280), location.href).href + '")');
     if (reduce) return;
     nav.onScroll(w, function (st, vh) {
       if (st > vh) return;
@@ -119,7 +118,7 @@
     el('path', { d: d, class: 'rm-ghost' }, svg);
     var path = el('path', { d: d, class: 'rm-path' }, svg);
     var plane = el('path', { d: PLANE, class: 'rm-plane' }, svg);
-    var seen = {}, placed = 0, labels = [];
+    var seen = {}, labels = [];
     var marks = P.map(function (p, i) {
       var key = Math.round(p[0]) + ',' + Math.round(p[1]);
       var g = el('g', { class: 'rm-stop' + (seen[key] ? ' dup' : '') }, svg);
@@ -128,17 +127,8 @@
       if (!seen[key]) {
         var name = stops[i].querySelector('h4').textContent;
         var n = (stops[i].querySelector('.n') || {}).firstChild;
-        { labels.push({ g: g, p: p, i: i, name: name, n: n }); seen[key] = true; return g; }
-        // label side: away from close neighbours, alternating above/below in clusters
-        var left = p[0] > W * 0.6, below = false;
-        var near = P.some(function (o, j) { return j !== i && Math.abs(o[0] - p[0]) + Math.abs(o[1] - p[1]) > 4 && Math.abs(o[0] - p[0]) < 170 && Math.abs(o[1] - p[1]) < 70; });
-        var lx = p[0] + (left ? -20 : 20), anchor = left ? 'end' : 'start', ty = p[1] - 4;
-        if (near) { below = placed % 2 === 1; lx = p[0]; anchor = 'middle'; ty = below ? p[1] + 42 : p[1] - 44; placed++; }
-        var t = el('text', { x: lx, y: ty, 'text-anchor': anchor, class: 'rm-name' }, g);
-        t.textContent = name;
-        var t2 = el('text', { x: lx, y: ty + 22, 'text-anchor': anchor, class: 'rm-nights' }, g);
-        var cnt = n ? n.textContent.trim() : '';
-        t2.textContent = cnt === '1' ? 'לילה אחד' : cnt + ' לילות';
+        // the name is placed later with the others, so labels never collide (placeLabels)
+        labels.push({ g: g, p: p, i: i, name: name, n: n });
       }
       seen[key] = true;
       return g;

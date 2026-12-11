@@ -1,7 +1,7 @@
 /* =========================================================
    v2 base (plan v3): the shared layer of the redesign, over css/bundle.css.
    Rubik for all running text, one display face per world, no mono costume labels, no glass, no glow.
-   Each world's kit sits in its own file (css/v2/china.css ...). Bundled into css/bundle-v2.css by tools/build.mjs.
+   Each world's kit sits in its own file (css/v2/china.css ...). Bundled into css/bundle.css by tools/build.mjs.
    ========================================================= */
 
 /* every "mono" label of the current page becomes Rubik; numbers stay tabular */
@@ -167,7 +167,7 @@
 
 /* ---------- home: the last costume labels, and the month calendar ---------- */
 /* the ranking's photo needs no "now boarding" tag: its own number and name say which row it shows */
-.v2 .bs-flap{display:none}
+
 .v2 .bs-frame{transition-duration:.55s}
 /* the add-on tag stays on one line and quiet: a hairline, not a green pill */
 .v2 .addon{white-space:nowrap; color:var(--muted); background:none; border:1px solid var(--line); padding:3px 10px; font-weight:500}
@@ -217,3 +217,16 @@
 /* clip, don't scroll: overflow:hidden makes these boxes scroll containers, so the depth canvas inside them was counted as
    jumping on every scroll frame (CLS) and the opening photo's drift resolved its scroll timeline to the wrong box */
 .v2 .w-hero, .v2 .w-window, .v2 .dn-day, .v2 .w-dn .dn-night{overflow:clip}
+
+/* two time zones (Argentina and Peru) on a phone: the label and the gap share the first line, both clocks the second */
+@media (max-width:760px){
+  .v2 .w-quick .w-clock.two small{grid-column:1; grid-row:1}
+  .v2 .w-quick .w-clock.two span{grid-column:2; grid-row:1; text-align:end}
+  .v2 .w-quick .w-clock.two b{grid-column:1 / -1; grid-row:2; white-space:nowrap; text-align:start; align-self:auto}
+}
+
+/* tablets and small laptops: the info strip is a single row, so a long clock (two time zones) wraps instead of spilling */
+@media (min-width:761px) and (max-width:1100px){ .v2 .w-quick .w-clock b{white-space:normal} }
+
+/* Taiwan's row in the ranking (phones and tablets): the add-on label takes the empty cell beside its cost, not the text */
+@media (max-width:900px){ .v2 #rank .pass .addon{grid-row:4; grid-column:2; align-self:end; justify-self:start; margin-top:10px} }

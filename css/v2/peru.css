@@ -83,6 +83,8 @@
 .v2 .alti{display:none}
 @media (min-width:1360px){
   .v2 .world[data-world="peru"] .w-body > .wrap{padding-inline-end:calc(var(--gutter) + 72px)}
+  /* the extra room for the altimeter shifts the column by half of it: the full-width photo windows shift back */
+  .v2 .world[data-world="peru"] .w-body > .wrap > .w-window{margin-inline-start:calc(50% - 50vw + 36px); margin-inline-end:calc(50% - 50vw - 36px)}
   .v2 .world[data-world="peru"] .alti{display:grid; gap:14px; position:fixed; z-index:5; left:20px; top:50%; transform:translateY(-40%);
     width:136px; pointer-events:none; color:var(--ink); opacity:0; transition:opacity .4s ease}
   .v2 .world[data-world="peru"] .alti.on{opacity:1}

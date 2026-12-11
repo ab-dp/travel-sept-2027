@@ -1,14 +1,12 @@
 /* world ambient backdrop, editorial blocks, day/night windows. Listens to world:opened / world:closed */
 (function () {
   'use strict';
-  var CSS_WIPE = window.CSS && CSS.supports('animation-timeline: scroll()') && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // browsers with scroll timelines run the day/night wipe in CSS (css/v2/base.css)
+  var CSS_WIPE = window.CSS && CSS.supports('animation-timeline: scroll()') && !reduce;
   var nav = window.__nav;
   var worlds = Array.prototype.slice.call(document.querySelectorAll('.world'));
   if (!worlds.length || !nav) return;
-  // airport codes come from data/destinations.json, the same source as the rest of the page
-  var CODES = {};
-  Object.keys(nav.dest).forEach(function (id) { CODES[id] = nav.dest[id].code; });
   var current = null;
   var clamp = function (v, a, b) { return v < a ? a : v > b ? b : v; };
   var abs = function (u) { return new URL(u, location.href).href; };
@@ -16,7 +14,6 @@
 
   /* ---------- editorial blocks: light DOM enhancement, no content removed ---------- */
   function editorial(w) {
-    var id = w.dataset.world;
     // "why it's on the list": the first sentence becomes an oversized lede
     var prose = w.querySelector('.dgrid > div:first-child .prose');
     if (prose) {
