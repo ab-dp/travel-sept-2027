@@ -1,5 +1,5 @@
 /* =========================================================
-   v2 base (v2.html, plan v3): the shared layer of the redesign, over css/bundle.css.
+   v2 base (plan v3): the shared layer of the redesign, over css/bundle.css.
    Rubik for all running text, one display face per world, no mono costume labels, no glass, no glow.
    Each world's kit sits in its own file (css/v2/china.css ...). Bundled into css/bundle-v2.css by tools/build.mjs.
    ========================================================= */
@@ -105,3 +105,115 @@
 .v2 body[data-world="china"]{--hud-bg:rgba(20,8,7,.94)}
 .v2 body[data-world="japan"]{--hud-bg:rgba(242,238,230,.94)}
 @media (prefers-reduced-motion: reduce){ .v2 .hud-top::before{transition:none} }
+
+/* ---------- open lists and margin notes: no frame left over from the first page ----------
+   Every world draws "in short" as a list under one top rule, the route without a box, and the challenge as a note with
+   a rule in the margin. css/site.css still gave all three a full hairline frame with no inner space, so the text ran
+   into its sides. Each world keeps its own top rule and margin rule (css/v2/<id>.css). */
+.v2 .world .facts-card{border-inline:0; border-bottom:0}
+.v2 .world .trip{border:0}
+.v2 .world .callout{border:0}
+
+/* ---------- the three facts under the title: one strip, three cells, room around every word ---------- */
+.v2 .world:not([data-world="japan"]) .w-quick{display:inline-flex; flex-wrap:nowrap; gap:0; margin-top:28px; border-radius:16px; overflow:hidden;
+  background:rgba(0,0,0,.42); border:1px solid rgba(255,255,255,.18)}
+.v2 .world:not([data-world="japan"]) .w-quick > div{display:flex; flex-direction:column; justify-content:center; gap:6px; padding:16px 24px; min-width:0;
+  background:none; border:0; border-radius:0}
+.v2 .world:not([data-world="japan"]) .w-quick > div + div{border-inline-start:1px solid rgba(255,255,255,.16)}
+.v2 .w-quick small{font-size:13px; line-height:1.2; opacity:.8}
+.v2 .w-quick b{font-size:20px; line-height:1.15; white-space:nowrap}
+.v2 .w-quick .w-clock span{font-size:12.5px; line-height:1.2; opacity:.75}
+@media (max-width:760px){
+  /* phones: the window and the score side by side, the hour there as a full row below */
+  .v2 .world:not([data-world="japan"]) .w-quick{display:grid; grid-template-columns:1fr auto; width:100%}
+  .v2 .world:not([data-world="japan"]) .w-quick > div{padding:14px 18px}
+  .v2 .world:not([data-world="japan"]) .w-quick > .w-clock{grid-column:1 / -1; display:grid; grid-template-columns:1fr auto; grid-template-rows:auto auto; column-gap:16px; row-gap:4px; align-items:baseline;
+    border-inline-start:0; border-top:1px solid rgba(255,255,255,.16)}
+  .v2 .w-quick .w-clock small{grid-column:1; grid-row:1}
+  .v2 .w-quick .w-clock b{grid-column:2; grid-row:1 / 3; align-self:center}
+  .v2 .w-quick .w-clock span{grid-column:1; grid-row:2}
+  .v2 .w-quick b{font-size:18px}
+}
+@media (max-width:760px){ .v2 .w-quick .w-clock b{white-space:normal; text-align:end} }
+
+/* ---------- reveals: short and early, so text is already settled when the eye reaches it ---------- */
+.v2 .rv{transform:translate3d(0,14px,0); transition:opacity .5s var(--ease-out), transform .6s var(--ease-out)}
+.v2 .rv.in{transform:none}
+@media (prefers-reduced-motion: reduce){ .v2 .rv{transform:none} }
+
+/* ---------- scroll-linked motion on the browser's scroll timeline ----------
+   The opening photo's drift and the day-to-night wipe used to be set from a scroll handler, one frame behind the
+   scroll, so on a phone they trembled against the text. Where the browser has scroll timelines they run with the
+   scroll itself, in the same frame; js/site.js and js/ambient.js keep the handler only where it does not. */
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    /* the photo drifts at a third of the scroll speed while the opening scrolls away (as the handler did: 0.35 x scroll) */
+    /* named on the world itself: .w-hero clips with overflow:hidden, which would make it the nearest scroller */
+    .v2 .world{scroll-timeline:--wscroll block}
+    .v2 .w-hero-media{animation:v2drift linear both; animation-timeline:--wscroll; animation-range:0 100vh}
+    @keyframes v2drift{from{transform:none} to{transform:translate3d(0,35vh,0)}}
+    /* day to night: the night photo wipes in across the middle half of the window's pass (the handler's 22%-72%) */
+    .v2 .w-dn{view-timeline:--dn block}
+    .v2 .w-dn .dn-night{animation:v2dnNight linear both; animation-timeline:--dn; animation-range:cover 22% cover 72%}
+    .v2 .w-dn .dn-in{animation:v2dnIn linear both; animation-timeline:--dn; animation-range:cover 22% cover 72%}
+    .v2 .w-dn .dn-tags span:first-child{animation:v2dnDay linear both; animation-timeline:--dn; animation-range:cover 22% cover 72%}
+    .v2 .w-dn .dn-tags span:last-child{animation:v2dnNightTag linear both; animation-timeline:--dn; animation-range:cover 22% cover 72%}
+    @keyframes v2dnNight{from{transform:translate3d(-100%,0,0)} to{transform:none}}
+    @keyframes v2dnIn{from{transform:translate3d(100%,0,0)} to{transform:none}}
+    @keyframes v2dnDay{from{opacity:1} to{opacity:.3}}
+    @keyframes v2dnNightTag{from{opacity:.3} to{opacity:1}}
+  }
+}
+
+/* ---------- home: the last costume labels, and the month calendar ---------- */
+/* the ranking's photo needs no "now boarding" tag: its own number and name say which row it shows */
+.v2 .bs-flap{display:none}
+.v2 .bs-frame{transition-duration:.55s}
+/* the add-on tag stays on one line and quiet: a hairline, not a green pill */
+.v2 .addon{white-space:nowrap; color:var(--muted); background:none; border:1px solid var(--line); padding:3px 10px; font-weight:500}
+/* the boarding pass speaks Hebrew; the route keeps its airport codes */
+.v2 .final-stage .win.a::before{content:"כרטיס עלייה · ספטמבר 2027 · " attr(data-route); direction:rtl; text-align:start; font:500 12.5px/1.2 var(--sans); letter-spacing:.02em}
+/* the flexible window (Taiwan) is drawn open, not faded: its words stay readable */
+.v2 .calgrid .span[style*="opacity:.35"]{opacity:1 !important; background:color-mix(in srgb, var(--acc) 22%, transparent);
+  box-shadow:inset 0 0 0 1px color-mix(in srgb, var(--acc) 70%, transparent); color:var(--ink) !important}
+/* phones: the whole month fits the screen, so every row shows its window without scrolling sideways */
+@media (max-width:760px){
+  .v2 .home-main .cal{overflow:visible}
+  .v2 .home-main .calgrid{grid-template-columns:72px repeat(30, minmax(0,1fr)); min-width:0; row-gap:10px}
+  .v2 .home-main .calgrid .lbl{position:static; background:none; font-size:13px; line-height:1.15; padding-inline-end:6px}
+  .v2 .home-main .calgrid > .dn{visibility:hidden; font-size:11px; overflow:visible; white-space:nowrap}
+  .v2 .home-main .calgrid > .dn:nth-child(1), .v2 .home-main .calgrid > .dn:nth-child(5n){visibility:visible}
+  .v2 .home-main .calgrid .span{font-size:11px; padding:0 6px; border-radius:6px}
+  .v2 .home-main .calgrid .ok{border-radius:6px}
+  .v2 .home-main .calgrid .ev{font-size:11px; width:max-content; justify-self:center; padding:0 8px; border-radius:6px}
+  .v2 .home-main .cal .legend{position:static; width:auto}
+}
+.v2 .vs-x{font:600 16px/1 var(--sans); letter-spacing:0}
+/* the door's "enter" button: its arrow keeps a space from the word (flex drops the text's own space) */
+.v2 .s-enter{gap:.4em}
+/* phones: the open door shows name, date and the way in; the airport codes stay inside the world, so nothing runs into the rank */
+@media (max-width:760px){ .v2 .slice.near .s-code{display:none} }
+
+/* ---------- the route on wide screens: the stops on one side, the map beside them, staying in view ---------- */
+@media (min-width:1000px){
+  .v2 .world .trip{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); column-gap:clamp(32px,4vw,64px); align-items:start}
+  .v2 .world .trip > .nights{grid-column:1 / -1}
+  /* a note under the stops stays in their column, clear of the map that keeps to the other side */
+  .v2 .world .trip > .note{grid-column:1}
+  .v2 .world .trip > .stops{grid-column:1; grid-row:2; margin-top:0}
+  .v2 .world .trip > .route-map{grid-column:2; grid-row:2; position:sticky; top:96px; margin:0}
+  .v2 .world .trip > .route-map svg{max-height:calc(100svh - 128px); width:auto; max-width:100%; margin-inline:auto; display:block}
+  .v2 .rm-name{font-size:28px} .v2 .rm-nights{font-size:22px}
+}
+
+/* ---------- "why it's on the list" ---------- */
+/* the first letter in the accent colour read as a stray mark, not an initial: it goes back to the text colour */
+.v2 .w-body .mag > p:nth-child(2)::first-letter{font-family:inherit; font-weight:inherit; color:inherit}
+/* Taiwan's quote is the longest of the six: at the old size it ran to six lines */
+.v2 .world[data-world="taiwan"] .mag .lede{font-size:clamp(28px,3vw,46px); line-height:1.12; max-width:26ch}
+/* phones: the facts strip under the title keeps clear of the world dock at the bottom of the screen */
+@media (max-width:760px){ .v2 .w-hero-copy{padding-bottom:max(108px, 13svh)} }
+
+/* clip, don't scroll: overflow:hidden makes these boxes scroll containers, so the depth canvas inside them was counted as
+   jumping on every scroll frame (CLS) and the opening photo's drift resolved its scroll timeline to the wrong box */
+.v2 .w-hero, .v2 .w-window, .v2 .dn-day, .v2 .w-dn .dn-night{overflow:clip}

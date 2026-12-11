@@ -1,4 +1,4 @@
-/* v2.html only. Presentation mode: a 75-second trailer of the six worlds, with pause, next and previous.
+/* Presentation mode: a 75-second trailer of the six worlds, with pause, next and previous.
    Each world: the entry (the card opens and the camera moves into the depth, js/v2.js), a hold on the opening photo,
    then a glide to each of its two photo windows, where the live image takes over. At the end it lands on the
    recommendation. The trailer runs on its own clock, which stops while paused and while a world is still opening,

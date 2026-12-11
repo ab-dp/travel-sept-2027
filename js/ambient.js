@@ -1,8 +1,8 @@
 /* world ambient backdrop, editorial blocks, day/night windows. Listens to world:opened / world:closed */
 (function () {
   'use strict';
+  var CSS_WIPE = window.CSS && CSS.supports('animation-timeline: scroll()') && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var V2 = document.documentElement.classList.contains('v2');
   var nav = window.__nav;
   var worlds = Array.prototype.slice.call(document.querySelectorAll('.world'));
   if (!worlds.length || !nav) return;
@@ -23,7 +23,7 @@
       prose.classList.add('mag');
       var p = prose.querySelector('p');
       if (p) {
-        var h = p.innerHTML, m = h.match(/^([^<]{20,220}?[.!?:])\s+(\S[\s\S]*)$/);
+        var h = p.innerHTML, m = h.match(/^([^<]{20,220}?[.!?])\s+(\S[\s\S]*)$/); // a whole sentence: a colon cut Thailand's lede to its heading
         if (m) {
           var lede = mk('p', 'lede', m[1]);
           p.innerHTML = m[2];
@@ -31,47 +31,6 @@
         } else p.classList.add('lede');
       }
     }
-    // v2: no airport costumes (boarding strip, receipt, gauges, ticket stub, advisory). The world's own kit styles the plain parts
-    if (V2) return;
-    // facts card: boarding data strip
-    var fc = w.querySelector('.facts-card');
-    if (fc) {
-      fc.classList.add('bdata');
-      var dg = fc.closest('.dgrid'); if (dg) dg.classList.add('dgrid-ed');
-      var head = fc.querySelector('h4');
-      if (head) head.insertAdjacentHTML('afterbegin', '<span class="bd-code" aria-hidden="true">TLV → ' + (CODES[id] || '') + '</span>');
-    }
-    // prices -> receipt, vibe -> gauges
-    w.querySelectorAll('.two .card').forEach(function (c) {
-      if (c.querySelector('.prices')) {
-        c.classList.add('rcpt');
-        c.insertAdjacentHTML('beforeend', '<div class="rc-foot" aria-hidden="true"><span>' + (CODES[id] || '') + ' · 09/2027</span><span class="rc-stamp">מחירון</span></div>');
-      }
-      var v = c.querySelector('.vibe');
-      if (v) {
-        c.classList.add('gauges');
-        v.querySelectorAll(':scope > div').forEach(function (row, i) {
-          var bar = row.querySelector('.m'), fill = bar && bar.querySelector('i');
-          var val = fill ? parseFloat(fill.style.width) || 0 : 0;
-          if (!bar) return;
-          row.style.setProperty('--d', (i * 0.09).toFixed(2) + 's');
-          bar.innerHTML = '<svg viewBox="0 0 44 44" aria-hidden="true" focusable="false"><circle class="g-track" cx="22" cy="22" r="19" pathLength="100"/><circle class="g-val" cx="22" cy="22" r="19" pathLength="100" style="--v:' + val + '"/></svg>';
-        });
-      }
-    });
-    // cost -> ticket stub
-    var cost = w.querySelector('.cost');
-    if (cost) {
-      cost.classList.add('stub');
-      cost.style.setProperty('--rows', cost.querySelectorAll('tr:not(.tot)').length);
-      var tot = cost.querySelector('tr.tot td:last-child');
-      if (tot) tot.insertAdjacentHTML('beforeend', '<span class="st-stamp" aria-hidden="true">' + (CODES[id] || '') + '</span>');
-    }
-    // challenge -> airport advisory
-    w.querySelectorAll('.w-body .callout').forEach(function (c) {
-      c.classList.add('adv');
-      c.insertAdjacentHTML('afterbegin', '<div class="adv-bar" aria-hidden="true"><span dir="ltr">' + (c.classList.contains('ok') ? 'NOTICE' : 'ADVISORY') + '</span><span dir="ltr">' + (CODES[id] || '') + ' · GATE INFO</span></div>');
-    });
   }
 
   /* ---------- ambient backdrop ---------- */
@@ -160,7 +119,10 @@
           o.img.src = o.img.getAttribute('data-src'); o.loaded = true;
         }
         if (y > vh || y + r.height < 0) return;
-        var p = clamp(((vh - y) / (vh + r.height) - 0.22) / 0.5, 0, 1);
+        // v2 with scroll timelines: the wipe runs in CSS (css/v2/base.css); only the lazy load above is needed here
+        if (CSS_WIPE) return;
+        // reduced motion: no wipe tied to the scroll; the window stays split down the middle, day and night side by side
+        var p = reduce ? 0.5 : clamp(((vh - y) / (vh + r.height) - 0.22) / 0.5, 0, 1);
         var off = ((1 - p) * 100).toFixed(2);
         o.night.style.transform = 'translate3d(-' + off + '%,0,0)';
         o.inner.style.transform = 'translate3d(' + off + '%,0,0)';

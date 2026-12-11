@@ -1,4 +1,4 @@
-/* v2.html only · Thailand.
+/* Thailand.
    1. The river: the places scroll sideways (css/v2/thai.css). Two buttons under the strip move it one card at a time,
       for a mouse without a sideways wheel. Taiwan's alley uses the same strip and gets the same buttons
       (any .xp[data-strip]); where the whole row fits, the buttons are hidden and the strip is not a scroll region.

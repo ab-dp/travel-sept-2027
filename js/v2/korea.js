@@ -1,4 +1,4 @@
-/* v2.html only · Korea: the night-out tile is the second neon sign of the world (the first is the name, js/v2.js).
+/* Korea: the night-out tile is the second neon sign of the world (the first is the name, js/v2.js).
    It lights with one flicker the first time it is well on screen, and then stays lit. */
 (function () {
   'use strict';

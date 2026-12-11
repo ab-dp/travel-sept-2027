@@ -1,4 +1,4 @@
-/* v2.html only (the redesign, ?v=2). Moves the single live canvas (js/live.js) to where the eye is:
+/* Moves the single live canvas (js/live.js) to where the eye is:
    the gate card under the mouse (on phones, the card in the middle of the screen), the opening photo of a world as it
    opens, with the camera moving into the picture, and then whichever photo of that world fills most of the screen:
    the opening photo or one of the photo windows between the chapters. Also lights Korea's sign once.
@@ -91,7 +91,7 @@
     }, function () { if (my === seq) entering = false; });
   }
   document.addEventListener('world:opening', function (e) { opening(e.detail.id, e.detail.instant); });
-  // a link straight to a world (v2.html#china) opens it before this file has loaded
+  // a link straight to a world (index.html#china) opens it before this file has loaded
   if (nav.current()) opening(nav.current(), true);
   // the top controls get their backing band once the opening photo has scrolled away (css/v2/base.css)
   var past = false;

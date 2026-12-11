@@ -2,8 +2,8 @@
 (function () {
   'use strict';
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  // v2.html (the redesign, ?v=2): live depth images and each world's new face; js/v2.js does the rest
-  var V2 = document.documentElement.classList.contains('v2');
+  // browsers with scroll timelines drift the opening photo in CSS (css/v2/base.css); live depth images: js/v2.js
+  var CSS_DRIFT = window.CSS && CSS.supports('animation-timeline: scroll()');
   var body = document.body;
   var home = document.querySelector('.home');
   var status = document.getElementById('world-status');
@@ -32,7 +32,7 @@
   /* ---------- per-world fonts: load the display face only when a world is about to open ---------- */
   var fontsDone = {};
   function loadFont(id) {
-    var d = DEST[id], f = d && (V2 ? d.font : (d.fontV1 || d.font));
+    var d = DEST[id], f = d && d.font;
     if (!f) return Promise.resolve();
     if (fontsDone[id]) return fontsDone[id];
     var l = document.createElement('link');
@@ -89,30 +89,6 @@
   });
   function onScroll(w, fn) { w.__scrollFns.push(fn); }
 
-  /* ---------- signature micro-interaction: pointer light on cards ---------- */
-  if (!V2 && !reduce && window.matchMedia('(hover: hover)').matches) {
-    document.addEventListener('pointermove', function (e) {
-      var c = e.target.closest && e.target.closest('.world .xcard, .world .stops li');
-      if (!c) return;
-      var r = c.getBoundingClientRect();
-      c.style.setProperty('--mx', ((e.clientX - r.left) / r.width * 100).toFixed(1) + '%');
-      c.style.setProperty('--my', ((e.clientY - r.top) / r.height * 100).toFixed(1) + '%');
-    }, { passive: true });
-  }
-  /* Thailand: water ripple where you tap a card */
-  if (!V2 && !reduce) {
-    document.addEventListener('pointerdown', function (e) {
-      var c = e.target.closest && e.target.closest('.world[data-world="thai"] .xcard');
-      if (!c || !c.animate) return;
-      var r = c.getBoundingClientRect(), d = Math.max(r.width, r.height) * 1.6;
-      var s = document.createElement('i');
-      s.className = 'ripple'; s.setAttribute('aria-hidden', 'true');
-      s.style.cssText = 'width:' + d + 'px;height:' + d + 'px;left:' + (e.clientX - r.left - d / 2) + 'px;top:' + (e.clientY - r.top - d / 2) + 'px';
-      c.appendChild(s);
-      s.animate([{ transform: 'scale(0)', opacity: .5 }, { transform: 'scale(1)', opacity: 0 }], { duration: 900, easing: 'cubic-bezier(.16,1,.3,1)' }).finished.then(function () { s.remove(); });
-    });
-  }
-
   /* ---------- gate visibility: the gate's loops run only while it is on screen ---------- */
   var gate = document.querySelector('.gate');
   var gateOn = true;
@@ -125,70 +101,7 @@
   }
   document.addEventListener('visibilitychange', function () { document.dispatchEvent(new CustomEvent('gate:visibility')); });
 
-  /* ---------- split-flap title ---------- */
-  var HEB = 'אבגדהוזחטיכלמנסעפצקרשת0123456789';
-  document.querySelectorAll('[data-flap]').forEach(function (el, line) {
-    var text = el.textContent;
-    el.setAttribute('aria-label', text);
-    el.textContent = '';
-    var spans = [];
-    (text.match(/[0-9]+|./g) || []).forEach(function (tok) {
-      var s = document.createElement('span');
-      s.className = 'ch'; s.setAttribute('aria-hidden', 'true');
-      if (/[0-9]/.test(tok)) { s.dir = 'ltr'; s.style.unicodeBidi = 'isolate'; }
-      s.textContent = tok;
-      el.appendChild(s); spans.push({ el: s, ch: tok });
-    });
-    if (reduce) return;
-    spans.forEach(function (o, i) {
-      if (o.ch === ' ') return;
-      var n = 0, max = 6 + i * 2 + line * 6;
-      var t = setInterval(function () {
-        n++;
-        if (n >= max) { o.el.removeAttribute('data-s'); clearInterval(t); return; }
-        o.el.setAttribute('data-s', /[0-9]/.test(o.ch) ? o.ch.replace(/[0-9]/g, function () { return (Math.random() * 10) | 0; }) : HEB[(Math.random() * 22) | 0]);
-      }, 45);
-    });
-  });
-
-  /* ---------- flight routes canvas on the gate ---------- */
-  (function routes() {
-    var c = document.getElementById('routes');
-    if (!c) return;
-    var ctx = c.getContext('2d'), w, h, dpr = Math.min(window.devicePixelRatio || 1, 2), t0 = performance.now(), raf = 0;
-    // destinations as relative points (rough projection, TLV on the right in RTL feel)
-    var tlv = [0.88, 0.62];
-    var pts = [[0.42, 0.38], [0.30, 0.30], [0.50, 0.66], [0.24, 0.40], [0.08, 0.86], [0.34, 0.50]];
-    var stars = [];
-    for (var i = 0; i < 90; i++) stars.push([Math.random(), Math.random(), Math.random() * 1.2 + .2]);
-    function size() { w = c.clientWidth; h = c.clientHeight; c.width = w * dpr; c.height = h * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); if (!raf) draw(performance.now()); }
-    function draw(now) {
-      raf = 0;
-      var t = (now - t0) / 1000;
-      ctx.clearRect(0, 0, w, h);
-      stars.forEach(function (s) { ctx.fillStyle = 'rgba(255,255,255,' + (0.15 + 0.25 * Math.abs(Math.sin(t * .4 + s[0] * 20))) + ')'; ctx.fillRect(s[0] * w, s[1] * h * .7, s[2], s[2]); });
-      pts.forEach(function (p, i) {
-        var x0 = tlv[0] * w, y0 = tlv[1] * h * .55, x1 = p[0] * w, y1 = p[1] * h * .55;
-        var cx = (x0 + x1) / 2, cy = Math.min(y0, y1) - 90 - i * 12;
-        ctx.strokeStyle = 'rgba(111,227,255,.13)'; ctx.lineWidth = 1; ctx.setLineDash([3, 6]);
-        ctx.beginPath(); ctx.moveTo(x0, y0); ctx.quadraticCurveTo(cx, cy, x1, y1); ctx.stroke();
-        ctx.setLineDash([]);
-        var k = ((t * .12 + i * .17) % 1), u = 1 - k;
-        var px = u * u * x0 + 2 * u * k * cx + k * k * x1, py = u * u * y0 + 2 * u * k * cy + k * k * y1;
-        ctx.fillStyle = 'rgba(255,181,71,.9)'; ctx.beginPath(); ctx.arc(px, py, 1.8, 0, 7); ctx.fill();
-        ctx.fillStyle = 'rgba(255,255,255,.5)'; ctx.beginPath(); ctx.arc(x1, y1, 2, 0, 7); ctx.fill();
-      });
-      ctx.fillStyle = '#ffb547'; ctx.beginPath(); ctx.arc(tlv[0] * w, tlv[1] * h * .55, 3.5, 0, 7); ctx.fill();
-      if (!reduce && gateLive()) raf = requestAnimationFrame(draw);
-    }
-    function resume() { if (!raf && !reduce && gateLive()) raf = requestAnimationFrame(draw); }
-    size(); window.addEventListener('resize', size);
-    resume();
-    document.addEventListener('gate:visibility', resume);
-    document.addEventListener('world:closed', resume);
-  })();
-
-  /* ---------- world behaviour: reveals, parallax, progress, hero cycle ---------- */
+  /* ---------- world behaviour: reveals, hero drift, progress ---------- */
   function setupWorld(w) {
     if (w.__ready) return; w.__ready = true;
     var targets = w.querySelectorAll('.w-body .dgrid, .w-body h3.sec, .xcard, .trip, .two .card, .cost, .callout, .w-window, .w-body > .wrap > .prose, .w-body .xp + p');
@@ -197,44 +110,26 @@
       es.forEach(function (e) {
         if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
       });
-    }, { root: w, threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+    }, { root: w, threshold: 0, rootMargin: '0px 0px -8% 0px' });
     targets.forEach(function (el) { io.observe(el); });
     w.querySelectorAll('.two .card, .trip').forEach(function (el) { io.observe(el); });
 
     var bar = w.querySelector('.w-progress i');
     var heroMedia = w.querySelector('.w-hero-media');
-    // v2: the windows get their depth and their scroll motion from the live image (js/v2.js)
-    var wins = V2 ? [] : Array.prototype.slice.call(w.querySelectorAll('.w-window img'));
+    // the windows get their depth and their scroll motion from the live image (js/v2.js)
     var heroOff = false;
     onScroll(w, function (st, vh) {
       var max = w.scrollHeight - vh;
-      var rects = reduce ? null : wins.map(function (im) { return im.parentNode.getBoundingClientRect(); });
       return function () {
         bar.style.transform = 'scaleX(' + (max > 0 ? st / max : 0) + ')';
         // the hero's looping motifs pause once it has scrolled away
         var off = st > vh;
         if (off !== heroOff) { heroOff = off; w.classList.toggle('hero-off', off); }
         if (reduce) return;
-        if (st < vh * 1.2) heroMedia.style.transform = 'translate3d(0,' + (st * 0.35) + 'px,0)';
-        wins.forEach(function (im, i) {
-          var r = rects[i];
-          if (r.bottom < 0 || r.top > vh) return;
-          var p = (r.top + r.height / 2 - vh / 2) / vh;
-          im.style.transform = 'translate3d(0,' + (p * -12) + '%,0)';
-        });
+        // browsers with scroll timelines drift the photo in CSS (css/v2/base.css), in the scroll's own frame
+        if (st < vh * 1.2 && !CSS_DRIFT) heroMedia.style.transform = 'translate3d(0,' + (st * 0.35) + 'px,0)';
       };
     });
-
-    // hero photos crossfade, only while the hero is on screen
-    var imgs = w.querySelectorAll('.w-hero-media img'), k = 0;
-    if (!V2 && imgs.length > 1 && !reduce) {
-      w.__cycle = setInterval(function () {
-        if (current !== w.dataset.world || heroOff || document.hidden) return;
-        imgs[(k + 1) % imgs.length].loading = 'eager';
-        imgs[k].classList.remove('on'); k = (k + 1) % imgs.length; imgs[k].classList.add('on');
-        imgs[(k + 1) % imgs.length].loading = 'eager'; // fetch the next one ahead of its turn
-      }, 4900);
-    }
   }
 
   /* ---------- router + transitions ---------- */
@@ -322,8 +217,7 @@
     }
     var dur = prev ? SWITCH_MS : OPEN_MS;
     var media = w.querySelector('.w-hero-media');
-    // v2: the camera moves into the picture's depth instead (js/v2.js on world:opening)
-    if (!V2) anim(media, [{ transform: 'scale(1.18)' }, { transform: 'scale(1)' }], { duration: dur + 300, easing: 'cubic-bezier(.16,1,.3,1)' });
+    // the camera moves into the picture's depth (js/v2.js on world:opening)
     var ease = prev ? 'cubic-bezier(.77,0,.175,1)' : 'cubic-bezier(.23,1,.32,1)';
     var p1 = anim(w, [{ clipPath: from }, { clipPath: 'inset(0 0 0 0 round 0px)' }], { duration: dur, easing: ease });
     var p2 = prev ? anim(prev, [{ transform: 'none', filter: 'brightness(1)' }, { transform: 'translateX(' + (dir === 'prev' ? '-12%' : '12%') + ') scale(.94)', filter: 'brightness(.4)' }], { duration: dur, easing: ease }) : Promise.resolve();

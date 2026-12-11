@@ -14,7 +14,7 @@
   --amb-tint:color-mix(in srgb, var(--acc) 5%, transparent)}
 .v2 .world[data-world="china"] ::selection{background:var(--acc); color:#fbf1e4}
 
-/* the seal: cinnabar, set in a Chinese serif, with a rough ink edge (#ink in v2.html) */
+/* the seal: cinnabar, set in a Chinese serif, with a rough ink edge (#ink in index.html) */
 .v2 .seal{--s:64px; position:relative; flex:none; width:var(--s); height:var(--s); display:inline-grid; place-items:center; vertical-align:middle;
   background:var(--acc); color:#fbf1e4; border-radius:3px; font:700 calc(var(--s) * .36)/1 "Noto Serif SC", serif; writing-mode:vertical-rl; letter-spacing:.02em;
   box-shadow:inset 0 0 0 calc(var(--s) * .045) var(--acc), inset 0 0 0 calc(var(--s) * .075) #fbf1e4; filter:url(#ink); transform:rotate(-2deg)}

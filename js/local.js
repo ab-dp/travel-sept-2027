@@ -1,4 +1,4 @@
-/* v2.html only. The world in its own time: the hour there now and the gap from Israel, the night photo when it is night
+/* The world in its own time: the hour there now and the gap from Israel, the night photo when it is night
    there, five words read aloud by the browser, and the world's share link (s/<id>.html, made by tools/build.mjs).
    Loads before js/v2.js, so a world that opens straight from a link already has its night photo when the depth attaches.
    Depends on window.__DEST (each world's "clock") and window.__nav (js/site.js). */

@@ -1,9 +1,8 @@
-/* ספטמבר 2027 · wow layer: landscape-filled titles, scroll-drawn route maps, presentation tour.
+/* ספטמבר 2027 · wow layer: landscape-filled titles and scroll-drawn route maps (the presentation mode is js/show.js).
    Depends on window.__nav exposed by js/site.js. */
 (function () {
   'use strict';
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var V2 = document.documentElement.classList.contains('v2');
   var nav = window.__nav;
   if (!nav) return;
   var SVGNS = 'http://www.w3.org/2000/svg';
@@ -25,7 +24,7 @@
     var t = w.querySelector('.w-title');
     if (!t) return;
     // v2: Korea's name is its neon sign (css/v2/base.css), lit once by js/v2.js
-    if (V2 && id === 'korea') { t.classList.add('neon'); return; }
+    if (id === 'korea') { t.classList.add('neon'); return; }
     var imgs = w.querySelectorAll('.w-hero-media img');
     t.classList.add('w-title-fill');
     // absolute URL: a relative one inside a custom property would resolve against css/
@@ -57,12 +56,6 @@
     var fs = small ? 28 : 22, ns = small ? 22 : 14, nd = small ? 26 : 20; // name size, nights size, gap between the baselines
     var hgt = fs * 0.8 + nd + ns * 0.3, gap = 16;
     var taken = P.map(function (p) { return [p[0] - 10, p[1] - 10, p[0] + 10, p[1] + 10]; });
-    // the latitude ticks on the left edge are in the way too (drawn before the labels, see buildMap)
-    svg.querySelectorAll('.rm-ticks text').forEach(function (t) {
-      var x = +t.getAttribute('x'), y = +t.getAttribute('y');
-      if (x > 40) return; // the longitude ticks sit along the bottom, already kept clear below
-      taken.push([0, y - 20, x + textW(t.textContent, '500 ' + (small ? 18 : 12) + 'px ' + sans) + 6, y + 6]);
-    });
     function hit(r, q) { return Math.max(0, Math.min(r[2], q[2]) - Math.max(r[0], q[0])) * Math.max(0, Math.min(r[3], q[3]) - Math.max(r[1], q[1])); }
     labels.forEach(function (L) {
       var p = L.p, cnt = L.n ? L.n.textContent.trim() : '';
@@ -99,7 +92,9 @@
     var stops = Array.prototype.slice.call(trip.querySelectorAll('.stops li'));
     if (stops.length !== geo.length) return;
     var small = window.innerWidth < 760;
-    var W = small ? 600 : 1000, H = small ? 640 : 420, pad = small ? 90 : 70;
+    // v2 on wide screens: the map stands beside the list of stops (css/v2/base.css), so it is drawn tall, as on a phone
+    var tall = small || window.innerWidth >= 1000;
+    var W = tall ? 600 : 1000, H = tall ? 640 : 420, pad = tall ? 90 : 70;
     var lons = geo.map(function (g) { return g[0]; }), lats = geo.map(function (g) { return g[1]; });
     var minX = Math.min.apply(0, lons), maxX = Math.max.apply(0, lons), minY = Math.min.apply(0, lats), maxY = Math.max.apply(0, lats);
     var sx = (W - pad * 2) / Math.max(maxX - minX, 1), sy = (H - pad * 2) / Math.max(maxY - minY, 1), s = Math.min(sx, sy);
@@ -112,14 +107,6 @@
     var grid = el('g', { class: 'rm-grid' }, svg);
     for (var x = 0; x <= W; x += 40) el('line', { x1: x, y1: 0, x2: x, y2: H }, grid);
     for (var y = 0; y <= H; y += 40) el('line', { x1: 0, y1: y, x2: W, y2: y }, grid);
-    // coordinate ticks
-    var tk = el('g', { class: 'rm-ticks' }, svg);
-    [minX, (minX + maxX) / 2, maxX].forEach(function (lon) {
-      var t = el('text', { x: ox + (lon - minX) * s, y: H - 12, 'text-anchor': 'middle' }, tk); t.textContent = Math.abs(lon).toFixed(1) + '°' + (lon < 0 ? 'W' : 'E');
-    });
-    [minY, maxY].forEach(function (lat) {
-      var t = el('text', { x: 14, y: oy + (maxY - lat) * s + 4 }, tk); t.textContent = Math.abs(lat).toFixed(1) + '°' + (lat < 0 ? 'S' : 'N');
-    });
     // smooth arcs between stops
     var d = 'M' + P[0][0] + ' ' + P[0][1];
     for (var i = 1; i < P.length; i++) {
@@ -141,7 +128,7 @@
       if (!seen[key]) {
         var name = stops[i].querySelector('h4').textContent;
         var n = (stops[i].querySelector('.n') || {}).firstChild;
-        if (V2) { labels.push({ g: g, p: p, i: i, name: name, n: n }); seen[key] = true; return g; }
+        { labels.push({ g: g, p: p, i: i, name: name, n: n }); seen[key] = true; return g; }
         // label side: away from close neighbours, alternating above/below in clusters
         var left = p[0] > W * 0.6, below = false;
         var near = P.some(function (o, j) { return j !== i && Math.abs(o[0] - p[0]) + Math.abs(o[1] - p[1]) > 4 && Math.abs(o[0] - p[0]) < 170 && Math.abs(o[1] - p[1]) < 70; });
@@ -156,7 +143,7 @@
       seen[key] = true;
       return g;
     });
-    if (V2) placeLabels(w, svg, labels, P, W, H, small);
+    placeLabels(w, svg, labels, P, W, H, tall);
     box.appendChild(svg);
     var nights = trip.querySelector('.nights');
     trip.insertBefore(box, nights ? nights.nextSibling : trip.firstChild);
@@ -196,124 +183,4 @@
     });
   }
   document.querySelectorAll('.world').forEach(buildMap);
-
-  /* =========================================================
-     3. PRESENTATION TOUR: auto-plays every world like a trailer. Any input stops it
-     ========================================================= */
-  // v2.html has its own presentation mode with controls (js/show.js)
-  if (V2) return;
-  var hud = document.querySelector('.hud-top');
-  var btn = document.createElement('button');
-  btn.type = 'button'; btn.className = 'tour-btn';
-  btn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span>מצב הצגה</span>';
-  btn.setAttribute('aria-label', 'מצב הצגה: סיור אוטומטי בכל היעדים');
-  hud.insertBefore(btn, hud.querySelector('.toggle'));
-  var pill = document.createElement('div');
-  pill.className = 'tour-pill'; pill.hidden = true;
-  pill.innerHTML = '<span class="tp-dot"></span><span class="tp-text">מצב הצגה</span><span class="tp-bar"><i></i></span><button type="button">עצירה</button>';
-  document.body.appendChild(pill);
-
-  var touring = false, timer = null, scrollRaf = null, tourIdx = 0, stepEnd = 0, stepLen = 1, runId = 0;
-  var cards = document.createElement('div');
-  cards.className = 'tour-card'; cards.setAttribute('aria-hidden', 'true');
-  document.body.appendChild(cards);
-  var wait = function (ms) { return new Promise(function (r) { timer = setTimeout(r, ms); }); };
-  function progress(t0, len) { stepEnd = t0 + len; stepLen = len; }
-
-  // continuous camera move: a trapezoid speed profile (soft start, steady cruise, soft landing)
-  function cruise(w, ms, my) {
-    return new Promise(function (res) {
-      var from = w.scrollTop, to = w.scrollHeight - w.clientHeight, dist = to - from, t0 = performance.now(), ramp = Math.min(0.12, 1400 / ms);
-      if (dist <= 0) return res();
-      function pos(t) {
-        if (t < ramp) return (t * t) / (2 * ramp * (1 - ramp));
-        if (t > 1 - ramp) { var u = 1 - t; return 1 - (u * u) / (2 * ramp * (1 - ramp)); }
-        return (t - ramp / 2) / (1 - ramp);
-      }
-      function f(now) {
-        if (!touring || my !== runId) return res();
-        var t = Math.min((now - t0) / ms, 1);
-        // re-read the end each frame: lazy images can grow the page while we travel
-        to = w.scrollHeight - w.clientHeight; dist = to - from;
-        w.scrollTop = from + dist * pos(t);
-        if (t < 1) scrollRaf = requestAnimationFrame(f); else res();
-      }
-      scrollRaf = requestAnimationFrame(f);
-    });
-  }
-  // wait for the router; nudge it again if a transition swallowed the request
-  async function arrive(id, my) {
-    var t0 = performance.now(), asked = 0;
-    while (touring && my === runId) {
-      if (nav.current() === id && !nav.busy()) return true;
-      if (!nav.busy() && nav.current() !== id && performance.now() - asked > 2500) { asked = performance.now(); nav.go(id); }
-      if (performance.now() - t0 > 15000) return false;
-      await wait(100);
-    }
-    return false;
-  }
-  function titleCard(id, i) {
-    cards.innerHTML = '<span class="tc-num" dir="ltr">0' + (i + 1) + ' / 0' + nav.ids.length + '</span><span class="tc-name">' + nav.names[id] + '</span>';
-    cards.classList.remove('on'); void cards.offsetWidth; cards.classList.add('on');
-  }
-
-  async function playWorld(id, i, my) {
-    if (!(await arrive(id, my))) return;
-    var w = document.getElementById('w-' + id);
-    pill.querySelector('.tp-text').textContent = nav.names[id];
-    titleCard(id, i);
-    var travel = w.scrollHeight - w.clientHeight;
-    var ms = Math.max(14000, Math.min(32000, travel / 0.38)); // about 380px a second: a steady camera glide
-    var hold = 1700, land = 1000;
-    progress(performance.now(), hold + ms + land);
-    await wait(hold);
-    if (!touring || my !== runId) return;
-    await cruise(w, ms, my);
-    if (!touring || my !== runId) return;
-    await wait(land);
-  }
-  async function tour() {
-    var my = ++runId;
-    touring = true; document.body.classList.add('touring');
-    pill.hidden = false; btn.setAttribute('aria-pressed', 'true');
-    requestAnimationFrame(bar);
-    for (; tourIdx < nav.ids.length && touring && my === runId; tourIdx++) {
-      var id = nav.ids[tourIdx];
-      if (nav.current() !== id) nav.go(id);
-      await playWorld(id, tourIdx, my);
-    }
-    if (touring && my === runId) { stop(); nav.home(); }
-  }
-  function stop() {
-    if (!touring) return;
-    touring = false; runId++; clearTimeout(timer); cancelAnimationFrame(scrollRaf);
-    document.body.classList.remove('touring'); cards.classList.remove('on');
-    pill.hidden = true; btn.setAttribute('aria-pressed', 'false');
-  }
-  function start() {
-    if (touring) return;
-    var cur = nav.ids.indexOf(nav.current());
-    tourIdx = Math.max(0, cur);
-    if (cur > -1) document.getElementById('w-' + nav.current()).scrollTop = 0;
-    tour();
-  }
-  btn.addEventListener('click', function (e) { e.stopPropagation(); touring ? stop() : start(); });
-  pill.querySelector('button').addEventListener('click', function (e) { e.stopPropagation(); stop(); });
-  ['wheel', 'touchstart', 'mousedown'].forEach(function (ev) {
-    window.addEventListener(ev, function (e) { if (touring && !e.target.closest('.tour-btn, .tour-pill')) stop(); }, { passive: true, capture: true });
-  });
-  document.addEventListener('keydown', function (e) {
-    if (e.target.closest && e.target.closest('select, input, textarea')) return;
-    if (e.ctrlKey || e.metaKey || e.altKey) { if (touring) stop(); return; }
-    if (e.key === 'p' || e.key === 'P' || e.key === 'פ') { touring ? stop() : start(); return; }
-    if (touring) stop();
-  }, true);
-  // the progress bar runs only while the tour plays
-  var barFill = pill.querySelector('.tp-bar i');
-  function bar() {
-    if (!touring) return;
-    var left = Math.max(0, stepEnd - performance.now());
-    barFill.style.transform = 'scaleX(' + (1 - left / stepLen) + ')';
-    requestAnimationFrame(bar);
-  }
 })();

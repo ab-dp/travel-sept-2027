@@ -6,9 +6,9 @@
 //   rankMark html put before the rank line of the opening
 //   decorate(s, kit)  last changes to the world's v2 markup (after the headings, before the source marks);
 //            kit = { pic, key, has, manifest, depthOf, v2key, w }
-//   live     shallow-merged over the world's "live" in data/destinations.json, in v2.html only
+//   live     shallow-merged over the world's "live" in data/destinations.json, on the page
 // A world's own script, js/v2/<id>.js, is added after js/v2.js on its own.
-//   head     html added to <head> of v2.html;  bodyStart  html added right after <body>
+//   head     html added to <head> of the page;  bodyStart  html added right after <body>
 // The world's look lives in css/v2/<id>.css, which the build adds to css/bundle-v2.css on its own.
 
 // the signature object: a square cinnabar seal (lab/identity.css), in three places only

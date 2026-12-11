@@ -51,20 +51,15 @@ body[data-view="world"] .hud-links{visibility:hidden}
 
 /* ---------- GATE ---------- */
 .gate{position:relative; min-height:100svh; display:grid; grid-template-rows:auto 1fr; padding-top:84px; overflow:hidden; isolation:isolate}
-.gate-sky{position:absolute; inset:0; z-index:-1;
-  background:radial-gradient(1200px 600px at 85% -10%, rgba(111,227,255,.14), transparent 60%),
-             radial-gradient(900px 500px at 0% 110%, rgba(255,181,71,.12), transparent 60%), var(--bg)}
-.gate-sky canvas{position:absolute; inset:0; width:100%; height:100%; opacity:.9}
+
 .gate-head{display:grid; grid-template-columns:1.1fr .9fr; gap:12px 56px; align-items:end; padding-top:clamp(12px,3vh,40px); padding-bottom:clamp(20px,3.5vh,40px)}
 .gate-kicker{grid-column:1/-1; font:500 12.5px/1 var(--mono); letter-spacing:.22em; color:var(--muted); margin:0; display:flex; align-items:center; gap:10px; justify-content:flex-end}
-.blink{width:8px; height:8px; border-radius:50%; background:var(--good); box-shadow:0 0 12px var(--good); animation:pulse 2.4s infinite}
+
 .gate h1{margin:0; font-weight:900; font-size:clamp(46px,8.4vw,132px); line-height:.9; letter-spacing:-.035em; display:flex; flex-direction:column}
 .gate h1 .thin{font-weight:300; font-size:.48em; letter-spacing:-.01em; color:var(--acc); margin-top:.18em}
-.flap .ch{display:inline-block; white-space:pre}
+
 /* while a letter flips, the random glyph is drawn over the real one: the line never changes width (no layout shift) */
-.flap .ch[data-s]{position:relative; color:transparent; text-shadow:none}
-.flap .ch[data-s]::after{content:attr(data-s); position:absolute; inset:0; text-align:center; color:var(--ink); text-shadow:0 2px 30px rgba(0,0,0,.55)}
-.flap.thin .ch[data-s]::after{color:var(--acc)}
+
 .gate-lead{margin:0; color:#c3ccd8; font-size:clamp(15px,1.15vw,17px); max-width:56ch; font-weight:300}
 .gate-facts{grid-column:2; list-style:none; padding:0; margin:0; display:flex; flex-wrap:wrap; gap:8px}
 .gate-facts li{font-size:13px; padding:6px 12px; border:1px solid var(--line); border-radius:999px; color:var(--ink); background:rgba(255,255,255,.03)}
@@ -81,8 +76,7 @@ body[data-view="world"] .hud-links{visibility:hidden}
 .slice:hover img, .slice:focus-visible img{transform:scale(1.02); filter:saturate(1.05) brightness(1)}
 .s-shade{position:absolute; inset:0; z-index:-1; background:linear-gradient(to top, rgba(0,0,0,.85) 0%, rgba(0,0,0,.15) 55%, rgba(0,0,0,.35) 100%)}
 .s-rank{position:absolute; top:14px; inset-inline-end:16px; font:600 13px/1 var(--mono); letter-spacing:.1em; padding:6px 9px; border:1px solid rgba(255,255,255,.35); border-radius:999px; background:rgba(5,7,11,.35)}
-.s-native{position:absolute; top:12px; inset-inline-start:16px; font-size:clamp(22px,2.4vw,38px); font-weight:800; opacity:.0; transform:translateY(-10px); transition:opacity .6s, transform .8s var(--ease-out); letter-spacing:.04em; writing-mode:vertical-rl; text-shadow:0 2px 20px rgba(0,0,0,.5)}
-.slice:hover .s-native, .slice:focus-visible .s-native{opacity:.92; transform:none}
+
 .s-info{position:absolute; inset-inline:0; bottom:0; padding:18px; display:grid; gap:4px}
 .s-code{font:500 11.5px/1 var(--mono); letter-spacing:.14em; opacity:.75}
 .s-name{font-weight:800; font-size:clamp(19px,1.9vw,30px); line-height:1.05; white-space:nowrap}
@@ -176,10 +170,9 @@ th,td{border-bottom-color:var(--line)}
 .w-hero-media img.on{opacity:1; transform:scale(1.02)}
 .w-hero::before{content:""; position:absolute; inset:0; z-index:-2; background:linear-gradient(to top, var(--bg) 0%, color-mix(in srgb,var(--bg) 55%, transparent) 30%, transparent 65%), linear-gradient(to bottom, rgba(0,0,0,.45), transparent 30%)}
 .w-motif{position:absolute; inset:0; z-index:-1; pointer-events:none}
-.w-native{position:absolute; z-index:-1; inset-inline-end:calc(var(--gutter) - .06em); top:12vh; font-size:clamp(90px,17vw,280px); line-height:.9; font-weight:900; color:transparent; -webkit-text-stroke:1.5px rgba(255,255,255,.55); letter-spacing:.02em; white-space:nowrap; pointer-events:none; opacity:.8}
+
 .w-hero-copy{width:100%; padding-bottom:clamp(64px,10vh,110px)}
-.w-hud{display:flex; gap:8px; justify-content:flex-end; margin-bottom:22px}
-.w-hud span{font:500 11.5px/1 var(--mono); letter-spacing:.18em; padding:7px 10px; border:1px solid rgba(255,255,255,.35); border-radius:999px; background:rgba(0,0,0,.28)}
+
 .w-rank{margin:0 0 6px; font-size:15px; font-weight:500; color:var(--acc)}
 .w-title{margin:0; font-family:var(--display); font-size:clamp(64px,12vw,190px); line-height:.86; letter-spacing:-.04em; font-weight:900; color:#fff}
 .w-tag{margin:18px 0 0; max-width:40ch; font-size:clamp(17px,1.6vw,22px); font-weight:300; line-height:1.45; color:rgba(255,255,255,.92)}
@@ -194,8 +187,8 @@ th,td{border-bottom-color:var(--line)}
 /* hero entrance (class added by JS on world open) */
 .world.enter .w-title{animation:titleIn .8s var(--ease-out) both .1s}
 .world.font-wait .w-title{animation-play-state:paused}
-.world.enter .w-tag, .world.enter .w-quick, .world.enter .w-rank, .world.enter .w-hud{animation:fadeUp .6s var(--ease-out) both .25s}
-.world.enter .w-native{animation:nativeIn 1.2s var(--ease-out) both .1s}
+.world.enter .w-tag, .world.enter .w-quick, .world.enter .w-rank{animation:fadeUp .6s var(--ease-out) both .25s}
+
 @keyframes titleIn{from{clip-path:inset(0 0 100% 0); transform:translateY(.35em)}to{clip-path:inset(-10% 0 -10% 0); transform:none}}
 @keyframes fadeUp{from{opacity:0; transform:translateY(18px)}to{opacity:1; transform:none}}
 @keyframes nativeIn{from{opacity:0; transform:translateX(-6%)}to{opacity:.8; transform:none}}
@@ -303,14 +296,13 @@ th,td{border-bottom-color:var(--line)}
   radial-gradient(50% 25% at 80% 60%, rgba(255,240,225,.22), transparent 70%);
   animation:mist 18s ease-in-out infinite alternate}
 @keyframes mist{from{transform:translateX(-6%)}to{transform:translateX(6%)}}
-.world[data-world="china"] .w-native{-webkit-text-stroke:0; color:rgba(255,90,60,.82); writing-mode:vertical-rl; font-size:clamp(80px,10vw,170px); top:76px; mix-blend-mode:screen}
 
 /* Korea: Seoul night neon, pink + cyan scanlines */
 .world[data-world="korea"]{--bg:#06071a; --ink:#eef0ff; --muted:#9ea3cc; --line:rgba(57,230,255,.18); --paper:rgba(120,140,255,.05); --paper2:rgba(120,140,255,.08); --acc:#ff4d97; --acc2:#39e6ff; --gold:#39e6ff; --navy:#39e6ff; --display:"Heebo",sans-serif}
 .world[data-world="korea"] .w-title{text-shadow:0 0 18px rgba(255,77,151,.75), 0 0 60px rgba(255,77,151,.45)}
 .world[data-world="korea"] .w-motif{background:repeating-linear-gradient(to bottom, rgba(57,230,255,.06) 0 1px, transparent 1px 4px); mix-blend-mode:screen; animation:scan 6s linear infinite}
 @keyframes scan{to{background-position:0 120px}}
-.world[data-world="korea"] .w-native{-webkit-text-stroke:1.5px #39e6ff; filter:drop-shadow(0 0 14px rgba(57,230,255,.8)); animation:neon 5s infinite}
+
 @keyframes neon{0%,92%,100%{opacity:.85}93%{opacity:.35}95%{opacity:.85}96%{opacity:.5}}
 .world[data-world="korea"] .xcard:hover{box-shadow:0 0 0 1px var(--acc2), 0 0 40px -10px var(--acc2)}
 
@@ -322,7 +314,7 @@ th,td{border-bottom-color:var(--line)}
   radial-gradient(circle at 75% 85%, rgba(255,207,74,.2), transparent 35%);
   mix-blend-mode:soft-light; animation:caustic 9s ease-in-out infinite alternate}
 @keyframes caustic{from{transform:scale(1) translateY(0)}to{transform:scale(1.15) translateY(-3%)}}
-.world[data-world="thai"] .w-native{-webkit-text-stroke:1.5px rgba(255,207,74,.75); font-size:clamp(64px,11vw,190px)}
+
 .world[data-world="thai"] .xcard, .world[data-world="thai"] .card, .world[data-world="thai"] .trip{border-radius:32px}
 
 /* Japan: paper, ink and the red sun. The one light world */
@@ -331,7 +323,7 @@ th,td{border-bottom-color:var(--line)}
 .world[data-world="japan"] .w-title{font-weight:300; letter-spacing:-.02em}
 .world[data-world="japan"] .w-motif::after{content:""; position:absolute; width:clamp(160px,22vw,340px); aspect-ratio:1; border-radius:50%; background:#d7263d; top:16vh; inset-inline-start:12vw; mix-blend-mode:multiply; opacity:.85; animation:sun 2.4s var(--ease-out) both .3s}
 @keyframes sun{from{transform:translateY(40px) scale(.7); opacity:0}}
-.world[data-world="japan"] .w-native{-webkit-text-stroke:0; color:#fff; writing-mode:vertical-rl; font-weight:300; font-size:clamp(90px,13vw,220px); opacity:.9; font-family:"Noto Serif Hebrew",serif}
+
 .world[data-world="japan"] .nights div{color:#fff}
 .world[data-world="japan"] .nights div:nth-child(2n){background:#17161a}
 .world[data-world="japan"] .xcard, .world[data-world="japan"] .card, .world[data-world="japan"] .trip, .world[data-world="japan"] .facts-card{border-radius:4px; box-shadow:0 20px 40px -30px rgba(0,0,0,.4)}
@@ -344,7 +336,6 @@ th,td{border-bottom-color:var(--line)}
 .world[data-world="peru"] .w-title{font-weight:400; letter-spacing:-.02em}
 .world[data-world="peru"] .w-motif{opacity:.35; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600' viewBox='0 0 600 600'%3E%3Cg fill='none' stroke='%23ffffff' stroke-width='1'%3E%3Cpath d='M0 420 Q150 330 300 400 T600 360'/%3E%3Cpath d='M0 450 Q150 360 300 430 T600 390'/%3E%3Cpath d='M0 480 Q150 390 300 460 T600 420'/%3E%3Cpath d='M0 510 Q150 420 300 490 T600 450'/%3E%3Cpath d='M0 540 Q150 450 300 520 T600 480'/%3E%3Cpath d='M0 300 Q120 220 260 280 T600 240'/%3E%3Cpath d='M0 330 Q120 250 260 310 T600 270'/%3E%3Cpath d='M0 360 Q120 280 260 340 T600 300'/%3E%3C/g%3E%3C/svg%3E"); background-size:900px; mix-blend-mode:overlay; animation:topo 40s linear infinite}
 @keyframes topo{to{background-position:-900px 0}}
-.world[data-world="peru"] .w-native{font-size:clamp(54px,9vw,150px); -webkit-text-stroke:1.5px rgba(143,211,255,.7); top:14vh}
 
 /* Taiwan: tea-hill green, lantern amber, floating lights */
 .world[data-world="taiwan"]{--bg:#06110c; --ink:#eaf6ee; --muted:#93b39f; --line:rgba(84,214,138,.18); --paper:rgba(84,214,138,.045); --paper2:rgba(84,214,138,.08); --acc:#5fe39a; --acc2:#ffb347; --gold:#ffb347; --navy:#ffb347; --display:"Karantina",sans-serif}
@@ -357,7 +348,6 @@ th,td{border-bottom-color:var(--line)}
   radial-gradient(4px 4px at 45% 25%, #ffb347, transparent), radial-gradient(6px 6px at 60% 70%, #ffcf80, transparent);
   filter:drop-shadow(0 0 6px #ffb347); animation:lantern 14s ease-in-out infinite alternate}
 @keyframes lantern{from{transform:translateY(4%)}to{transform:translateY(-6%)}}
-.world[data-world="taiwan"] .w-native{-webkit-text-stroke:0; color:rgba(255,179,71,.85); writing-mode:vertical-rl; font-size:clamp(80px,10vw,170px); top:76px; mix-blend-mode:screen}
 
 /* dock follows the world accent */
 body[data-world="japan"] .dock{background:rgba(242,238,230,.7); border-color:rgba(0,0,0,.1)}
@@ -393,14 +383,14 @@ body[data-world="japan"] .hud-top{background:linear-gradient(to bottom, rgba(0,0
   .slice .s-meta{opacity:.9; max-height:30px}
   .slice:first-child .s-enter{opacity:1; transform:none}
   .slice img{transform:scale(1.02); filter:none}
-  .s-native{display:none}
+
   .xp{grid-template-columns:1fr}
   .xp .xcard, .xp .xcard:nth-child(n){grid-column:auto}
-  .w-native{font-size:clamp(60px,22vw,120px) !important; top:84px !important}
+
   .w-title{font-size:clamp(56px,17vw,96px)}
   .world[data-world="taiwan"] .w-title{font-size:clamp(84px,26vw,130px)}
   .w-hero-copy{padding-bottom:84px}
-  .w-hud{justify-content:flex-start}
+
   .w-cue{display:none}
   .w-window{height:44svh; clip-path:none}
   .d-dot{width:34px; height:34px}
@@ -421,7 +411,7 @@ body[data-world="japan"] .hud-top{background:linear-gradient(to bottom, rgba(0,0
   .nights div, .vibe .m i{transform:none}
 }
 @media print{
-  .hud-top,.dock,.gate-sky{display:none}
+  .hud-top,.dock{display:none}
   .world{position:static; display:block !important}
 }
 body[data-view="world"] .brand{opacity:0; pointer-events:none}
@@ -435,7 +425,7 @@ body[data-world="japan"] .toggle button[aria-pressed="true"]{background:#17161a;
    ========================================================= */
 /* numbers: steady widths, isolated from RTL flow */
 .w-quick b, .score b, .prices td, .cost td, .stops .n, .pass .rank, .s-rank, .vs-col .big, .facts-card .big, .nights div{font-variant-numeric:tabular-nums}
-.s-code, .w-hud span, .w-next small{unicode-bidi:isolate; direction:ltr}
+.s-code, .w-next small{unicode-bidi:isolate; direction:ltr}
 .s-code{justify-self:stretch; text-align:right}
 /* section numbers: "02 ——" reads right in RTL */
 .home-main h2::before, .w-body h3.sec::before{content:"\2014\2014  " attr(data-num); direction:ltr; unicode-bidi:isolate; text-align:right; white-space:pre}
@@ -450,13 +440,13 @@ body[data-world="japan"] .toggle button[aria-pressed="true"]{background:#17161a;
 .w-hero-copy{position:relative}
 .w-hero-copy::before{content:""; position:absolute; z-index:-1; inset:-30% -20% 0; background:radial-gradient(70% 70% at 70% 80%, rgba(0,0,0,.5), transparent 75%); pointer-events:none}
 .w-tag{text-shadow:0 1px 18px rgba(0,0,0,.45)}
-.w-hud{flex-wrap:wrap}
+
 .deck:focus{outline:none}
 
 /* Japan hero: dark ink scrim, paper only at the very bottom edge */
 .world[data-world="japan"] .w-hero::before{background:linear-gradient(to top, var(--bg) 0%, rgba(23,22,26,.72) 9%, rgba(23,22,26,.35) 42%, transparent 70%), linear-gradient(to bottom, rgba(0,0,0,.4), transparent 30%)}
 .world[data-world="japan"] .w-rank{color:#ff8a98}
-.world[data-world="japan"] .w-native{inset-inline-end:auto; left:var(--gutter); right:auto; top:96px; bottom:auto}
+
 .world[data-world="japan"] .w-quick div{background:rgba(23,22,26,.45)}
 
 /* cinematic window: full bleed with a soft vignette */
@@ -467,7 +457,6 @@ body[data-world="japan"] .toggle button[aria-pressed="true"]{background:#17161a;
 .xp .xcard::after{content:""; position:absolute; inset:0; border-radius:inherit; pointer-events:none; opacity:0; transition:opacity .5s;
   background:radial-gradient(420px circle at var(--mx) var(--my), var(--glow), transparent 60%)}
 .xp .xcard:hover::after{opacity:1}
-.ripple{position:absolute; border-radius:50%; pointer-events:none; background:radial-gradient(circle, rgba(34,224,207,.45), rgba(255,207,74,.15) 50%, transparent 70%); z-index:3}
 
 /* ---------- section heading motif per world ---------- */
 .w-body h3.sec{position:relative}
@@ -536,15 +525,13 @@ body[data-world="japan"] .toggle button[aria-pressed="true"]{background:#17161a;
   .s-name{font-size:18px; white-space:normal}
 }
 @media (max-width:760px){
-  .w-hud span{font-size:10.5px; padding:6px 8px}
-  .w-hud{justify-content:flex-end}
+
   .slice:not(:first-child) .s-meta, .slice:not(:first-child) .s-code, .slice:not(:first-child) .s-enter{display:none}
   .slice:not(:first-child) .s-info{padding:16px 18px}
   .slice:not(:first-child) .s-rank{top:auto; bottom:16px; left:16px; right:auto}
   .nights{height:auto; min-height:54px}
   .nights div{font-size:11.5px; line-height:1.25; padding:6px 4px; text-align:center}
-  .w-native{mix-blend-mode:normal !important}
-  .world[data-world="japan"] .w-native{left:12px}
+
   .world[data-world="japan"] .w-motif::after{inset-inline-start:auto; right:-10vw; top:12vh; width:46vw}
   .stops .n{width:46px !important; height:46px; margin-inline:4px; font-size:13px}
   .stops li::before{inset-inline-start:26px}
@@ -594,28 +581,19 @@ body[data-world="japan"] .toggle button[aria-pressed="true"]{background:#17161a;
 .tour-btn[aria-pressed="true"] svg{fill:#4fe0a0}
 body[data-view="world"] .tour-btn{margin-inline-start:auto}
 body[data-world="japan"] .tour-btn{background:rgba(242,238,230,.8); color:#17161a; border-color:rgba(0,0,0,.12)}
-.tour-pill{position:fixed; z-index:75; top:16px; left:50%; transform:translateX(-50%); display:flex; align-items:center; gap:12px; padding:8px 8px 8px 16px; border-radius:999px; background:rgba(10,12,16,.88); border:1px solid rgba(255,255,255,.14); color:#fff; font-size:13px}
-.tour-pill[hidden]{display:none}
+
 .tp-dot{width:8px; height:8px; border-radius:50%; background:#ff4b4b; animation:pulse 1.6s infinite}
 .tp-bar{width:70px; height:3px; border-radius:3px; background:rgba(255,255,255,.18); overflow:hidden}
 .tp-bar i{display:block; height:100%; background:#fff; transform-origin:right; transform:scaleX(0)}
-.tour-pill button{font:600 12px var(--sans); color:#000; background:#fff; border:0; border-radius:999px; padding:6px 12px; cursor:pointer}
-body.touring .dock{opacity:.35; transition:opacity .4s}
+
 @media (max-width:760px){ .tour-btn span{display:none} .tour-btn{padding:0 12px} }
 .route-map text{direction:ltr; unicode-bidi:plaintext}
 /* presentation film: letterbox, chapter card, quiet chrome */
-body.touring::before, body.touring::after{content:""; position:fixed; left:0; right:0; height:5.5vh; background:#000; z-index:74; pointer-events:none; animation:lbIn 1s var(--ease-out) both}
-body.touring::before{top:0} body.touring::after{bottom:0}
+
 @keyframes lbIn{from{transform:scaleY(0)} to{transform:scaleY(1)}}
-body.touring .hud-top, body.touring .dock{opacity:0; pointer-events:none; transition:opacity .6s}
-body.touring .tour-pill{top:calc(5.5vh + 10px); opacity:.55; transition:opacity .3s}
-body.touring .tour-pill:hover{opacity:1}
-.tour-card{position:fixed; z-index:76; inset-inline-start:var(--gutter, 24px); bottom:calc(5.5vh + 28px); display:grid; gap:6px; color:#fff; pointer-events:none; opacity:0; text-shadow:0 2px 24px rgba(0,0,0,.6)}
-.tour-card .tc-num{font:500 13px/1 var(--mono, monospace); letter-spacing:.2em; opacity:.8}
-.tour-card .tc-name{font-size:clamp(28px, 4vw, 54px); font-weight:800; line-height:1}
-.tour-card.on{animation:tcIn 4.2s var(--ease-out) both}
+
 @keyframes tcIn{0%{opacity:0; transform:translateY(16px)} 15%,70%{opacity:1; transform:none} 100%{opacity:0; transform:translateY(-8px)}}
-@media (prefers-reduced-motion: reduce){ body.touring::before, body.touring::after, .tour-card.on{animation:none} .tour-card.on{opacity:1} }
+
 @media (max-width:760px){ .world{scrollbar-width:none} .world::-webkit-scrollbar{display:none} }
 /* comfortable touch targets */
 .brand{min-height:40px}
@@ -628,7 +606,7 @@ body.touring .tour-pill:hover{opacity:1}
 /* the <picture> wrapper is invisible to layout: the <img> inside keeps every existing rule */
 picture{display:contents}
 /* a world's looping hero effects rest once the hero has scrolled out of view (js/site.js toggles .hero-off) */
-.world.hero-off .w-motif, .world.hero-off .w-motif::after, .world.hero-off .w-native, .world.hero-off .w-cue span{animation-play-state:paused}
+.world.hero-off .w-motif, .world.hero-off .w-motif::after, .world.hero-off .w-cue span{animation-play-state:paused}
 /* notch and rounded corners */
 .hud-top{padding-top:max(14px, env(safe-area-inset-top)); padding-inline:max(var(--gutter), env(safe-area-inset-right)) max(var(--gutter), env(safe-area-inset-left))}
 .xp a.ph{min-height:44px; display:inline-flex; align-items:center}

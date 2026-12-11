@@ -36,6 +36,7 @@ varying vec2 vUv;
 uniform sampler2D uImg;
 uniform sampler2D uDepth;
 uniform vec2 uCover;    // share of the photo the host shows on each axis, divided by the overscan
+uniform vec2 uPan;      // shift of the visible window from the photo's centre (the photo's object-position)
 uniform vec2 uOff;      // parallax offset at depth 1, in photo units
 uniform vec2 uCenter;   // where the camera pushes toward, in screen units
 uniform float uFocus;   // the depth that stays still
@@ -46,7 +47,7 @@ uniform float uAmt;
 uniform vec3 uColor;
 uniform float uWater;   // screen height (0 top, 1 bottom) where water starts, for the ripple
 
-vec2 toImg(vec2 s) { return clamp((s - 0.5) * uCover + 0.5, 0.001, 0.999); }
+vec2 toImg(vec2 s) { return clamp((s - 0.5) * uCover + 0.5 + uPan, 0.001, 0.999); }
 
 // Where screen point s finds the layer at depth h: near layers move more than far ones, both for the parallax
 // and for the camera push (which closes in on near layers faster, so the picture opens up as you enter it).
@@ -183,7 +184,7 @@ void main() {
     const loc = gl.getAttribLocation(prog, 'aPos');
     gl.enableVertexAttribArray(loc);
     gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
-    for (const n of ['uImg', 'uDepth', 'uCover', 'uOff', 'uCenter', 'uFocus', 'uPush', 'uTime', 'uAtmo', 'uAmt', 'uColor', 'uWater']) U[n] = gl.getUniformLocation(prog, n);
+    for (const n of ['uImg', 'uDepth', 'uCover', 'uPan', 'uOff', 'uCenter', 'uFocus', 'uPush', 'uTime', 'uAtmo', 'uAmt', 'uColor', 'uWater']) U[n] = gl.getUniformLocation(prog, n);
     gl.uniform1i(U.uImg, 0);
     gl.uniform1i(U.uDepth, 1);
 
@@ -256,6 +257,14 @@ void main() {
     return p;
   }
 
+  // the photo's object-position as two fractions (50% 50% unless css/v2/focus.css moves it)
+  function focus(host) {
+    const img = host.querySelector('img');
+    const p = img ? getComputedStyle(img).objectPosition.split(' ') : [];
+    const f = (v) => (v && v.endsWith('%') ? parseFloat(v) / 100 : 0.5);
+    return [f(p[0]), f(p[1])];
+  }
+
   function resize() {
     if (!S.host || !S.size || !gl) return;
     const dpr = Math.min(devicePixelRatio || 1, MAX_DPR);
@@ -263,9 +272,12 @@ void main() {
     const cw = Math.max(1, Math.round(w * dpr)), ch = Math.max(1, Math.round(h * dpr));
     if (canvas.width !== cw || canvas.height !== ch) { canvas.width = cw; canvas.height = ch; }
     gl.viewport(0, 0, cw, ch);
-    // object-fit: cover, centred
+    // object-fit: cover, at the photo's own object-position (css/v2/focus.css), so the canvas shows the same crop
     const scale = Math.max(w / S.size.w, h / S.size.h);
-    gl.uniform2f(U.uCover, w / (S.size.w * scale) / OVERSCAN, h / (S.size.h * scale) / OVERSCAN);
+    const sx = w / (S.size.w * scale), sy = h / (S.size.h * scale);
+    gl.uniform2f(U.uCover, sx / OVERSCAN, sy / OVERSCAN);
+    const pos = focus(S.host);
+    gl.uniform2f(U.uPan, (pos[0] - 0.5) * (1 - sx), (pos[1] - 0.5) * (1 - sy));
   }
 
   const ro = typeof ResizeObserver === 'function' ? new ResizeObserver(() => { resize(); draw(); }) : null;

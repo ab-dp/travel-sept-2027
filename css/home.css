@@ -13,8 +13,7 @@
     linear-gradient(to bottom, rgba(5,7,11,.72) 0%, rgba(5,7,11,.42) 38%, rgba(5,7,11,.62) 70%, var(--bg) 100%),
     radial-gradient(80% 70% at 80% 30%, rgba(5,7,11,.3), rgba(5,7,11,.6))}
 @keyframes hmKen{from{transform:scale(1.04) translate3d(0,0,0)} to{transform:scale(1.16) translate3d(-1.5%,-1%,0)}}
-.gate-sky{background:radial-gradient(1000px 520px at 85% -10%, rgba(111,227,255,.10), transparent 60%)}
-.gate-sky canvas{opacity:.45; mix-blend-mode:screen}
+
 .gate h1, .gate-lead{text-shadow:0 2px 30px rgba(0,0,0,.55)}
 .gate-lead{color:#d5dce6}
 .gate-facts li{background:rgba(5,7,11,.62); border-color:rgba(255,255,255,.18)}
@@ -39,7 +38,7 @@
 .gate.previewing .slice{--grow:1; animation:none}
 .gate.previewing .deck:hover .slice, .gate.previewing .deck:focus-within .slice{--grow:1}
 .gate.previewing .deck .slice:hover, .gate.previewing .deck .slice:focus-visible{--grow:1.35}
-.gate.previewing .slice .s-native, .gate.previewing .slice .s-meta, .gate.previewing .slice .s-enter, .gate.previewing .slice .s-code{display:none}
+ .gate.previewing .slice .s-meta, .gate.previewing .slice .s-enter, .gate.previewing .slice .s-code{display:none}
 .gate.previewing .slice .s-info{padding:12px 14px}
 .gate.previewing .slice .s-name{font-size:16px}
 .gate.previewing .slice .s-rank{top:10px; inset-inline-end:10px; font-size:11px; padding:4px 7px}

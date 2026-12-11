@@ -1,4 +1,4 @@
-/* v2.html only · Argentina and Peru: the altimeter (tools/v2/peru.mjs, css/v2/peru.css).
+/* Argentina and Peru: the altimeter (tools/v2/peru.mjs, css/v2/peru.css).
    Fixed at the side of the screen on wide screens, it shows while the altitude stack (the experiences, lowest first) is on
    screen, and reads the height of the experience in the middle of the screen, interpolated between two cards, so the meter
    and the numbers in the margin always agree. The dot climbs a rail whose five stops (Buenos Aires 25 m to Cusco 3,400 m)
@@ -68,6 +68,6 @@
   window.addEventListener('resize', ask);
   document.addEventListener('world:opening', function (e) { open = e.detail.id === 'peru'; show(false); if (open) ask(); });
   document.addEventListener('world:closed', function (e) { if (e.detail && e.detail.id === 'peru') { open = false; show(false); } });
-  // a link straight to the world (v2.html#peru) opens it before this file has loaded
+  // a link straight to the world (index.html#peru) opens it before this file has loaded
   if (window.__nav && window.__nav.current && window.__nav.current() === 'peru') { open = true; ask(); }
 })();

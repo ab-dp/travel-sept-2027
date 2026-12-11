@@ -1,4 +1,4 @@
-/* v2.html only. The decision board and the budget calculator.
+/* The decision board and the budget calculator.
    Board: nine weights over the scores of the method table re-rank the destinations. The published score is the start;
    moving a weight adds the change that weight makes (so our own weights give exactly the published ranking).
    Two people can each set their own; the list follows both together and says where they agree.

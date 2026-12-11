@@ -1,0 +1,19 @@
+/* =========================================================
+   v2 · focal points: where a photo is cropped when its frame has another shape than the photo.
+   Only photos whose subject sits off centre are listed. js/live.js reads the same object-position,
+   so the depth canvas over a photo shows exactly the same crop.
+   ========================================================= */
+
+/* Leshan: the Buddha's face is on the left of the photo */
+.v2 img[data-key="china-xp-5"]{object-position:16% 50%}
+/* Xinyi: Taipei 101 stands on the left */
+.v2 img[data-key="taiwan-xinyi"]{object-position:24% 50%}
+/* Maya Bay: the narrow door and the tall phone hero hold the cliff on the right, not the empty water between */
+.v2 .slice img[data-key="thai-hero-0"], .v2 .w-hero-media img[data-key="thai-hero-0"]{object-position:74% 42%}
+/* Machu Picchu: the ruins sit right of centre and low */
+.v2 .slice img[data-key="peru-hero-0"]{object-position:60% 72%}
+/* Peru's opening panorama: Machu Picchu sits right of centre, so a tall phone crop must slide to it, not to the empty slope */
+.v2 .w-hero-media img[data-key="peru-hero-0"]{object-position:62% 50%}
+@media (max-aspect-ratio: 1/1){ .v2 .w-hero-media img[data-key="peru-hero-0"]{object-position:66% 50%} }
+/* Seoul at night: the top half is empty sky; on a wide screen keep the lit city and the bridges in the frame */
+.v2 .w-hero-media img[data-key="korea-night"]{object-position:50% 78%}

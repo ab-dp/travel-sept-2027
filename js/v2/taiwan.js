@@ -1,4 +1,4 @@
-/* v2.html only · Taiwan: the signature object. Nine lanterns hang on a string at the side of the screen and light
+/* Taiwan: the signature object. Nine lanterns hang on a string at the side of the screen and light
    one by one as the reader goes down the world, in order, so the first lanterns come on as the alley opens.
    Decorative (aria-hidden). The world's height is read once per opening and resize; the scroll needs scrollTop alone. */
 (function () {
