@@ -509,5 +509,103 @@
   "page": "https://commons.wikimedia.org/wiki/File:Shanghai_Bund-20150516-RM-173803.jpg",
   "artist": "Ermell",
   "license": "CC BY-SA 4.0"
+ },
+ "japan-shibuya": {
+  "q": "Shibuya Scramble Crossing 14-09-2024.jpg",
+  "title": "Shibuya Scramble Crossing 14-09-2024.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Shibuya_Scramble_Crossing_14-09-2024.jpg",
+  "artist": "BWard 1997",
+  "license": "CC BY 4.0"
+ },
+ "peru-ceviche": {
+  "q": "Ceviche de pescado (La Punta, Callao).jpg",
+  "title": "Ceviche de pescado (La Punta, Callao).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Ceviche_de_pescado_(La_Punta,_Callao).jpg",
+  "artist": "Jorge G. Mori",
+  "license": "Public domain"
+ },
+ "peru-tango": {
+  "q": "Tango Porteño.jpg",
+  "title": "Tango Porteño.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Tango_Porte%C3%B1o.jpg",
+  "artist": "Manticora87",
+  "license": "CC BY-SA 4.0"
+ },
+ "korea-han": {
+  "q": "Han River Seoul skyline Pixabay 1214950.jpg",
+  "title": "Han River Seoul skyline Pixabay 1214950.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Han_River_Seoul_skyline_Pixabay_1214950.jpg",
+  "artist": "USAGI_POST",
+  "license": "CC0"
+ },
+ "thai-dusk": {
+  "q": "Bangkok - City skyline at sunset.JPG",
+  "title": "Bangkok - City skyline at sunset.JPG",
+  "page": "https://commons.wikimedia.org/wiki/File:Bangkok_-_City_skyline_at_sunset.JPG",
+  "artist": "Azreey",
+  "license": "CC BY-SA 3.0"
+ },
+ "thai-benjakitti": {
+  "q": "Bangkok, Thailand, Benjakitti Park, 2024.jpg",
+  "title": "Bangkok, Thailand, Benjakitti Park, 2024.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Bangkok,_Thailand,_Benjakitti_Park,_2024.jpg",
+  "artist": "OPK-Photography",
+  "license": "CC BY-SA 4.0"
+ },
+ "thai-yaowarat": {
+  "q": "Yaowarat at night (32455695783).jpg",
+  "title": "Yaowarat at night (32455695783).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Yaowarat_at_night_(32455695783).jpg",
+  "artist": "Ninara from Helsinki, Finland",
+  "license": "CC BY 2.0"
+ },
+ "thai-watarun": {
+  "q": "Templo Wat Arun, Bangkok, Tailandia, 2013-08-22, DD 37.jpg",
+  "title": "Templo Wat Arun, Bangkok, Tailandia, 2013-08-22, DD 37.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Templo_Wat_Arun,_Bangkok,_Tailandia,_2013-08-22,_DD_37.jpg",
+  "artist": "Diego Delso",
+  "license": "CC BY-SA 3.0"
+ },
+ "thai-elephant": {
+  "q": "Elephant d'Asie (Elephant nature park, Thaïlande).jpg",
+  "title": "Elephant d'Asie (Elephant nature park, Thaïlande).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Elephant_d%27Asie_(Elephant_nature_park,_Tha%C3%AFlande).jpg",
+  "artist": "Chirstelle EL JAMALI",
+  "license": "CC BY 4.0"
+ },
+ "thai-samui": {
+  "q": "Koh Samui, Island, Beach, Thailand.jpg",
+  "title": "Koh Samui, Island, Beach, Thailand.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Koh_Samui,_Island,_Beach,_Thailand.jpg",
+  "artist": "Vyacheslav Argenberg",
+  "license": "CC BY 4.0"
+ },
+ "taiwan-jiufen": {
+  "q": "Jiufen at night lantern glow.jpg",
+  "title": "Jiufen at night lantern glow.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Jiufen_at_night_lantern_glow.jpg",
+  "artist": "Sunkenbean",
+  "license": "CC BY-SA 4.0"
+ },
+ "taiwan-raohe": {
+  "q": "Raohe Night Market 2022.jpg",
+  "title": "Raohe Night Market 2022.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Raohe_Night_Market_2022.jpg",
+  "artist": "Ji Soo Song",
+  "license": "CC BY 2.0"
+ },
+ "taiwan-beitou": {
+  "q": "Thermal Valley in Beitou.jpg",
+  "title": "Thermal Valley in Beitou.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Thermal_Valley_in_Beitou.jpg",
+  "artist": "GiveMeMollusks",
+  "license": "CC0"
+ },
+ "taiwan-xinyi": {
+  "q": "Xinyi Taipei 2016 panorama.jpg",
+  "title": "Xinyi Taipei 2016 panorama.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Xinyi_Taipei_2016_panorama.jpg",
+  "artist": "ynes95",
+  "license": "CC BY-SA 2.0"
  }
 }
