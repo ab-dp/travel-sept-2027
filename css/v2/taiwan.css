@@ -140,7 +140,7 @@
   .v2 .world[data-world="taiwan"] .xp[data-strip]{margin-inline:calc(var(--gutter) * -1); padding-inline:var(--gutter); scroll-padding-inline:var(--gutter)}
   .v2 .world[data-world="taiwan"] .xp .xcard, .v2 .world[data-world="taiwan"] .xp .xcard:nth-child(n){flex-basis:78%}
   .v2 .world[data-world="taiwan"] .x-img, .v2 .world[data-world="taiwan"] .xp .xcard:nth-child(-n+2) .x-img{aspect-ratio:4 / 3}
-  .v2 .tw-lanterns{inset-inline-end:7px; gap:12px}
+  .v2 .tw-lanterns{inset-inline-end:3px; gap:12px}
   .v2 .tw-lanterns i{width:8px; height:11px}
   .v2 .tw-doors{grid-template-columns:1fr}
   .v2 .tw-door{aspect-ratio:16 / 9}
@@ -155,4 +155,12 @@
 @media (prefers-reduced-motion: reduce){
   .v2 .world[data-world="taiwan"] .w-body h3.sec::after{transform:none !important; transition:none}
   .v2 .tw-lanterns i{transition:none}
+}
+
+/* phones: the places stack one under another, full width, and the page scrolls only down (no sideways strip, no scroll inside a scroll) */
+@media (max-width:760px){
+  .v2 .world[data-world="taiwan"] .xp, .v2 .world[data-world="taiwan"] .xp[data-strip]{display:flex; flex-direction:column; gap:32px; overflow:visible; scroll-snap-type:none;
+    margin-inline:0; padding-inline:0; padding-bottom:0}
+  .v2 .world[data-world="taiwan"] .xp .xcard, .v2 .world[data-world="taiwan"] .xp .xcard:nth-child(n){flex:none; width:100%}
+  .v2 .world[data-world="taiwan"] .xp .x-img, .v2 .world[data-world="taiwan"] .xp .xcard:nth-child(n) .x-img{aspect-ratio:4 / 3}
 }

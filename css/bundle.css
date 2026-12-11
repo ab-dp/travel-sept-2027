@@ -1496,6 +1496,9 @@ body[data-world="taiwan"] .d-prog{background:#ffb347}
 /* the footer note sits in a .wrap inside the footer's .wrap: no second inset, so it lines up with the link and the sections above */
 .v2 .site-foot .wrap .wrap{padding-inline:0; max-width:none; margin-inline:0}
 
+/* the ranking table on phones scrolls sideways only, so a vertical swipe on it always moves the page */
+@media (max-width:760px){ .v2 .tablewrap{overflow-y:hidden; overscroll-behavior-x:contain} }
+
 /* =========================================================
    v2 · focal points: where a photo is cropped when its frame has another shape than the photo.
    Only photos whose subject sits off centre are listed. js/live.js reads the same object-position,
@@ -1800,6 +1803,14 @@ body[data-world="taiwan"] .d-prog{background:#ffb347}
 
 /* the name over the misty pillars: a brighter veil, so the letters read as light stone with the view showing through */
 .v2 .world[data-world="china"] .w-title-fill{background-image:linear-gradient(rgba(255,250,240,.66),rgba(255,250,240,.56)), var(--fill)}
+
+/* phones: the places stack one under another, full width, and the page scrolls only down (no sideways strip, no scroll inside a scroll) */
+@media (max-width:760px){
+  .v2 .world[data-world="china"] .xp, .v2 .world[data-world="china"] .xp[data-strip]{display:flex; flex-direction:column; gap:32px; overflow:visible; scroll-snap-type:none;
+    margin-inline:0; padding-inline:0; padding-bottom:0}
+  .v2 .world[data-world="china"] .xp .xcard, .v2 .world[data-world="china"] .xp .xcard:nth-child(n){flex:none; width:100%}
+  .v2 .world[data-world="china"] .xp .x-img, .v2 .world[data-world="china"] .xp .xcard:nth-child(n) .x-img{aspect-ratio:4 / 3}
+}
 
 /* =========================================================
    v2 · Korea, "Seoul after midnight"
@@ -2140,6 +2151,14 @@ body[data-world="taiwan"] .d-prog{background:#ffb347}
 .v2 .strip-btn[aria-disabled="true"]{opacity:.35; cursor:default}
 .v2 .world[data-world="taiwan"] .strip-btn{border-radius:0}
 @media (max-width:760px){ .v2 .strip-nav{display:none} }
+
+/* phones: the places stack one under another, full width, and the page scrolls only down (no sideways strip, no scroll inside a scroll) */
+@media (max-width:760px){
+  .v2 .world[data-world="thai"] .xp, .v2 .world[data-world="thai"] .xp[data-strip]{display:flex; flex-direction:column; gap:32px; overflow:visible; scroll-snap-type:none;
+    margin-inline:0; padding-inline:0; padding-bottom:0}
+  .v2 .world[data-world="thai"] .xp .xcard, .v2 .world[data-world="thai"] .xp .xcard:nth-child(n){flex:none; width:100%}
+  .v2 .world[data-world="thai"] .xp .x-img, .v2 .world[data-world="thai"] .xp .xcard:nth-child(n) .x-img{aspect-ratio:4 / 3}
+}
 
 /* =========================================================
    v2 · Japan, "ma, the space between" (phase 5), on China's kit (css/v2/china.css).
@@ -2653,7 +2672,7 @@ body[data-world="taiwan"] .d-prog{background:#ffb347}
   .v2 .world[data-world="taiwan"] .xp[data-strip]{margin-inline:calc(var(--gutter) * -1); padding-inline:var(--gutter); scroll-padding-inline:var(--gutter)}
   .v2 .world[data-world="taiwan"] .xp .xcard, .v2 .world[data-world="taiwan"] .xp .xcard:nth-child(n){flex-basis:78%}
   .v2 .world[data-world="taiwan"] .x-img, .v2 .world[data-world="taiwan"] .xp .xcard:nth-child(-n+2) .x-img{aspect-ratio:4 / 3}
-  .v2 .tw-lanterns{inset-inline-end:7px; gap:12px}
+  .v2 .tw-lanterns{inset-inline-end:3px; gap:12px}
   .v2 .tw-lanterns i{width:8px; height:11px}
   .v2 .tw-doors{grid-template-columns:1fr}
   .v2 .tw-door{aspect-ratio:16 / 9}
@@ -2668,4 +2687,12 @@ body[data-world="taiwan"] .d-prog{background:#ffb347}
 @media (prefers-reduced-motion: reduce){
   .v2 .world[data-world="taiwan"] .w-body h3.sec::after{transform:none !important; transition:none}
   .v2 .tw-lanterns i{transition:none}
+}
+
+/* phones: the places stack one under another, full width, and the page scrolls only down (no sideways strip, no scroll inside a scroll) */
+@media (max-width:760px){
+  .v2 .world[data-world="taiwan"] .xp, .v2 .world[data-world="taiwan"] .xp[data-strip]{display:flex; flex-direction:column; gap:32px; overflow:visible; scroll-snap-type:none;
+    margin-inline:0; padding-inline:0; padding-bottom:0}
+  .v2 .world[data-world="taiwan"] .xp .xcard, .v2 .world[data-world="taiwan"] .xp .xcard:nth-child(n){flex:none; width:100%}
+  .v2 .world[data-world="taiwan"] .xp .x-img, .v2 .world[data-world="taiwan"] .xp .xcard:nth-child(n) .x-img{aspect-ratio:4 / 3}
 }

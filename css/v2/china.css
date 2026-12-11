@@ -137,3 +137,11 @@
 
 /* the name over the misty pillars: a brighter veil, so the letters read as light stone with the view showing through */
 .v2 .world[data-world="china"] .w-title-fill{background-image:linear-gradient(rgba(255,250,240,.66),rgba(255,250,240,.56)), var(--fill)}
+
+/* phones: the places stack one under another, full width, and the page scrolls only down (no sideways strip, no scroll inside a scroll) */
+@media (max-width:760px){
+  .v2 .world[data-world="china"] .xp, .v2 .world[data-world="china"] .xp[data-strip]{display:flex; flex-direction:column; gap:32px; overflow:visible; scroll-snap-type:none;
+    margin-inline:0; padding-inline:0; padding-bottom:0}
+  .v2 .world[data-world="china"] .xp .xcard, .v2 .world[data-world="china"] .xp .xcard:nth-child(n){flex:none; width:100%}
+  .v2 .world[data-world="china"] .xp .x-img, .v2 .world[data-world="china"] .xp .xcard:nth-child(n) .x-img{aspect-ratio:4 / 3}
+}
