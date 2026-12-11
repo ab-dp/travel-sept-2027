@@ -145,7 +145,7 @@
     rows.forEach(function (row, k) {
       var id = row.getAttribute('href').slice(1);
       row.dataset.id = id;
-      var hs = heroes(id, Math.round(Math.min(window.innerWidth, 760) * Math.min(window.devicePixelRatio || 1, 2) * (window.innerWidth > 900 ? .45 : 1))), src = hs[1] || hs[0];
+      var hs = heroes(id, Math.round(Math.min(window.devicePixelRatio || 1, 2) * (window.innerWidth > 900 ? window.innerHeight * .85 * 1.5 : window.innerWidth))) /* the desktop stage is a tall frame: a 3:2 photo covers it by height */, src = hs[1] || hs[0];
       var name = (row.querySelector('.pname') || {}).textContent || '';
       var fig = document.createElement('figure');
       fig.className = 'bs-frame' + (k ? '' : ' on');

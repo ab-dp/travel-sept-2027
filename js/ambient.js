@@ -112,7 +112,7 @@
       st.dn.forEach(function (o, i) {
         var r = rs[i], y = r.top - wr.top;
         if (!o.loaded && y < vh * 2.2) {
-          if (o.img.dataset.srcset) { o.img.sizes = '100vw'; o.img.srcset = o.img.dataset.srcset; }
+          if (o.img.dataset.srcset) { if (!o.img.dataset.need) o.img.sizes = '100vw'; o.img.srcset = o.img.dataset.srcset; }
           o.img.src = o.img.getAttribute('data-src'); o.loaded = true;
         }
         if (y > vh || y + r.height < 0) return;

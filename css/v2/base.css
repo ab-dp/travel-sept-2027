@@ -230,3 +230,6 @@
 
 /* Taiwan's row in the ranking (phones and tablets): the add-on label takes the empty cell beside its cost, not the text */
 @media (max-width:900px){ .v2 #rank .pass .addon{grid-row:4; grid-column:2; align-self:end; justify-self:start; margin-top:10px} }
+
+/* the footer note sits in a .wrap inside the footer's .wrap: no second inset, so it lines up with the link and the sections above */
+.v2 .site-foot .wrap .wrap{padding-inline:0; max-width:none; margin-inline:0}

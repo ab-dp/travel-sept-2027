@@ -23,7 +23,8 @@
     var k = typeof el === 'string' ? el : el.getAttribute('data-key');
     var ws = k && window.__IMG && window.__IMG[k];
     if (!ws) return typeof el === 'string' ? 'images/' + el + '.jpg' : el.getAttribute('src');
-    want = want || Math.min(1920, window.innerWidth * Math.min(window.devicePixelRatio || 1, 2));
+    // default: fill the screen, and a tall phone screen covered by a 3:2 photo needs its height x 1.5
+    want = want || Math.min(1920, Math.max(window.innerWidth * Math.min(window.devicePixelRatio || 1, 2), window.innerHeight * 1.5));
     var w = ws[ws.length - 1];
     for (var i = 0; i < ws.length; i++) if (ws[i] >= want) { w = ws[i]; break; }
     return 'images/w/' + k + '-' + w + '.webp';
@@ -363,7 +364,7 @@
     function col(id) {
       var w = document.getElementById('w-' + id);
       var dl = w.querySelector('.facts-card dl'), vibe = w.querySelector('.vibe');
-      var src = imgUrl(w.querySelector('.w-hero-media img'), 640);
+      var src = imgUrl(w.querySelector('.w-hero-media img'), Math.min(window.innerWidth, 600) * Math.min(window.devicePixelRatio || 1, 2));
       return '<div class="vs-col" style="--acc:var(--c-' + id + ')"><div class="vs-ph"><img src="' + src + '" alt="" loading="lazy" decoding="async"></div><h3>' + names[id] + '</h3>' +
         '<div class="vs-in">' + (dl ? '<dl>' + dl.innerHTML + '</dl>' : '') + (vibe ? '<div class="vibe">' + vibe.innerHTML + '</div>' : '') +
         '<a class="vs-go" href="#' + id + '">כניסה לעולם של ' + names[id] + ' ←</a></div></div>';
@@ -415,4 +416,35 @@
     if (v !== on) { on = v; hud.classList.toggle('scrolled', v); }
   }
   window.addEventListener('scroll', upd, { passive: true }); upd();
+})();
+
+/* sharp photos: a photo that covers a tall or narrow box needs more pixels than its width alone says.
+   Each built <img srcset> (and its <picture> sources) gets sizes = the width it really covers, once it has a box. */
+(function () {
+  if (!window.ResizeObserver) return;
+  var ro = new ResizeObserver(function (list) {
+    list.forEach(function (e) {
+      var im = e.target, bw = im.offsetWidth, bh = im.offsetHeight;
+      if (!bw || !bh) return;
+      var w = +im.getAttribute('width') || im.naturalWidth, h = +im.getAttribute('height') || im.naturalHeight;
+      var fit = getComputedStyle(im).objectFit;
+      var need = (fit === 'cover' && w && h) ? Math.max(bw, bh * w / h) : bw;
+      need = Math.ceil(need / 20) * 20;
+      if (+(im.dataset.need || 0) >= need) return; // only ever ask for more
+      im.dataset.need = need;
+      var v = need + 'px', pic = im.parentElement;
+      if (pic && pic.tagName === 'PICTURE') Array.prototype.forEach.call(pic.querySelectorAll('source'), function (s) { s.sizes = v; });
+      im.sizes = v;
+    });
+  });
+  function watch(root) {
+    Array.prototype.forEach.call((root || document).querySelectorAll('img[srcset], img[data-srcset], picture > img'), function (im) {
+      ro.observe(im);
+      // without width/height the shape is known only once the first file arrives: measure again then
+      if (!im.getAttribute('height')) im.addEventListener('load', function () { ro.unobserve(im); ro.observe(im); }, { once: true });
+    });
+  }
+  watch();
+  // images a script adds its srcset to later (the night photos) are picked up when the page settles
+  window.addEventListener('load', function () { watch(); });
 })();

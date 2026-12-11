@@ -29,6 +29,7 @@
 - תוכן: `travel_sept_2027.html`. נתוני היעדים (קודי שדות תעופה, מסלול, פונט, תחנות): `data/destinations.json`. הבנייה נכשלת אם הדירוג, הציון או התאריכים בו לא תואמים לטקסט.
 - נוצרים בבנייה, לא לערוך ידנית: `index.html`, `v2.html` (הפניה), `s/*.html`, `sources.html`, `css/legacy.css`, `css/bundle.css`.
 - `node tools/optimize-images.mjs`: מייצר גרסאות AVIF/WebP ב־`images/w` ואת `images/manifest.json` (כולל צבע ממוצע לרקע עד הטעינה). דורש ffmpeg.
+- `node tools/upsize-images.mjs [key...]`: מוריד מחדש מוויקישיתוף בעד 1920px כל תמונה שהקובץ שלה צר יותר, רק כשהמקור גדול יותר ובאותה מסגרת. אחריו מריצים את `optimize-images.mjs`. בדף, `js/site.js` מעדכן את `sizes` של כל תמונה לרוחב שהיא באמת מכסה (גם בקופסה גבוהה), כדי שהדפדפן יבחר קובץ חד.
 - `node tools/depth.mjs [key...] [--force]`: מפות עומק לתמונות הפתיחה (אדום = עומק, ירוק = עומק רך לשכבת האווירה). דורש `npm install` (תלות פיתוח בלבד); המודל (99MB) נשמר ב־`.cache/` שלא נכנס ל־git.
 - `node tools/build.mjs`: בונה את הכל.
 - `node tools/serve.mjs`: שרת מקומי ב־http://127.0.0.1:5174 עם דחיסת gzip, כמו באתר החי. מדידות מהירות לטלפון: Chrome DevTools, ‏Fast 4G, ‏CPU ×4.
