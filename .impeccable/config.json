@@ -20,6 +20,15 @@
         ],
         "createdAt": "2026-12-10T19:19:46.693Z",
         "reason": "plan v3 (docs/proposal/index.html): neon only on Korea's sign as its signature object; Taiwan's lit lanterns are its signature object"
+      },
+      {
+        "rule": "border-accent-on-rounded",
+        "value": "*",
+        "files": [
+          "css/v2/taiwan.css"
+        ],
+        "createdAt": "2026-12-10T23:00:39.852Z",
+        "reason": "Claude: false positive, the rule sets border-radius:0 on the same line; the 3px top border is the stall awning of the approved Taiwan alley (lab/identity.css)"
       }
     ]
   }

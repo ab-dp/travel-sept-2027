@@ -22,6 +22,7 @@
 .v2 .world[data-world="taiwan"] .w-motif{display:none}
 .v2 .world[data-world="taiwan"] .w-rank{font-weight:500; color:var(--ink)}
 .v2 .world[data-world="taiwan"] .w-quick b{font-family:var(--display); font-weight:var(--dw)}
+.v2 .world[data-world="taiwan"] .w-tag{text-wrap:balance}
 .v2 .world[data-world="taiwan"] .w-title{line-height:.95; font-size:clamp(96px,14vw,220px); letter-spacing:0}
 .v2 .world[data-world="taiwan"] .w-hero::before{background:
   linear-gradient(to top, var(--bg) 0%, color-mix(in srgb, var(--bg) 70%, transparent) 26%, color-mix(in srgb, var(--bg) 14%, transparent) 54%, transparent 70%),
@@ -85,6 +86,9 @@
 
 
 /* ---------- places: an alley, stall after stall in one row (on phones it scrolls sideways) ---------- */
+
+/* the strip's cards are in view sideways, not from below: no rise-in reveal (js/site.js .rv), and none hidden while focusable */
+.v2 .world[data-world="taiwan"] .xp[data-strip] .xcard.rv{opacity:1; transform:none; transition:none}
 .v2 .world[data-world="taiwan"] .xp[data-strip]{display:flex; gap:clamp(18px,2vw,28px); overflow-x:auto; scroll-snap-type:x mandatory; overscroll-behavior-x:contain;
   margin:36px calc(var(--gutter) * -1) 0; padding:4px var(--gutter) 10px; scroll-padding-inline:var(--gutter); scrollbar-width:none}
 .v2 .world[data-world="taiwan"] .xp[data-strip]::-webkit-scrollbar{display:none}
@@ -108,10 +112,11 @@
 /* ---------- the signature: lanterns on a string at the side of the screen ---------- */
 .v2 .tw-lanterns{position:fixed; inset-inline-end:22px; top:50%; z-index:30; display:flex; flex-direction:column; align-items:center; gap:16px;
   padding:0; transform:translateY(-50%); pointer-events:none}
-.v2 .tw-lanterns::before{content:""; position:absolute; top:-40px; bottom:-40px; width:1px; left:50%; background:color-mix(in srgb, var(--ink) 18%, transparent)}
+.v2 .tw-lanterns::before{content:""; position:absolute; top:-40px; bottom:-40px; width:1px; left:50%; transform:translateX(-50%); background:color-mix(in srgb, var(--ink) 18%, transparent)}
 .v2 .tw-lanterns i{position:relative; width:12px; height:16px; border-radius:46% 46% 40% 40%; background:color-mix(in srgb, var(--ink) 16%, var(--bg));
-  transition:background .35s ease, box-shadow .35s ease}
-.v2 .tw-lanterns i.lit{background:var(--acc); box-shadow:0 0 14px -1px color-mix(in srgb, var(--acc) 75%, transparent)}
+  transition:background .35s ease}
+/* a solid lit fill, no glow: glow belongs to Korea's sign alone */
+.v2 .tw-lanterns i.lit{background:var(--acc)}
 
 /* ---------- the end: add it to Korea or to Thailand ---------- */
 .v2 .tw-join{margin-top:clamp(64px,10vh,110px)}

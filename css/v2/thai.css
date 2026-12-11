@@ -26,6 +26,7 @@
 .v2 .world[data-world="thai"]{--tide:color-mix(in srgb, var(--acc) calc(var(--sea, 1) * 100%), var(--sec));
   --amb-tint:color-mix(in srgb, var(--tide) 6%, transparent)}
 .v2 .world[data-world="thai"] .w-progress i{background:var(--tide)}
+.v2 .world[data-world="thai"] .w-tag{text-wrap:balance}
 .v2 .world[data-world="thai"] .w-title{line-height:.95; font-size:clamp(92px,13vw,210px); letter-spacing:-.01em}
 /* the name is filled with the gold of Doi Suthep: a lighter veil than the default, and the lower half of the photo
    (the chedi and the roofs, not the sky), keep the letters gold over the pale lagoon */
@@ -38,7 +39,7 @@
 /* ---------- chapter headings: the world's voice, in its face, with a hairline in the second colour ---------- */
 .v2 .world[data-world="thai"] .w-body h3.sec{font-size:clamp(34px,4.4vw,62px); line-height:1.06; letter-spacing:-.01em; max-width:18ch; text-wrap:balance}
 .v2 .world[data-world="thai"] .w-body h3.sec::after{width:min(240px, 60%); height:10px; border-radius:0; margin-top:18px; background:var(--tide);
-  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='10' viewBox='0 0 48 10'%3E%3Cpath d='M0 5 Q12 0 24 5 T48 5' fill='none' stroke='%23000' stroke-width='1.4'/%3E%3C/svg%3E") 0 0 / 48px 10px repeat-x; mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='10' viewBox='0 0 48 10'%3E%3Cpath d='M0 5 Q12 0 24 5 T48 5' fill='none' stroke='%23000' stroke-width='1.4'/%3E%3C/svg%3E") 0 0 / 48px 10px repeat-x; animation:thaiDrift 7s linear infinite; box-shadow:none; transform-origin:right; transform:scaleX(0);
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='10' viewBox='0 0 48 10'%3E%3Cpath d='M0 5 Q12 0 24 5 T48 5' fill='none' stroke='%23000' stroke-width='1.4'/%3E%3C/svg%3E") 0 0 / 48px 10px repeat-x; mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='10' viewBox='0 0 48 10'%3E%3Cpath d='M0 5 Q12 0 24 5 T48 5' fill='none' stroke='%23000' stroke-width='1.4'/%3E%3C/svg%3E") 0 0 / 48px 10px repeat-x; box-shadow:none; transform-origin:right; transform:scaleX(0);
   transition:transform .5s var(--ease-out) .1s}
 .v2 .world[data-world="thai"] .w-body h3.sec.in::after{transform:none}
 
@@ -91,13 +92,16 @@
 .v2 .world[data-world="thai"] .w-next small{font:500 14px/1 var(--sans); letter-spacing:0}
 
 /* ---------- the bill for two: one large number in the world's face ---------- */
-.v2 .world[data-world="thai"] .cost td.amt{font-weight:500}
+.v2 .world[data-world="thai"] .cost td.amt{font-weight:500; padding-right:16px; white-space:nowrap}
+/* the amount cells run left to right, so their gap from the label is on the right, not padding-inline-start */
 .v2 .world[data-world="thai"] .cost tr.tot td{border-top:1px solid var(--sec); border-bottom:0; padding-top:20px; color:var(--ink);
   font-family:var(--display); font-weight:var(--dw); font-size:clamp(30px,3.4vw,46px); line-height:1; vertical-align:middle}
 .v2 .world[data-world="thai"] .cost tr.tot td:first-child{font-size:clamp(22px,2.2vw,28px)}
 
-/* the signature: the water line drifts, slowly, the way a river does */
+/* the signature: the water line drifts, slowly, the way a river does: twice, as its heading comes in, and then rests
+   (an endless drift would repaint every heading on every frame) */
 @keyframes thaiDrift{to{-webkit-mask-position:48px 0; mask-position:48px 0}}
+.v2 .world[data-world="thai"] .w-body h3.sec.in::after{animation:thaiDrift 7s linear 2}
 .v2 .world[data-world="thai"] .w-body .stops li:hover .n, .v2 .world[data-world="thai"] .w-body .stops li.is-active .n{color:var(--tide)}
 /* the nights bar tells the same story: the city in gold, the north in between, the islands in lagoon green */
 .v2 .world[data-world="thai"] .nights div, .v2 .world[data-world="thai"] .nights div:nth-child(2n){border-radius:999px; color:var(--ink); opacity:1;
@@ -107,6 +111,9 @@
 .v2 .world[data-world="thai"] .vibe .m{border-radius:2px} .v2 .world[data-world="thai"] .vibe .m i{border-radius:2px; background:var(--tide)}
 
 /* ---------- places: a river, one sideways strip that stops at every card ---------- */
+
+/* the strip's cards are in view sideways, not from below: no rise-in reveal (js/site.js .rv), and none hidden while focusable */
+.v2 .world[data-world="thai"] .xp[data-strip] .xcard.rv{opacity:1; transform:none; transition:none}
 .v2 .world[data-world="thai"] .xp[data-strip]{display:flex; gap:clamp(18px,2vw,28px); overflow-x:auto; scroll-snap-type:x mandatory; overscroll-behavior-x:contain;
   margin:36px calc(var(--gutter) * -1) 0; padding:4px var(--gutter) 10px; scroll-padding-inline:var(--gutter); scrollbar-width:none}
 .v2 .world[data-world="thai"] .xp[data-strip]::-webkit-scrollbar{display:none}
@@ -150,8 +157,8 @@
 .v2 .strip-btn{width:44px; height:44px; display:grid; place-items:center; border-radius:50%; border:1px solid var(--line); background:transparent; color:var(--ink);
   cursor:pointer; transition:background .18s ease, border-color .18s ease, opacity .18s ease}
 .v2 .strip-btn svg{width:20px; height:20px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round}
-.v2 .strip-btn:hover:not(:disabled){border-color:var(--acc); background:color-mix(in srgb, var(--acc) 14%, transparent)}
+.v2 .strip-btn:hover:not([aria-disabled="true"]){border-color:var(--acc); background:color-mix(in srgb, var(--acc) 14%, transparent)}
 .v2 .strip-btn:focus-visible{outline:2px solid var(--acc); outline-offset:2px}
-.v2 .strip-btn:disabled{opacity:.35; cursor:default}
+.v2 .strip-btn[aria-disabled="true"]{opacity:.35; cursor:default}
 .v2 .world[data-world="taiwan"] .strip-btn{border-radius:0}
 @media (max-width:760px){ .v2 .strip-nav{display:none} }

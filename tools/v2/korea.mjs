@@ -15,8 +15,15 @@ export default {
   live: { img: 'korea-hero-2', atmo: 'lights', amount: 0.55, color: '#ffd9a8' },
   heads: [['למה היא ברשימה', 'למה סיאול לא הולכת לישון'], ['המקומות המטורפים', 'מהארמון ועד האי הגעשי'],
     ['המסלול המומלץ', 'סיאול, גיונג׳ו, בוסאן, ג׳ג׳ו: ארבע תחנות'], ['כמה זה עולה לזוג', 'החשבון לזוג, כולל הברביקיו']],
-  xpSizes: '(max-width: 760px) 100vw, (max-width: 1000px) 50vw, 33vw',
+  // every tile but the palace; decorate() gives the palace its own (css/v2/korea.css: 4 of 6 columns, full width below 1000px).
+  // On phones the small signs are 96px thumbnails.
+  xpSizes: '(max-width: 760px) 96px, (max-width: 1000px) 50vw, 400px',
   decorate: (s) => {
+    // the palace is the big sign
+    const first = s.indexOf('<article class="xcard">');
+    if (first < 0) throw new Error('korea: the places were not found');
+    const end = s.indexOf('</article>', first);
+    s = s.slice(0, first) + s.slice(first, end).split('sizes="(max-width: 760px) 96px, (max-width: 1000px) 50vw, 400px"').join('sizes="(max-width: 1000px) 100vw, 860px"') + s.slice(end);
     // the night out is the one tile lit as a sign
     const night = '<h4>לילה בהונגדה ובאיטהוון</h4>';
     if (!s.includes(night)) throw new Error('korea: the night tile was not found');

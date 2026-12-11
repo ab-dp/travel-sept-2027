@@ -23,6 +23,7 @@
 .v2 .world[data-world="korea"] .w-rank{font-weight:500; color:var(--ink)}
 /* Karantina's figures close up at small sizes (its 8 reads as a block): the two quick figures stay in Rubik */
 .v2 .world[data-world="korea"] .w-quick b{font-family:var(--sans); font-weight:700; font-size:20px}
+.v2 .world[data-world="korea"] .w-tag{text-wrap:balance}
 .v2 .world[data-world="korea"] .w-title{line-height:.9; font-size:clamp(104px,16vw,250px); letter-spacing:.005em}
 /* the lane is lit at its far end: a night wash from below keeps the sign and the copy clear */
 .v2 .world[data-world="korea"] .w-hero::before{background:
@@ -84,7 +85,8 @@
 .v2 .world[data-world="korea"] .w-next small{font:500 14px/1 var(--sans); letter-spacing:0}
 
 /* ---------- the bill for two: one large number in the world's face ---------- */
-.v2 .world[data-world="korea"] .cost td.amt{font-weight:500}
+.v2 .world[data-world="korea"] .cost td.amt{font-weight:500; padding-right:16px; white-space:nowrap}
+/* the amount cells run left to right, so their gap from the label is on the right, not padding-inline-start */
 .v2 .world[data-world="korea"] .cost tr.tot td{border-top:1px solid var(--sec); border-bottom:0; padding-top:20px; color:var(--ink);
   font-family:var(--display); font-weight:var(--dw); font-size:clamp(30px,3.4vw,46px); line-height:1; vertical-align:middle}
 .v2 .world[data-world="korea"] .cost tr.tot td:first-child{font-size:clamp(22px,2.2vw,28px)}
@@ -92,7 +94,8 @@
 /* ---------- places: a wall of signs, a dense grid of tiles in different sizes ---------- */
 .v2 .world[data-world="korea"] .xp{grid-template-columns:repeat(6, minmax(0,1fr)); grid-auto-flow:row dense; gap:6px; margin-top:36px}
 .v2 .world[data-world="korea"] .xp .xcard, .v2 .world[data-world="korea"] .xp .xcard:nth-child(n){grid-column:span 2; border:0; border-radius:0; box-shadow:none;
-  background:color-mix(in srgb, var(--ink) 5%, var(--bg)); transition:background .3s}
+  background:color-mix(in srgb, var(--ink) 5%, var(--bg));
+  transition:background .3s, opacity .65s var(--ease-out), transform .65s var(--ease-out)}
 .v2 .world[data-world="korea"] .xp .xcard:hover{transform:none; box-shadow:none; background:color-mix(in srgb, var(--ink) 8%, var(--bg))}
 .v2 .world[data-world="korea"] .xp .xcard::after{content:none}
 /* the big signs: the palace (two rows high) and the coast of Busan */
@@ -120,9 +123,14 @@
 .v2 .world[data-world="korea"] .xp h4.neon{font-size:36px; color:#ffe6f1;
   text-shadow:0 0 2px #fff, 0 0 10px var(--acc), 0 0 26px var(--acc), 0 0 48px color-mix(in srgb, var(--acc) 55%, transparent)}
 .v2 .world[data-world="korea"] .xp h4.neon.on{animation:v2flick 1.1s steps(1,end) .2s both}
+/* until it is lit the sign rests dark, so its one flicker is the first light it gives */
+@media (prefers-reduced-motion: no-preference){
+  .v2 .world[data-world="korea"] .xp h4.neon:not(.on){opacity:.15}
+}
 /* the lava tube: a sign with words only, in celadon */
 .v2 .world[data-world="korea"] .xp .xcard.is-text{background:var(--sec); color:var(--bg); justify-content:flex-end}
-.v2 .world[data-world="korea"] .xp .xcard.is-text .x-body{justify-content:flex-end; padding:22px}
+.v2 .world[data-world="korea"] .xp .xcard.is-text .x-body{justify-content:flex-end; padding:26px 24px}
+.v2 .world[data-world="korea"] .xp .xcard.is-text p{flex:none}
 .v2 .world[data-world="korea"] .xp .xcard.is-text .where, .v2 .world[data-world="korea"] .xp .xcard.is-text p{color:color-mix(in srgb, var(--bg) 78%, var(--sec))}
 .v2 .world[data-world="korea"] .xp .xcard.is-text h4{font-size:38px}
 .v2 .world[data-world="korea"] .xp .xcard.is-text a.ph{color:var(--bg); text-decoration-color:color-mix(in srgb, var(--bg) 50%, transparent)}
@@ -131,7 +139,7 @@
 
 @media (max-width:1000px){
   .v2 .world[data-world="korea"] .xp .xcard:nth-child(n){grid-column:span 3}
-  .v2 .world[data-world="korea"] .xp .xcard:nth-child(1){grid-column:span 6; grid-row:auto}
+  .v2 .world[data-world="korea"] .xp .xcard:nth-child(1), .v2 .world[data-world="korea"] .xp .xcard.is-text{grid-column:span 6; grid-row:auto}
   .v2 .world[data-world="korea"] .xp .xcard:nth-child(1){display:flex; grid-template-rows:none}
   .v2 .world[data-world="korea"] .xp .xcard:nth-child(1) .x-img{aspect-ratio:16 / 9; height:auto}
 }
